@@ -170,6 +170,12 @@ local function burst(pos,color,willow,ring)
  end
  local light=make('PointLight',{Color=color,Brightness=3,Range=55,Shadows=false},p)
  TweenService:Create(light,TweenInfo.new(0.8),{Brightness=0}):Play()
+ if quality==1 then
+  for i=1,5 do
+   local reflection=make('Part',{Name='WaterLightReflection',Size=Vector3.new(2+i*1.3,0.05,18+i*3),Position=Vector3.new(pos.X+math.sin(i)*3,-1.8,-280+i*28),Color=color,Material=Enum.Material.Neon,Transparency=0.7,Anchored=true,CanCollide=false,CanTouch=false,CanQuery=false},fx)
+   TweenService:Create(reflection,TweenInfo.new(1.2),{Transparency=1}):Play();Debris:AddItem(reflection,1.3)
+  end
+ end
  if burstTemplate and not muted then
   local delaySeconds=(camera.CFrame.Position-pos).Magnitude*0.28/343
   task.delay(delaySeconds,function()
