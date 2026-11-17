@@ -56,3 +56,11 @@
 - day4-afternoon-plan.md → old/day4-afternoon-plan.md (4일차 계획, 지난 일)
 - inputs/huhshimchung_reviews_100.csv → old/huhshimchung_reviews_100.csv (옛 주제 허심청)
 - research/ 오늘 노트 6개 → old/ (수업 주제와 별개: 2026-11-17-character-abilities-vfx-skills.md, -game-dev-skills.md, -roblox-skills-install.md, -roblox-skills-selection.md, -token-saving-opensource.md, -tp-studio-gaps.md). git에 올라간 적 없는 파일이라 커밋 기록에는 없음.
+
+## 2026-11-17 · 로블록스 작업을 별도 비공개 폴더로 분리 (개인 저작물)
+
+- assets/gwangalli/ 전체(68개) → `~/OneDrive/Documents/gwangalli-roblox/` (맨 위)
+- specs/gwangan-drive-design.md, specs/gwangan-drive-plan.md → gwangalli-roblox/docs/specs/
+- prompts/10-roblox-gwangalli-map.md → gwangalli-roblox/docs/prompts/
+- research/2026-11-16-gwangalli-map-reference.md, -gwangalli-reference-images.md, -올리브영-모델링-참고이미지.md, research/roblox-skills-manifest.json, old/의 로블록스·스킬 노트 4개 → gwangalli-roblox/docs/research/
+- .gitignore에 assets/gwangalli/ 추가. 이 폴더의 예전 커밋 기록에는 남아 있음(원격 없음, 내 PC에만).
