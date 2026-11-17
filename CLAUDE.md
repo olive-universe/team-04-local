@@ -35,4 +35,5 @@
 
 - 프롬프트에 폴더 없이 파일 이름만 있으면 맨 위(llm-academy/)에 저장한다.
 - 프롬프트가 파일 이름만으로 기존 파일을 읽으라고 하면, 맨 위에 없을 때 `refactor-log.md`를 보고 옮긴 자리에서 찾는다.
-- 자산 표는 `assets/`, 데이터 명세는 `specs/`, 리서치 노트는 `research/`, 쓰지 않는 옛 파일은 `archive/`에 둔다.
+- 자산 표는 `assets/`, 데이터 명세는 `specs/`, 리서치 노트는 `research/`, 쓰지 않는 옛 파일은 `old/`에 둔다.
+- `archive/`는 정리본 자리다: 원본(`raw/`)을 새 이름으로 복사한 파일은 `archive/files/`(git에 올리지 않음), 그 표는 `archive/metadata.csv`.

@@ -37,3 +37,11 @@
 - raw/google-raw-1-번역본.txt → raw/text/2026-11-16_구글맵_광안리_외국어리뷰-번역본.txt
 - raw/google-raw-2-원문.txt → raw/text/2026-11-16_구글맵_광안리_외국어리뷰-원문.txt
 - 경로가 적힌 inputs/google_reviews_source.md 2줄을 새 경로로 고쳤다. 00-먼저-읽기.md는 폴더 지도를 새로 쓸 때 고친다.
+
+## 2026-11-17 · archive/의 옛 파일을 old/로 (archive/는 정리본 자리로 바뀜)
+
+팀 규칙(team-04-local 커밋 2e53738)에 맞춰 CLAUDE.md 폴더 규칙을 "옛 파일은 old/"로 바꿨다. 파일 내용은 고치지 않았다. 위 기록들의 `archive/…` 경로는 이제 `old/…`에서 찾는다.
+
+- archive/ → old/ : 2026-11-12-bujeon-2-dong.md, 2026-11-12-gwangalli-eobang-festival.md, 2026-11-12-주제1.md, 2026-11-12-주제2.md, 2026-11-13-gwangalli-eobang.md, 2026-11-16-_check.md, 2026-11-16-emotion-keywords-허심청.md, 2026-11-16-fieldwork-plan-허심청.md, 2026-11-16-metrics-허심청.md, CLAUDE.old.md
+- archive/ → old/ (git에 올리지 않는 파일): 2026-11-16-kakao-raw-섞인정렬.txt — .gitignore 줄도 `archive/*kakao-raw*.txt` → `old/*kakao-raw*.txt`로 바꿈
+- archive/에 남은 것: files/(정리본 10개, 올리지 않음), metadata.csv
