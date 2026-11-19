@@ -70,3 +70,13 @@
 - brand/worldview.md → old/worldview-v1-2026-11-19.md (내용은 고치지 않음. 새 세계관은 brand/bible/, 프롬프트 prompts/12-worldview-deep.md)
 - 이 파일을 가리키던 곳: .claude/skills/cheoeum-bulkkot-taehwan/SKILL.md, brand/persona.md, 00-먼저-읽기.md 9-3 → 바이블 E단계에서 고친다
 - brand/one-page.md (켄지 한 사람 대상, 자리 비교표) → old/one-page-v1-2026-11-19.md. 같은 자리에 segments.md S2 대상 팀 기획서를 새로 씀 (수업 오후 과제)
+
+## 2026-11-19 · 로블록스 자료를 다시 모두 gwangalli-roblox/로 (태환 요청)
+
+11-17에 로블록스 작업을 뺀 뒤 llm-academy에 새로 생긴 로블록스 자료를 모두 `~/OneDrive/Documents/gwangalli-roblox/`로 옮겼다. 모두 git에 올라간 적 없는 파일이다. 복사한 뒤 원본과 같은지(diff·cmp) 확인하고 llm-academy 쪽을 지웠다.
+
+- assets/gwangalli/vehicles/ (18개: 사이버트럭·로드스터 모델·운전 스크립트·미리보기) → gwangalli-roblox/vehicles/
+- AGENTS.md (로블록스 맵 안내) → gwangalli-roblox/docs/AGENTS-from-llm-academy.md (로블록스 폴더의 AGENTS.md와 내용이 달라 이름을 바꿈)
+- .mcp.json (Roblox Studio 연결 설정) → 지움. gwangalli-roblox/.mcp.json에 똑같은 파일이 있음
+- 로블록스 판 brand/worldview.md·brand/one-page.md (커밋 안 된 초안) → gwangalli-roblox/docs/brand/worldview-roblox-2026-11-19.md, one-page-roblox-2026-11-19.md. llm-academy의 두 파일은 마지막 커밋 상태로 돌려 놓음
+- 그대로 둔 것: "로블록스를 옮겼다"는 기록(회고·이 파일·01-깃-정리.md), inventory/scoring.md의 한 줄 언급, .claude/settings.local.json
