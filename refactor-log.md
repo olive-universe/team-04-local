@@ -64,3 +64,8 @@
 - prompts/10-roblox-gwangalli-map.md → gwangalli-roblox/docs/prompts/
 - research/2026-11-16-gwangalli-map-reference.md, -gwangalli-reference-images.md, -올리브영-모델링-참고이미지.md, research/roblox-skills-manifest.json, old/의 로블록스·스킬 노트 4개 → gwangalli-roblox/docs/research/
 - .gitignore에 assets/gwangalli/ 추가. 이 폴더의 예전 커밋 기록에는 남아 있음(원격 없음, 내 PC에만).
+
+## 2026-11-19 · 세계관을 바이블 폴더로 다시 쓰면서 옛 다섯 칸을 old/로
+
+- brand/worldview.md → old/worldview-v1-2026-11-19.md (내용은 고치지 않음. 새 세계관은 brand/bible/, 프롬프트 prompts/12-worldview-deep.md)
+- 이 파일을 가리키던 곳: .claude/skills/cheoeum-bulkkot-taehwan/SKILL.md, brand/persona.md, 00-먼저-읽기.md 9-3 → 바이블 E단계에서 고친다
