@@ -80,3 +80,14 @@
 - .mcp.json (Roblox Studio 연결 설정) → 지움. gwangalli-roblox/.mcp.json에 똑같은 파일이 있음
 - 로블록스 판 brand/worldview.md·brand/one-page.md (커밋 안 된 초안) → gwangalli-roblox/docs/brand/worldview-roblox-2026-11-19.md, one-page-roblox-2026-11-19.md. llm-academy의 두 파일은 마지막 커밋 상태로 돌려 놓음
 - 그대로 둔 것: "로블록스를 옮겼다"는 기록(회고·이 파일·01-깃-정리.md), inventory/scoring.md의 한 줄 언급, .claude/settings.local.json
+
+## 2026-11-19 · 폴더 정리: 지난 주제 파일 넷을 old/로 (태환 요청)
+
+파일 내용은 고치지 않고 자리와 이름만 바꿨다 (git mv).
+
+- specs/2026-11-13-항만-명세.md → old/2026-11-13-항만-명세.md (항만 컨테이너 CSV 명세. CSV는 이미 old/)
+- specs/data-spec.md → old/data-spec-영도.md (영도 상권 CSV 명세. 광안리 언급 0)
+- transcripts/heosimcheong-maxjacqui.txt → old/heosimcheong-maxjacqui.txt (허심청 찜질방 영상 자막, `SOURCE.md` 6번이 가리킴)
+- source-map.md (맨 위) → old/source-map-맨위판-2026-11-16.md (`research/source-map.md`와 이름이 같고 내용이 다름. 부전동·어방축제 줄이 있는 쪽. `fieldwork-plan.md`가 읽은 파일)
+- specs/·transcripts/ 폴더는 비어서 없어짐
+- 같은 날 지운 것 (git에 없던 것): 글자가 깨진 빈 폴더 `걄/`(파일 0개), main에 합쳐진 작업 공간 3개와 브랜치(final-notes-a1-b1, worldview-bible, roblox-move-log). worldview-bible·roblox-move-log 폴더는 권한 문제로 다 지워지지 않아 `.claude/worktrees/`에 남음
