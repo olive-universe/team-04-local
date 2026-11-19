@@ -69,3 +69,4 @@
 
 - brand/worldview.md → old/worldview-v1-2026-11-19.md (내용은 고치지 않음. 새 세계관은 brand/bible/, 프롬프트 prompts/12-worldview-deep.md)
 - 이 파일을 가리키던 곳: .claude/skills/cheoeum-bulkkot-taehwan/SKILL.md, brand/persona.md, 00-먼저-읽기.md 9-3 → 바이블 E단계에서 고친다
+- brand/one-page.md (켄지 한 사람 대상, 자리 비교표) → old/one-page-v1-2026-11-19.md. 같은 자리에 segments.md S2 대상 팀 기획서를 새로 씀 (수업 오후 과제)
