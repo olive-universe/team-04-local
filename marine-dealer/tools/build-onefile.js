@@ -20,8 +20,8 @@ html = html.replace(/<link rel="apple-touch-icon"[^>]*>\n?/, '')
            .replace(/<link rel="manifest"[^>]*>\n?/, '');
 
 // 2) 글꼴: @font-face의 src를 woff2 하나로
-html = html.replace(/src:url\(\.\/assets\/fonts\/PretendardVariable\.woff2\)[^;}]*/,
-  `src:url(${dataUri('fonts/PretendardVariable.woff2')}) format("woff2-variations")`);
+html = html.replace(/src:url\(\.\/assets\/fonts\/PretendardVariable-subset\.woff2\)[^;}]*/,
+  `src:url(${dataUri('fonts/PretendardVariable-subset.woff2')}) format("woff2-variations")`);
 
 // 3) 글자 그대로 적힌 ./assets/파일 경로
 html = html.replace(/\.\/assets\/([A-Za-z0-9_-]+\.(?:jpg|png))/g, (m, f) => dataUri(f));

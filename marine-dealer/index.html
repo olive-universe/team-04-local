@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YgJrEUfWVrZOhyyVsaP9DUkM/jdtwyJJbWfXlw+psnA='; style-src 'unsafe-inline'; img-src 'self' data: blob: file:; font-src 'self'; manifest-src 'self' file:; worker-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MuHS8z4aI66XaeSQDInJqbqwLZZpWRXckbmtjlm8OIc='; style-src 'unsafe-inline'; img-src 'self' data: blob: file: https://cjyeupxawxockywampnk.supabase.co; font-src 'self'; manifest-src 'self' file:; worker-src 'self'; connect-src https://cjyeupxawxockywampnk.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>마린딜러 MarineDealer · 시연용 프로토타입</title>
 <link rel="icon" href="./assets/logo-64.png">
@@ -15,12 +15,12 @@
 <meta property="og:image" content="./assets/brand-campaign.png">
 <style>
 /* ===== 글꼴: Pretendard Variable v1.3.9 (SIL OFL 1.1 · assets/fonts/Pretendard-LICENSE.txt) · 폴더 안에 있어 인터넷 없이도 보임 ===== */
-@font-face{font-family:"Pretendard Variable";font-weight:45 920;font-style:normal;font-display:swap;src:url(./assets/fonts/PretendardVariable.woff2) format("woff2-variations"),url(./assets/fonts/PretendardVariable.woff2) format("woff2")}
+@font-face{font-family:"Pretendard Variable";font-weight:45 920;font-style:normal;font-display:swap;src:url(./assets/fonts/PretendardVariable-subset.woff2) format("woff2-variations"),url(./assets/fonts/PretendardVariable-subset.woff2) format("woff2")}
 /* ===== 디자인 토큰 (색 12단계: radix-ui/colors 방식 · 간격 4px 단위: daangn/seed-design 방식) ===== */
 :root{
   --sea-1:#f1f5f9;--sea-2:#eef2f6;--sea-3:#e2e8f0;--sea-4:#cbd5e1;--sea-6:#94a3b8;--sea-8:#334155;
   --sea-9:#0b192c;--sea-10:#071121;--sea-11:#0b192c;--sea-12:#060e1a;
-  --g-1:#fbfcfb;--g-2:#f2f4f4;--g-3:#e9eded;--g-4:#e2e8f0;--g-6:#c7cfd3;--g-9:#66717d;--g-11:#56616d;--g-12:#0b192c;--bg:#f8f9fa;--sky:#eef2f6;--hover:#94a3b8;
+  --g-1:#fbfcfb;--g-2:#f2f4f4;--g-3:#e9eded;--g-4:#e2e8f0;--g-6:#c7cfd3;--g-9:#5b6672;--g-11:#56616d;--g-12:#0b192c;--bg:#f8f9fa;--sky:#eef2f6;--hover:#94a3b8;
   --coral:#0b192c;--coral-l:#f1f5f9;--mint:#cbd5e1;--sun:#f2b33d;--navy:#0b192c;
   --ok:#137257;--ok-l:#e5f5ef;--warn:#8a5a08;--warn-l:#fdf3df;--bad:#b5352c;--bad-l:#fcebe9;
   --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--s8:32px;--s10:40px;
@@ -135,6 +135,8 @@ h2{font-size:17px;margin:0 0 var(--s3);letter-spacing:-.3px}
 .lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:var(--s4)}
 .lgrid>*{min-width:0}
 .lcard .meta.port{display:flex;align-items:center;gap:4px}.lcard .meta.port .ico{width:14px;height:14px;flex:none}
+.offline{position:fixed;left:50%;transform:translateX(-50%);top:12px;z-index:90;background:var(--sea-9);color:#fff;font-size:14px;padding:8px 16px;border-radius:8px}
+.offline[hidden]{display:none}
 .r-empty{grid-column:1/-1;border:1px dashed var(--g-4);border-radius:8px;padding:40px 16px;text-align:center;color:var(--g-11);background:#fff;display:grid;gap:12px;justify-items:center}
 @media(max-width:960px){.market{grid-template-columns:1fr;gap:var(--s4)}.filters{position:static;max-height:none}.f-toggle{display:flex}.f-body,.f-head{display:none}.filters.open .f-body{display:block}.filters.open .f-head{display:flex;margin-top:var(--s3)}.filters.open .f-head h2{visibility:hidden}}
 .sec-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:var(--s8) 0 var(--s3)}
@@ -357,6 +359,15 @@ footer{border-top:1px solid var(--g-4);background:var(--g-2);color:var(--g-9);fo
 .log li.empty{color:var(--g-9);border:0;padding:28px 0;text-align:center}
 .people{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-top:32px}
 @media(max-width:960px){.people{grid-template-columns:1fr}}
+.fee{margin-top:32px}
+.fee-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:760px){.fee-grid{grid-template-columns:1fr}}
+.fee-item{display:flex;flex-direction:column;gap:6px}
+.fee-item h3{margin:0;font-size:16px}
+.fee-who{font-size:12px;font-weight:700;color:var(--g-11)}
+.fee-v{margin:0;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--g-12)}
+.fee-item .muted{margin:0;font-size:13px}
+.fee-note{margin-top:10px;font-size:12px}
 .team{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 @media(max-width:760px){.team{grid-template-columns:1fr 1fr}}
 .member{text-align:center;padding:18px 12px;border:1px solid var(--g-4);border-radius:8px;background:#fff}
@@ -407,6 +418,17 @@ fieldset.disc4 legend{font-weight:800;font-size:14px;color:var(--navy);padding:0
 @media(max-width:560px){fieldset.disc4{grid-template-columns:1fr}}
 .agree{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;margin:14px 0 4px}
 .ferr{color:var(--bad);font-weight:700;font-size:13.5px;min-height:20px;margin:6px 0 10px}
+.bd-list{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}.bd-list li{display:flex;justify-content:space-between;border:1px solid var(--g-4);border-radius:8px;padding:8px 12px;background:#fff;font-variant-numeric:tabular-nums}
+.bd-amt{display:grid;gap:6px;margin:4px 0}.bd-amt input{border:1px solid var(--g-4);border-radius:8px;padding:10px 12px;font:inherit}
+#bidBody h3{font-size:14px;margin:14px 0 4px}
+.ask{display:flex;gap:8px;margin-top:12px}.ask input{flex:1;min-width:0;border:1px solid var(--g-4);border-radius:8px;padding:10px 12px;font:inherit;font-size:14px;background:#fff}
+.ask-note{font-size:12.5px;color:var(--g-9);margin:8px 0 0}
+.kb-ans{border:1px solid var(--g-4);border-radius:8px;background:#fff;padding:10px 12px;margin:6px 0}.kb-ans p{margin:6px 0 0;font-size:13.5px}
+.kb-tag{color:var(--warn);font-weight:700}.kb-rel{font-size:13px;margin:6px 0}
+.sf-mode{font-size:13.5px;color:var(--g-11);background:var(--g-2);border:1px solid var(--g-4);border-radius:8px;padding:10px 12px;margin:12px 0 0}
+.linkbtn{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--sea-9);text-decoration:underline;cursor:pointer}
+.acct{white-space:nowrap;max-width:160px;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:560px){.acct{padding:4px 8px;font-size:11.5px;max-width:96px}}
 .res-top{display:flex;gap:18px;align-items:center;margin-bottom:12px}
 .res-top .gauge b{font-size:28px}
 .res-sig{list-style:none;margin:0 0 14px;padding:0}
@@ -472,6 +494,7 @@ h1,h2,h3,.hero h1,.pd-model,.price,.pd-price .price,.lcard .pr,.lcard .nm,.sell 
       <div class="lang" role="group" aria-label="언어 / Language">
         <button data-lang="ko">한국어</button><button data-lang="en">EN</button><button data-lang="ja">日本語</button><button data-lang="zh">中文</button>
       </div>
+      <button class="btn acct" id="acctBtn" type="button"></button>
       <span class="demo-badge" data-i18n="badge"></span>
     </div>
   </div>
@@ -530,6 +553,16 @@ h1,h2,h3,.hero h1,.pd-model,.price,.pd-price .price,.lcard .pr,.lcard .nm,.sell 
       <li><b>STEP 2</b><span data-i18n="sell.s2"></span></li>
       <li><b>STEP 3</b><span data-i18n="sell.s3"></span></li>
     </ol>
+  </div>
+
+  <div class="fee" id="fee">
+    <div class="sec-title"><h2 data-i18n="fee.title"></h2><span class="muted" data-i18n="fee.sub"></span></div>
+    <div class="fee-grid">
+      <div class="card fee-item"><span class="fee-who" data-i18n="fee.1who"></span><h3 data-i18n="fee.1t"></h3><p class="fee-v" data-i18n="fee.1v"></p><p class="muted" data-i18n="fee.1d"></p></div>
+      <div class="card fee-item"><span class="fee-who" data-i18n="fee.2who"></span><h3 data-i18n="fee.2t"></h3><p class="fee-v" data-i18n="fee.2v"></p><p class="muted" data-i18n="fee.2d"></p></div>
+      <div class="card fee-item"><span class="fee-who" data-i18n="fee.3who"></span><h3 data-i18n="fee.3t"></h3><p class="fee-v" data-i18n="fee.3v"></p><p class="muted" data-i18n="fee.3d"></p></div>
+    </div>
+    <p class="muted fee-note" data-i18n="fee.note"></p>
   </div>
 
   <div class="people" id="people">
@@ -611,13 +644,8 @@ h1,h2,h3,.hero h1,.pd-model,.price,.pd-price .price,.lcard .pr,.lcard .nm,.sell 
       </div>
       <div class="card">
         <h2 data-i18n="t1.sum"></h2>
-        <div class="ai-sum" data-i18n-html="t1.sumLine"></div>
-        <ul class="chk" style="margin-top:8px">
-          <li><span class="ic warn">C</span><div data-i18n-html="sm1"></div></li>
-          <li><span class="ic warn">C</span><div data-i18n-html="sm2"></div></li>
-          <li><span class="ic warn">C</span><div data-i18n-html="sm3"></div></li>
-          <li><span class="ic ok">A</span><div data-i18n-html="sm4"></div></li>
-        </ul>
+        <div id="aiSum" aria-live="polite"></div>
+        <button class="btn" type="button" id="sumDemo" style="margin-top:10px"></button>
       </div>
       <div class="card" id="noAcc">
         <h2 data-i18n="t1.noacc"></h2>
@@ -711,6 +739,11 @@ h1,h2,h3,.hero h1,.pd-model,.price,.pd-price .price,.lcard .pr,.lcard .nm,.sell 
         <div><div class="muted" data-i18n="t4.ctx"></div><b>Sun Odyssey 349 · <span id="navStep"></span></b></div>
       </div>
       <div class="chat" id="chat"></div>
+      <form class="ask" id="askForm" novalidate>
+        <input id="askIn" maxlength="120" autocomplete="off" aria-labelledby="askLbl">
+        <button class="btn primary" type="submit" id="askBtn" data-i18n="ask.btn"></button>
+      </form>
+      <p class="ask-note" id="askLbl" data-i18n="ask.note"></p>
     </div>
     <div class="card"><h2 data-i18n="t4.faq"></h2><div class="q-list" id="qlist"></div></div>
   </div>
@@ -763,10 +796,31 @@ h1,h2,h3,.hero h1,.pd-model,.price,.pd-price .price,.lcard .pr,.lcard .nm,.sell 
       <label><span data-i18n="sf.d4"></span><select name="d4"></select></label>
     </fieldset>
     <label class="agree"><input type="checkbox" name="agree"> <span data-i18n="sf.agree"></span></label>
+    <p class="sf-mode" id="sfMode"></p>
     <p class="ferr" id="ferr" role="alert"></p>
     <button class="btn primary" type="submit" id="sfSubmit" data-i18n="sf.submit"></button>
   </form>
   <div id="sellResult" hidden></div>
+</div></dialog>
+
+<dialog class="dlg" id="authDlg" aria-labelledby="authTitle"><div class="dlg-in">
+  <div class="dlg-h"><h2 id="authTitle" data-i18n="au.title"></h2><button class="btn ghost" id="authClose" type="button" data-i18n="lg.close"></button></div>
+  <form id="authForm" novalidate>
+    <div class="fgrid">
+      <label class="full"><span data-i18n="au.email"></span><input name="email" type="email" autocomplete="email" maxlength="120" required></label>
+      <label class="full"><span data-i18n="au.pw"></span><input name="pw" type="password" autocomplete="current-password" minlength="8" maxlength="72" required></label>
+    </div>
+    <p class="muted" data-i18n="au.note"></p>
+    <p class="ferr" id="aerr" role="alert"></p>
+    <div class="row"><button class="btn primary" type="submit" id="auIn" data-i18n="au.in"></button><button class="btn" type="button" id="auUp" data-i18n="au.up"></button></div>
+  </form>
+  <div id="authMe" hidden><p id="authWho"></p><button class="btn" type="button" id="auOut" data-i18n="au.out"></button></div>
+</div></dialog>
+
+<dialog class="dlg" id="bidDlg" aria-labelledby="bidTitle"><div class="dlg-in">
+  <div class="dlg-h"><h2 id="bidTitle"></h2><button class="btn ghost" id="bidClose" type="button" data-i18n="lg.close"></button></div>
+  <p class="muted" id="bidMeta"></p>
+  <div id="bidBody" aria-live="polite"></div>
 </div></dialog>
 
 <template id="tpl-terms">
@@ -779,7 +833,7 @@ h1,h2,h3,.hero h1,.pd-model,.price,.pd-price .price,.lcard .pr,.lcard .nm,.sell 
   <h3>제7조 (분쟁)</h3><p>인도 후 72시간 안에 증빙과 함께 이의를 내면 보관금 지급을 멈추고 제3자 재검수를 진행합니다 [설계 가정].</p>
   <h3>제8조 (금지 행위)</h3><ul><li>플랫폼 밖 송금 유도</li><li>다른 사람 명의의 선박 등록</li><li>서류 위조·변조</li><li>다른 매물 사진의 무단 사용</li></ul>
   <h3>제9조 (사기 의심 거래)</h3><p>회사는 의심 거래의 노출을 멈추고 거래를 동결할 수 있습니다. 신고는 피해자 본인이 공식 채널로 하며, 회사는 자료 정리를 돕습니다. 수사기관의 적법한 요청에는 법 절차에 따라 자료를 제공합니다.</p>
-  <h3>제10조 (수수료)</h3><p>[팀이 정함] 시연 화면의 2%는 설계 가정입니다.</p>
+  <h3>제10조 (수수료)</h3><p>① 판매자는 거래가 끝나 정산될 때 거래가의 2%[설계 가정]를 거래 수수료로 냅니다. 상한은 [팀이 정함]입니다. ② 현장 검수 수수료와 인증 딜러 입찰 이용료의 금액·방식은 [팀이 정함]입니다. ③ 매수인은 수수료를 내지 않습니다. ④ 비율·금액은 법률 검토 전 설계 가정입니다.</p>
 </template>
 <template id="tpl-privacy">
   <h3>1. 수집하는 정보</h3><p>이름, 휴대폰 번호, 본인인증 결과, 선박 등록 서류, 정산 계좌, 접속 기록 [확인 필요: 최소 수집 범위]</p>
@@ -798,6 +852,7 @@ h1,h2,h3,.hero h1,.pd-model,.price,.pd-price .price,.lcard .pr,.lcard .nm,.sell 
   <button class="avatar" id="avatar" aria-label="guide"><div class="sprite" id="guidePose" data-pose="1"></div></button>
 </div>
 <div class="toast" id="toast" role="status"></div>
+<div class="offline" id="offline" role="status" hidden data-i18n="net.off"></div>
 
 <script>
 (function(){
@@ -808,7 +863,7 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const store={get:k=>{try{return localStorage.getItem(k);}catch(_){return null;}},set:(k,v)=>{try{localStorage.setItem(k,v);}catch(_){}},del:k=>{try{localStorage.removeItem(k);}catch(_){}}};
 const esc=v=>String(v==null?'':v).replace(/[&<>"'`]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','`':'&#96;'}[c]));
 const now=()=>new Date().toTimeString().slice(0,5);
-function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),1900);}
+function toast(m,ms){const el=$('#toast');el.textContent=m;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),ms||1900);}
 
 /* ================= 다국어 사전 (i18next 방식: 키 · 대체 언어 · {{변수}}) ================= */
 const CHAR_NAME={ko:'마린 선장',en:'Captain Marin',ja:'マリン船長',zh:'马林船长'}; // [가칭] 캐릭터 이름 정해지면 여기만 바꿈
@@ -816,7 +871,7 @@ const I18N={
 ko:{
  'nav.t0':'매물','nav.t1':'AI 검수','nav.t2':'안전거래','nav.t3':'사기 탐지','nav.t4':'거래 내비',
  badge:'시연용 가상 데이터',
- pr1:'현장 검수 <b>54개 항목</b>',pr2:'대금 <b>4단계 보관</b>',pr3:'사기 의심 <b>즉시 동결</b>',pr4:'해경 신고 <b>자료 지원</b>',
+ pr1:'현장 검수 <b>41개 항목</b>',pr2:'대금 <b>4단계 보관</b>',pr3:'사기 의심 <b>즉시 동결</b>',pr4:'해경 신고 <b>자료 지원</b>',
  'home.brand':'마린딜러 · 부산 요트·보트 거래','home.title':'내 배를 만나는<br>가장 쉬운 방법','home.cta':'새로운 항해의 시작','home.sub':'검수 끝난 배만 올라오고, 돈은 배를 받을 때까지 마린딜러가 맡아 둡니다.',
  'home.stamp':'Beneteau Oceanis 46.1 · 현장 검수 완료 · 리스크 22점','home.list':'검수 완료 매물','home.listSub':'모든 매물·가격은 시연용 가상입니다',
  'f.type':'선종 전체','f.len':'길이 전체','f.port':'계류지 전체','f.btn':'매물 보기',
@@ -824,12 +879,12 @@ ko:{
  'cat.all':'전체','cat.sail':'세일요트','cat.motor':'모터요트','cat.power':'파워보트','cat.fish':'낚시보트','cat.pwc':'수상레저기구',
  'card.insp':'검수 완료','card.risk':'리스크','card.blk':'AI가 노출을 멈춘 매물','card.blkSub':'명의 불일치 · 외부 송금 유도 의심',
  'sell.title':'내 배, 역경매로 팔기','sell.sub':'사진과 서류만 올리세요. 검수원이 찾아가고, 인증 딜러들이 값을 겨룹니다.','sell.btn':'판매 시작하기 (시연)',
- 'sell.s1':'사진·서류 등록, 본인인증, 고지 확약 서명','sell.s2':'검수원 현장 방문 · 54개 항목 리포트','sell.s3':'인증 딜러 입찰 → 최고가 선택 → 안전거래',
+ 'sell.s1':'사진·서류 등록, 본인인증, 고지 확약 서명','sell.s2':'검수원 현장 방문 · 41개 항목 리포트','sell.s3':'인증 딜러 입찰 → 최고가 선택 → 안전거래',
  't1.inspDate':'현장 검수 2026-11-20 (가상)','spec.len':'길이 (34ft)','spec.eng':'엔진 · 1,240시간','spec.cap':'정원','spec.port':'계류 위치',
  't1.price':'판매 희망가 (가상)','b.bid':'역경매 입찰 시작','b.escrow':'안전거래 시작',
  't1.noacc':'\'무사고\' 대신 이렇게 보여 드려요',
  na1:'<b>공적·행정 이력</b> 등록 명의 = 본인인증 이름 · 저당·압류 없음 · 검사 유효',na2:'<b>선체번호(HIN) 대조</b> 서류 번호와 선미 각인 일치',
- na3:'<b>현장 검수</b> 54개 항목 · A 41 · B 9 · C 3 · D 0 · 확인 불가 1',na4:'<b>판매자 고지 확약</b> 침수·좌초·화재 "없음" 서명 · 2022년 러더 베어링 교체 "있음"',na5:'<b>확인 못 한 것</b> 마스트 꼭대기 장비 → "정상"으로 쓰지 않음',
+ na3:'<b>현장 검수</b> 41개 항목 · A 34 · B 3 · C 3 · D 0 · 확인 불가 1',na4:'<b>판매자 고지 확약</b> 침수·좌초·화재 "없음" 서명 · 2022년 러더 베어링 교체 "있음"',na5:'<b>확인 못 한 것</b> 마스트 꼭대기 장비 → "정상"으로 쓰지 않음',
  't1.risk':'AI 리스크 점수','t1.riskLow':'낮음 · 정상 거래 가능','t1.riskHelp':'0~39 정상 · 40~69 사람 검토 · 70 이상 노출 중단<br>점수는 판단을 돕는 참고값입니다.','t1.catsLabel':'항목별 상태 점수 (높을수록 좋음)',
  't1.sum':'AI 검수 리포트 요약','t1.sumLine':'<b>한 줄 요약</b> 구조·서류 문제는 없고, 소모품 3건은 구매 전 가격 협의 대상입니다.',
  sm1:'<b>방식 아연 70% 소모</b> · 교체 권장 (견적 18만 원)',sm2:'<b>임펠러 마모</b> · 냉각 성능 저하 전 교체 (견적 12만 원)',sm3:'<b>메인세일 자외선 열화</b> · 2시즌 안 교체 예상',sm4:'<b>시운전</b> 냉간 시동 정상 · 최고 rpm 도달 · 전후진 전환 정상',
@@ -872,7 +927,7 @@ en:{
  't1.price':'Asking price (demo)','b.bid':'Start reverse auction','b.escrow':'Start safe escrow',
  't1.noacc':'Instead of "accident-free", we show this',
  na1:'<b>Public records</b> registered owner = verified ID · no liens · inspection valid',na2:'<b>Hull ID (HIN)</b> papers match the transom engraving',
- na3:'<b>On-site inspection</b> 54 items · A 41 · B 9 · C 3 · D 0 · unchecked 1',na4:'<b>Seller disclosure</b> signed "none" for flooding, grounding, fire · rudder bearing replaced in 2022',na5:'<b>Not checked</b> masthead equipment → not marked as "OK"',
+ na3:'<b>On-site inspection</b> 41 items · A 34 · B 3 · C 3 · D 0 · unchecked 1',na4:'<b>Seller disclosure</b> signed "none" for flooding, grounding, fire · rudder bearing replaced in 2022',na5:'<b>Not checked</b> masthead equipment → not marked as "OK"',
  't1.risk':'AI risk score','t1.riskLow':'Low · OK to trade','t1.riskHelp':'0–39 normal · 40–69 human review · 70+ hidden<br>The score supports, not replaces, judgment.','t1.catsLabel':'Condition by area (higher is better)',
  't1.sum':'AI inspection summary','t1.sumLine':'<b>In one line</b> No structural or paperwork issues; 3 wear items to negotiate before purchase.',
  sm1:'<b>Sacrificial zinc 70% worn</b> · replace (est. ₩180k)',sm2:'<b>Impeller wear</b> · replace before cooling drops (est. ₩120k)',sm3:'<b>Mainsail UV wear</b> · replace within 2 seasons',sm4:'<b>Sea trial</b> cold start OK · max rpm reached · shifting OK',
@@ -902,7 +957,7 @@ en:{
 ja:{
  'nav.t0':'物件','nav.t1':'AI検査','nav.t2':'安心取引','nav.t3':'詐欺検知','nav.t4':'取引ナビ',
  badge:'デモ用の架空データ',
- pr1:'現地検査 <b>54項目</b>',pr2:'代金を<b>4段階で保管</b>',pr3:'詐欺の疑いは<b>即時凍結</b>',pr4:'海洋警察への<b>通報資料を支援</b>',
+ pr1:'現地検査 <b>41項目</b>',pr2:'代金を<b>4段階で保管</b>',pr3:'詐欺の疑いは<b>即時凍結</b>',pr4:'海洋警察への<b>通報資料を支援</b>',
  'home.brand':'マリンディーラー・釜山のヨット・ボート取引','home.title':'あなたの船に出会う、<br>いちばん簡単な方法','home.cta':'新しい航海のはじまり','home.sub':'検査済みの船だけを掲載し、引き渡しまで代金はマリンディーラーがお預かりします。',
  'home.stamp':'Beneteau Oceanis 46.1・現地検査済み・リスク22点','home.list':'検査済み物件','home.listSub':'物件・価格はすべてデモ用の架空データです',
  'f.type':'全ての船種','f.len':'全ての長さ','f.port':'全ての係留地','f.btn':'検索',
@@ -910,11 +965,11 @@ ja:{
  'cat.all':'すべて','cat.sail':'セーリングヨット','cat.motor':'モーターヨット','cat.power':'パワーボート','cat.fish':'釣り船','cat.pwc':'水上バイク等',
  'card.insp':'検査済み','card.risk':'リスク','card.blk':'AIが非表示にした物件','card.blkSub':'名義不一致・外部送金誘導の疑い',
  'sell.title':'逆オークションで船を売る','sell.sub':'写真と書類を登録するだけ。検査員が訪問し、認証ディーラーが価格を競います。','sell.btn':'販売を始める(デモ)',
- 'sell.s1':'写真・書類登録、本人確認、告知確約に署名','sell.s2':'検査員の現地訪問・54項目レポート','sell.s3':'ディーラー入札→最高額を選択→安心取引',
+ 'sell.s1':'写真・書類登録、本人確認、告知確約に署名','sell.s2':'検査員の現地訪問・41項目レポート','sell.s3':'ディーラー入札→最高額を選択→安心取引',
  't1.inspDate':'現地検査 2026-11-20(架空)','spec.len':'全長(34ft)','spec.eng':'エンジン・1,240時間','spec.cap':'定員','spec.port':'係留場所',
  't1.price':'希望価格(架空)','b.bid':'逆オークション開始','b.escrow':'安心取引を開始',
  't1.noacc':'「無事故」の代わりにこう示します',
- na1:'<b>公的記録</b> 登録名義=本人確認名・抵当なし・検査有効',na2:'<b>船体番号(HIN)照合</b> 書類と刻印が一致',na3:'<b>現地検査</b> 54項目・A41・B9・C3・D0・未確認1',na4:'<b>売主の告知確約</b> 浸水・座礁・火災「なし」に署名・2022年ラダーベアリング交換「あり」',na5:'<b>未確認</b> マストトップ機器 →「正常」とは書きません',
+ na1:'<b>公的記録</b> 登録名義=本人確認名・抵当なし・検査有効',na2:'<b>船体番号(HIN)照合</b> 書類と刻印が一致',na3:'<b>現地検査</b> 41項目・A34・B3・C3・D0・未確認1',na4:'<b>売主の告知確約</b> 浸水・座礁・火災「なし」に署名・2022年ラダーベアリング交換「あり」',na5:'<b>未確認</b> マストトップ機器 →「正常」とは書きません',
  't1.risk':'AIリスクスコア','t1.riskLow':'低・通常取引可','t1.riskHelp':'0〜39 正常・40〜69 人が確認・70以上 非表示<br>スコアは判断を助ける参考値です。','t1.catsLabel':'項目別の状態(高いほど良好)',
  't1.sum':'AI検査レポート要約','t1.sumLine':'<b>一言で</b> 構造・書類の問題はなく、消耗品3件は購入前の価格交渉対象です。',
  sm1:'<b>防食亜鉛70%消耗</b>・交換推奨(見積18万ウォン)',sm2:'<b>インペラー摩耗</b>・交換推奨(見積12万ウォン)',sm3:'<b>メインセイルの紫外線劣化</b>・2シーズン内に交換',sm4:'<b>試運転</b> 冷間始動正常・最高回転到達・前後進切替正常',
@@ -944,7 +999,7 @@ ja:{
 zh:{
  'nav.t0':'船只','nav.t1':'AI检验','nav.t2':'安全托管','nav.t3':'欺诈检测','nav.t4':'交易导航',
  badge:'演示用虚拟数据',
- pr1:'现场检验 <b>54项</b>',pr2:'货款<b>分4阶段托管</b>',pr3:'可疑交易<b>立即冻结</b>',pr4:'协助准备<b>海警举报材料</b>',
+ pr1:'现场检验 <b>41项</b>',pr2:'货款<b>分4阶段托管</b>',pr3:'可疑交易<b>立即冻结</b>',pr4:'协助准备<b>海警举报材料</b>',
  'home.brand':'MarineDealer·釜山游艇交易','home.title':'遇见你的船,<br>最简单的方法','home.cta':'开启新的航程','home.sub':'只上架检验过的船,货款由MarineDealer托管至交船。',
  'home.stamp':'Beneteau Oceanis 46.1·已现场检验·风险22分','home.list':'已检验船只','home.listSub':'所有船只和价格均为演示用虚拟数据',
  'f.type':'全部船型','f.len':'全部长度','f.port':'全部泊位','f.btn':'搜索',
@@ -952,11 +1007,11 @@ zh:{
  'cat.all':'全部','cat.sail':'帆船','cat.motor':'机动游艇','cat.power':'快艇','cat.fish':'钓鱼船','cat.pwc':'水上摩托等',
  'card.insp':'已检验','card.risk':'风险','card.blk':'已被AI下架','card.blkSub':'船主不符·疑似诱导站外转账',
  'sell.title':'用反向拍卖卖船','sell.sub':'只需上传照片和文件。检验员上门,认证经销商竞价。','sell.btn':'开始出售(演示)',
- 'sell.s1':'上传照片和文件、实名认证、签署告知承诺','sell.s2':'检验员上门·54项报告','sell.s3':'经销商出价→选最高价→安全交易',
+ 'sell.s1':'上传照片和文件、实名认证、签署告知承诺','sell.s2':'检验员上门·41项报告','sell.s3':'经销商出价→选最高价→安全交易',
  't1.inspDate':'现场检验 2026-11-20(虚拟)','spec.len':'船长(34ft)','spec.eng':'发动机·1,240小时','spec.cap':'载客','spec.port':'泊位',
  't1.price':'期望价格(虚拟)','b.bid':'开始反向拍卖','b.escrow':'开始安全交易',
  't1.noacc':'我们不说"无事故",而是这样展示',
- na1:'<b>公共记录</b> 登记船主=实名认证·无抵押·检验有效',na2:'<b>船体编号(HIN)核对</b> 文件与刻印一致',na3:'<b>现场检验</b> 54项·A41·B9·C3·D0·未检1',na4:'<b>卖家告知承诺</b> 进水·搁浅·火灾签署"无"·2022年更换舵轴承"有"',na5:'<b>未检查</b> 桅顶设备 → 不标为"正常"',
+ na1:'<b>公共记录</b> 登记船主=实名认证·无抵押·检验有效',na2:'<b>船体编号(HIN)核对</b> 文件与刻印一致',na3:'<b>现场检验</b> 41项·A34·B3·C3·D0·未检1',na4:'<b>卖家告知承诺</b> 进水·搁浅·火灾签署"无"·2022年更换舵轴承"有"',na5:'<b>未检查</b> 桅顶设备 → 不标为"正常"',
  't1.risk':'AI风险评分','t1.riskLow':'低·可正常交易','t1.riskHelp':'0–39 正常·40–69 人工复核·70以上 下架<br>评分仅作辅助判断。','t1.catsLabel':'各部分状态(越高越好)',
  't1.sum':'AI检验报告摘要','t1.sumLine':'<b>一句话</b> 结构和文件无问题,3项耗材可在购买前议价。',
  sm1:'<b>防腐锌块消耗70%</b>·建议更换(估价18万韩元)',sm2:'<b>叶轮磨损</b>·建议更换(估价12万韩元)',sm3:'<b>主帆紫外线老化</b>·两季内需更换',sm4:'<b>试航</b> 冷启动正常·达到最高转速·前进后退切换正常',
@@ -994,15 +1049,19 @@ Object.assign(I18N.ko,{'info.title':'검수 · 판매자 · 시세','info.insp':
 Object.assign(I18N.en,{'info.title':'Inspection · Seller · Market','info.insp':'Inspection','info.inspector':'Inspector (demo)','info.when':'Date & time','info.how':'Method','info.howV':'Hauled out + 40-min sea trial','info.media':'Records','info.mediaV':'128 photos · 6 videos','info.seller':'Seller','info.id':'ID verified','info.owner':'Registered owner match','info.since':'Member · deals','info.sinceV':'2 years · 1 deal','info.sign':'Disclosure signed','ok':'OK','info.market':'Market range','info.marketSub':'12 similar listings · 2017–2021 · 30–36ft','info.this':'This boat','info.note':'All values are fictional demo data.','f.s':'~ 25ft','f.m':'25 ~ 35ft','f.l':'35ft ~','log.empty':'No activity yet. Press "Start stage 1".','why.late':'Title transfer more than 30 days late','why.defect':'Major defect · buyer cancelled','why.tail':'The seller account keeps a record.','d1':'Gwangan Marine (verified dealer)','d2':'Suyeong Bay Yachts (verified dealer)','d3':'Private buyer K** (ID verified)'});
 Object.assign(I18N.ja,{'info.title':'検査・売主・相場','info.insp':'検査情報','info.inspector':'検査員(架空)','info.when':'検査日時','info.how':'検査方法','info.howV':'陸揚げ+試運転40分','info.media':'記録','info.mediaV':'写真128枚・動画6本','info.seller':'売主','info.id':'本人確認','info.owner':'登録名義の一致','info.since':'登録・取引','info.sinceV':'2年・取引1件','info.sign':'告知確約の署名','ok':'確認済み','info.market':'相場の範囲','info.marketSub':'類似物件12件・2017–2021・30–36ft','info.this':'この物件','info.note':'すべてデモ用の架空の値です。','log.empty':'まだ記録はありません。「第1段階を開始」を押してください。','why.late':'名義変更が30日以上遅延','why.defect':'重大な欠陥・買主が契約解除','why.tail':'売主アカウントに記録が残ります。','d1':'広安マリン(認証ディーラー)','d2':'水営湾ヨット商会(認証ディーラー)','d3':'個人 K**(本人確認済み)'});
 Object.assign(I18N.zh,{'info.title':'检验·卖家·行情','info.insp':'检验信息','info.inspector':'检验员(虚拟)','info.when':'检验时间','info.how':'检验方式','info.howV':'上岸检查+试航40分钟','info.media':'记录','info.mediaV':'照片128张·视频6段','info.seller':'卖家','info.id':'实名认证','info.owner':'登记船主一致','info.since':'注册·交易','info.sinceV':'2年·交易1笔','info.sign':'告知承诺签署','ok':'已确认','info.market':'行情范围','info.marketSub':'同类船只12条·2017–2021·30–36ft','info.this':'本船','info.note':'所有数值均为演示用虚拟数据。','log.empty':'暂无记录。请点击"开始第1阶段"。','why.late':'过户延迟超过30天','why.defect':'重大缺陷·买家解除合同','why.tail':'卖家账户将留下记录。','d1':'广安码头(认证经销商)','d2':'水营湾游艇商会(认证经销商)','d3':'个人 K**(已实名)'});
-Object.assign(I18N.ko,{'team.title':'마린딜러를 만드는 사람들','team.sub':'올리브 유니버스 · 역할은 제안이며 팀이 확정합니다','biz.team':'만든 팀','r1':'기획','lead':'팀장','r1d':'서비스 설계, 발표','r2':'검수 총괄','r2d':'54개 항목 체크리스트, 검수원 교육','r3':'안전거래 · 법무','r3d':'에스크로 단계, 약관, 분쟁 기준','r4':'AI · 개발','r4d':'리스크 점수, 사기 탐지, 내비게이터','tbd':'이름: 팀이 정함','center.title':'마린딜러 검수 센터','center.sub':'배를 직접 보고, 검수원에게 결과를 설명 듣는 곳','center.what':'하는 일','center.whatV':'현장 검수 · 시운전 동행 · 서류 확인','center.loc':'위치','center.hours':'운영 시간','biz.name':'상호','biz.workname':'(가칭)','biz.ceo':'대표','biz.reg':'사업자등록번호','biz.mail':'통신판매업 신고','biz.priv':'개인정보 보호책임자','biz.cs':'고객센터','biz.addr':'주소','biz.host':'호스팅','biz.pending':'출시 전 등록','biz.tbd':'팀이 정함','foot.tag':'내 배를 만나는 가장 쉬운 방법','lg.terms':'이용약관 (초안)','lg.privacy':'개인정보처리방침 (초안)','lg.contact':'문의하기','lg.close':'닫기','lg.draft':'초안 · 법률 검토 전 · 시연용 [확인 필요]','lg.koOnly':'','toast.contact':'고객센터는 출시 전에 엽니다. 지금은 마린 선장이 안내해 드려요.','g.contact':'문의'});
+Object.assign(I18N.ko,{'team.title':'마린딜러를 만드는 사람들','team.sub':'올리브 유니버스 · 역할은 제안이며 팀이 확정합니다','biz.team':'만든 팀','r1':'기획','lead':'팀장','r1d':'서비스 설계, 발표','r2':'검수 총괄','r2d':'41개 항목 체크리스트, 검수원 교육','r3':'안전거래 · 법무','r3d':'에스크로 단계, 약관, 분쟁 기준','r4':'AI · 개발','r4d':'리스크 점수, 사기 탐지, 내비게이터','tbd':'이름: 팀이 정함','center.title':'마린딜러 검수 센터','center.sub':'배를 직접 보고, 검수원에게 결과를 설명 듣는 곳','center.what':'하는 일','center.whatV':'현장 검수 · 시운전 동행 · 서류 확인','center.loc':'위치','center.hours':'운영 시간','biz.name':'상호','biz.workname':'(가칭)','biz.ceo':'대표','biz.reg':'사업자등록번호','biz.mail':'통신판매업 신고','biz.priv':'개인정보 보호책임자','biz.cs':'고객센터','biz.addr':'주소','biz.host':'호스팅','biz.pending':'출시 전 등록','biz.tbd':'팀이 정함','foot.tag':'내 배를 만나는 가장 쉬운 방법','lg.terms':'이용약관 (초안)','lg.privacy':'개인정보처리방침 (초안)','lg.contact':'문의하기','lg.close':'닫기','lg.draft':'초안 · 법률 검토 전 · 시연용 [확인 필요]','lg.koOnly':'','toast.contact':'고객센터는 출시 전에 엽니다. 지금은 마린 선장이 안내해 드려요.','g.contact':'문의'});
 Object.assign(I18N.en,{'team.title':'The people behind MarineDealer','team.sub':'Team Olive Universe · roles are a proposal for the team to confirm','biz.team':'Team','r1':'Planning','lead':'Team lead','r1d':'Service design, pitch','r2':'Head of inspection','r2d':'54-point checklist, inspector training','r3':'Escrow · Legal','r3d':'Escrow stages, terms, dispute rules','r4':'AI · Engineering','r4d':'Risk score, fraud detection, navigator','tbd':'Name: to be decided','center.title':'MarineDealer inspection center','center.sub':'See the boat in person and hear the results from an inspector','center.what':'What we do','center.whatV':'On-site inspection · sea-trial escort · paper check','center.loc':'Location','center.hours':'Hours','biz.name':'Company','biz.workname':'(working name)','biz.ceo':'CEO','biz.reg':'Business reg. no.','biz.mail':'E-commerce reg.','biz.priv':'Privacy officer','biz.cs':'Customer center','biz.addr':'Address','biz.host':'Hosting','biz.pending':'Registered before launch','biz.tbd':'To be decided','foot.tag':'The easiest way to meet your boat','lg.terms':'Terms (draft)','lg.privacy':'Privacy policy (draft)','lg.contact':'Contact','lg.close':'Close','lg.draft':'Draft · not yet legally reviewed · demo','lg.koOnly':'The draft is available in Korean only.','toast.contact':'Our customer center opens before launch. For now, Captain Marin will guide you.','g.contact':'Contact'});
-Object.assign(I18N.ja,{'team.title':'マリンディーラーをつくる人たち','team.sub':'オリーブ・ユニバース・役割は提案でチームが確定します','biz.team':'制作チーム','r1':'企画','lead':'チームリーダー','r1d':'サービス設計、発表','r2':'検査統括','r2d':'54項目チェックリスト、検査員教育','r3':'安心取引・法務','r3d':'エスクロー段階、約款、紛争基準','r4':'AI・開発','r4d':'リスクスコア、詐欺検知、ナビ','tbd':'名前:チームが決定','center.title':'マリンディーラー検査センター','center.sub':'船を直接見て、検査員から結果の説明を受ける場所','center.what':'業務','center.whatV':'現地検査・試運転同行・書類確認','center.loc':'所在地','center.hours':'営業時間','biz.name':'商号','biz.workname':'(仮称)','biz.ceo':'代表','biz.reg':'事業者登録番号','biz.mail':'通信販売業届出','biz.priv':'個人情報保護責任者','biz.cs':'カスタマーセンター','biz.addr':'住所','biz.host':'ホスティング','biz.pending':'リリース前に登録','biz.tbd':'チームが決定','foot.tag':'あなたの船に出会う、いちばん簡単な方法','lg.terms':'利用規約(草案)','lg.privacy':'個人情報処理方針(草案)','lg.contact':'お問い合わせ','lg.close':'閉じる','lg.draft':'草案・法務確認前・デモ用','lg.koOnly':'草案は韓国語のみです。','toast.contact':'カスタマーセンターはリリース前に開設します。今はマリン船長がご案内します。','g.contact':'問い合わせ'});
-Object.assign(I18N.zh,{'team.title':'打造MarineDealer的人','team.sub':'橄榄宇宙团队·分工为提议,由团队确定','biz.team':'制作团队','r1':'策划','lead':'组长','r1d':'服务设计、路演','r2':'检验负责人','r2d':'54项检查清单、检验员培训','r3':'安全交易·法务','r3d':'托管阶段、条款、纠纷标准','r4':'AI·开发','r4d':'风险评分、欺诈检测、导航','tbd':'姓名:待团队确定','center.title':'MarineDealer检验中心','center.sub':'亲眼看船,听检验员讲解结果的地方','center.what':'业务','center.whatV':'现场检验·陪同试航·文件核验','center.loc':'地址','center.hours':'营业时间','biz.name':'商号','biz.workname':'(暂定名)','biz.ceo':'代表','biz.reg':'营业执照号','biz.mail':'通信销售业申报','biz.priv':'个人信息保护负责人','biz.cs':'客服中心','biz.addr':'地址','biz.host':'托管','biz.pending':'上线前登记','biz.tbd':'待团队确定','foot.tag':'遇见你的船,最简单的方法','lg.terms':'使用条款(草案)','lg.privacy':'隐私政策(草案)','lg.contact':'联系我们','lg.close':'关闭','lg.draft':'草案·未经法律审核·演示用','lg.koOnly':'草案仅有韩文版。','toast.contact':'客服中心将在上线前开通。现在由马林船长为您引导。','g.contact':'咨询'});
+Object.assign(I18N.ja,{'team.title':'マリンディーラーをつくる人たち','team.sub':'オリーブ・ユニバース・役割は提案でチームが確定します','biz.team':'制作チーム','r1':'企画','lead':'チームリーダー','r1d':'サービス設計、発表','r2':'検査統括','r2d':'41項目チェックリスト、検査員教育','r3':'安心取引・法務','r3d':'エスクロー段階、約款、紛争基準','r4':'AI・開発','r4d':'リスクスコア、詐欺検知、ナビ','tbd':'名前:チームが決定','center.title':'マリンディーラー検査センター','center.sub':'船を直接見て、検査員から結果の説明を受ける場所','center.what':'業務','center.whatV':'現地検査・試運転同行・書類確認','center.loc':'所在地','center.hours':'営業時間','biz.name':'商号','biz.workname':'(仮称)','biz.ceo':'代表','biz.reg':'事業者登録番号','biz.mail':'通信販売業届出','biz.priv':'個人情報保護責任者','biz.cs':'カスタマーセンター','biz.addr':'住所','biz.host':'ホスティング','biz.pending':'リリース前に登録','biz.tbd':'チームが決定','foot.tag':'あなたの船に出会う、いちばん簡単な方法','lg.terms':'利用規約(草案)','lg.privacy':'個人情報処理方針(草案)','lg.contact':'お問い合わせ','lg.close':'閉じる','lg.draft':'草案・法務確認前・デモ用','lg.koOnly':'草案は韓国語のみです。','toast.contact':'カスタマーセンターはリリース前に開設します。今はマリン船長がご案内します。','g.contact':'問い合わせ'});
+Object.assign(I18N.zh,{'team.title':'打造MarineDealer的人','team.sub':'橄榄宇宙团队·分工为提议,由团队确定','biz.team':'制作团队','r1':'策划','lead':'组长','r1d':'服务设计、路演','r2':'检验负责人','r2d':'41项检查清单、检验员培训','r3':'安全交易·法务','r3d':'托管阶段、条款、纠纷标准','r4':'AI·开发','r4d':'风险评分、欺诈检测、导航','tbd':'姓名:待团队确定','center.title':'MarineDealer检验中心','center.sub':'亲眼看船,听检验员讲解结果的地方','center.what':'业务','center.whatV':'现场检验·陪同试航·文件核验','center.loc':'地址','center.hours':'营业时间','biz.name':'商号','biz.workname':'(暂定名)','biz.ceo':'代表','biz.reg':'营业执照号','biz.mail':'通信销售业申报','biz.priv':'个人信息保护负责人','biz.cs':'客服中心','biz.addr':'地址','biz.host':'托管','biz.pending':'上线前登记','biz.tbd':'待团队确定','foot.tag':'遇见你的船,最简单的方法','lg.terms':'使用条款(草案)','lg.privacy':'隐私政策(草案)','lg.contact':'联系我们','lg.close':'关闭','lg.draft':'草案·未经法律审核·演示用','lg.koOnly':'草案仅有韩文版。','toast.contact':'客服中心将在上线前开通。现在由马林船长为您引导。','g.contact':'咨询'});
 // 사진 출처 (Unsplash 라이선스 · assets/candidates/CREDITS.md)
 Object.assign(I18N.ko,{'credit':'매물 카드·첫 화면 사진 4장: Unsplash (Evan Smogor, Alina Kacharho, Austin Hervias, Daniel Mainye) · 실제 매물과 같은 배가 아닌 예시 사진입니다.'});
 Object.assign(I18N.en,{'credit':'Four listing/hero photos: Unsplash (Evan Smogor, Alina Kacharho, Austin Hervias, Daniel Mainye) · example photos, not the actual boats listed.'});
 Object.assign(I18N.ja,{'credit':'物件カード・トップ写真4枚: Unsplash (Evan Smogor, Alina Kacharho, Austin Hervias, Daniel Mainye)・実際の物件とは別の船のサンプル写真です。'});
 Object.assign(I18N.zh,{'credit':'船只卡片与首页照片4张: Unsplash (Evan Smogor, Alina Kacharho, Austin Hervias, Daniel Mainye)·为示例照片,并非实际在售船只。'});
+Object.assign(I18N.ko,{'fee.title':'이용 요금','fee.sub':'A안 · 설계 가정 · 금액은 팀이 정함','fee.1who':'판매자 · 거래가 끝날 때','fee.1t':'거래 수수료','fee.1v':'거래가의 2%','fee.1d':'4단계 정산 때 맡아 둔 돈에서 떼고 지급합니다. 상한은 팀이 정합니다. 거래가 안 되면 0원. 예: 2억 2,500만 원 거래면 450만 원 (가상).','fee.2who':'판매자 · 검수를 신청할 때','fee.2t':'현장 검수 수수료','fee.2v':'[팀이 정함]','fee.2d':'검수원이 41개 항목을 보고 리포트를 올립니다. 검수 끝난 배만 매물로 노출됩니다.','fee.3who':'인증 딜러 · 입찰할 때','fee.3t':'딜러 입찰 이용료','fee.3v':'[팀이 정함]','fee.3d':'검수 끝난 매물에만 입찰합니다. 월 이용료로 할지 건당으로 할지도 팀이 정합니다.','fee.note':'매수인 수수료는 없습니다. 맡긴 대금은 자격 있는 결제·에스크로 사업자가 보관하는 구조로 설계했습니다 (제휴 전). 비율·금액은 모두 설계 가정이며 법률 검토 전입니다.'});
+Object.assign(I18N.en,{'fee.title':'Fees','fee.sub':'Option A · design assumption · amounts set by the team','fee.1who':'Seller · when the deal closes','fee.1t':'Transaction fee','fee.1v':'2% of the sale price','fee.1d':'Deducted from the held funds at step 4 settlement. A cap will be set by the team. No sale, no fee. Example: a KRW 225M deal pays KRW 4.5M (fictional).','fee.2who':'Seller · when requesting inspection','fee.2t':'On-site inspection fee','fee.2v':'[Set by team]','fee.2d':'An inspector checks 41 items and posts a report. Only inspected boats are listed.','fee.3who':'Certified dealer · when bidding','fee.3t':'Dealer bidding fee','fee.3v':'[Set by team]','fee.3d':'Dealers bid only on inspected listings. Monthly or per-bid pricing is still to be decided.','fee.note':'Buyers pay no fee. Funds are designed to be held by a licensed payment/escrow provider (no partnership yet). All rates and amounts are design assumptions pending legal review.'});
+Object.assign(I18N.ja,{'fee.title':'利用料金','fee.sub':'A案・設計上の仮定・金額はチームが決定','fee.1who':'売主・取引完了時','fee.1t':'取引手数料','fee.1v':'取引額の2%','fee.1d':'4段階目の精算時に預かり金から差し引いて支払います。上限はチームが決めます。取引不成立なら0円。例: 2億2,500万ウォンの取引で450万ウォン(架空)。','fee.2who':'売主・検査申込時','fee.2t':'現地検査料','fee.2v':'[チームが決定]','fee.2d':'検査員が41項目を確認しレポートを掲載します。検査済みの船だけが掲載されます。','fee.3who':'認証ディーラー・入札時','fee.3t':'ディーラー入札利用料','fee.3v':'[チームが決定]','fee.3d':'検査済み物件にのみ入札します。月額か件数ごとかもチームが決めます。','fee.note':'買主の手数料はありません。代金は資格のある決済・エスクロー事業者が保管する設計です(提携前)。比率・金額はすべて設計上の仮定で、法務確認前です。'});
+Object.assign(I18N.zh,{'fee.title':'使用费用','fee.sub':'A方案·设计假设·金额由团队决定','fee.1who':'卖家·交易完成时','fee.1t':'交易手续费','fee.1v':'交易额的2%','fee.1d':'在第4步结算时从托管款中扣除后支付。上限由团队决定。未成交则为0。例:2.25亿韩元的交易为450万韩元(虚构)。','fee.2who':'卖家·申请检验时','fee.2t':'现场检验费','fee.2v':'[由团队决定]','fee.2d':'检验员检查54个项目并发布报告。只有检验完成的船只才会上架。','fee.3who':'认证经销商·出价时','fee.3t':'经销商出价使用费','fee.3v':'[由团队决定]','fee.3d':'仅可对检验完成的船只出价。按月收费还是按次收费也由团队决定。','fee.note':'买家无需支付手续费。货款按设计由有资质的支付·托管机构保管(尚未合作)。所有比率与金额均为设计假设,尚待法律审核。'});
 // 매물 상세 화면 (관심 수는 가상)
 Object.assign(I18N.ko,{'pd.back':'매물 목록','pd.loa':'전장 (LOA)','pd.id':'매물 번호','pd.risk':'리스크 24점','pd.ai':'AI 검수 결과','pd.meta0':'입찰 전 · 관심 41 (가상)','pd.meta':'입찰 {{n}}건 · 최고 {{p}} (가상)'});
 Object.assign(I18N.en,{'pd.back':'All listings','pd.loa':'Length (LOA)','pd.id':'Listing ID','pd.risk':'Risk 24','pd.ai':'AI inspection','pd.meta0':'No bids yet · 41 watching (demo)','pd.meta':'{{n}} bids · best {{p}} (demo)'});
@@ -1172,7 +1231,7 @@ function renderCards(){
   if(F.sort==='pLow') items.sort((a,b)=>a.man-b.man); else if(F.sort==='pHigh') items.sort((a,b)=>b.man-a.man); else if(F.sort==='len') items.sort((a,b)=>b.ft-a.ft);
   $('#rCount').textContent=t('f.count',{n:items.length});
   const n=activeFilters(); $('#fToggleTxt').textContent=t('f.title')+(n?` (${n})`:'');
-  $('#cards').innerHTML=items.map(l=>`<button class="lcard ${l.blocked?'blocked':''}" data-go="${l.go||''}" ${l.user?`data-user="1" data-tx="${esc(l.tx||'')}"`:''}>
+  $('#cards').innerHTML=items.map(l=>`<button class="lcard ${l.blocked?'blocked':''}" data-go="${l.go||''}" ${l.user?`data-user="1" data-tx="${esc(l.tx||'')}"`:''} ${l.server&&!l.blocked?`data-sid="${esc(l.id)}"`:''}>
     <div class="im">${imgTag({...l.photo,alt:t('cat.'+l.type)+' '+l.nm})}<div class="badges">${l.blocked?'':l.review?`<span class="rev">${IC.hour}${t('card.review')}</span>`:`<span class="ok">${IC.check}${t('card.insp')}</span>`}<span>${t('cat.'+l.type)}</span></div>
       <div class="blk"><div>${IC.octx}${t('card.blk')}<small>${l.user?esc(((l.sigs||[]).slice().sort((a,b)=>b.p-a.p)[0]||{})[LANG==='ko'?'ko':'en']||''):t('card.blkSub')}</small></div></div></div>
     <div class="bd"><div class="nm">${boatName(l)}</div>
@@ -1199,7 +1258,7 @@ $('#fBody').addEventListener('input',e=>{ const k=e.target.dataset.f; if(!k) ret
 $('#fSort').addEventListener('change',e=>{ F.sort=e.target.value; renderCards(); });
 $('#market').addEventListener('click',e=>{ if(e.target.closest('[data-reset]')) resetFilters(); });
 $('#fToggle').addEventListener('click',()=>{ const open=$('#filters').classList.toggle('open'); $('#fToggle').setAttribute('aria-expanded',open); });
-$('#cards').addEventListener('click',e=>{const b=e.target.closest('.lcard'); if(!b) return; const g=b.dataset.go; if(g==='t3'){ cur=TX.find(x=>x.id===b.dataset.tx)||TX.find(x=>x.lvl==='bad')||TX[0]; renderTx(); } if(g) show(g); else toast(b.dataset.user?t('toast.review'):t('toast.detail'));});
+$('#cards').addEventListener('click',e=>{const b=e.target.closest('.lcard'); if(!b) return; if(b.dataset.sid) return openBid(b.dataset.sid); const g=b.dataset.go; if(g==='t3'){ cur=TX.find(x=>x.id===b.dataset.tx)||TX.find(x=>x.lvl==='bad')||TX[0]; renderTx(); } if(g) show(g); else toast(b.dataset.user?t('toast.review'):t('toast.detail'));});
 
 $('#heroCta').addEventListener('click',()=>$('#market').scrollIntoView({behavior:'smooth',block:'start'}));
 
@@ -1258,9 +1317,12 @@ function renderInfo(){
 const BEST_BID=22650;
 function pdMeta(){ $('#t1Meta').textContent=bidsDone?t('pd.meta',{n:3,p:fmtMan(BEST_BID)}):t('pd.meta0'); }
 function renderT1(){
-  renderInfo();
+  renderInfo(); renderSum();
   $('#t1Price').textContent=fmtMan(22500);
   pdMeta();
+  /* 영역별 등급 개수는 검수 기록(inspRecord)에서 계산한다: 선체 H · 기관 E · 전장 L-01~09 · 선실 L-10~11 */
+  const rec=inspRecord(), AREA_OF=no=>no[0]==='H'?'a.hull':no[0]==='E'?'a.eng':/^L-(10|11)$/.test(no)?'a.cabin':no[0]==='L'?'a.elec':'';
+  AREAS.forEach(x=>{ const gr={}; rec.filter(r=>AREA_OF(r.no)===x.a).forEach(r=>gr[r.g]=(gr[r.g]||0)+1); x.gr=Object.fromEntries(['A','B','C','D','N'].filter(g=>gr[g]).map(g=>[g,gr[g]])); });
   $('#itiles').innerHTML=AREAS.map((x,i)=>{const p=PH[x.photo];return `<button class="itile" data-p="${x.photo}">
    <div class="im">${imgTag({...p,fit:'cover',zoom:'',pos:p.pos||'50% 55%',alt:t(x.a)})}<span class="area">${t(x.a)}</span><span class="sc">${x.score}</span></div>
    <div class="bd"><div class="grades">${Object.entries(x.gr).map(([g,n])=>`<span class="g${g}">${g==='N'?t('n.na'):g} ${n}</span>`).join('')}</div>
@@ -1271,6 +1333,56 @@ function renderT1(){
   renderThumbs(); go(gi);
 }
 $('#itiles').addEventListener('click',e=>{const b=e.target.closest('.itile'); if(!b) return; go(+b.dataset.p); window.scrollTo({top:0,behavior:'smooth'});});
+
+/* ================= AI 검수 요약 · 우리가 만든 규칙형 문장 만들기 (2026-11-25) =================
+   검수 기록(항목 41개 × 등급 A~D·N)을 넣으면 규칙대로 요약 문장을 만든다. 외부 AI 없음.
+   규칙: D(중대)가 있으면 맨 앞에 쓰고 안전거래 보류(약관 제7조)를 알림 → C(수리 필요)는 견적과 함께 → N(확인 불가)은 "정상 아님"으로 따로 → 시운전 결과.
+   항목 이름은 기준서 조각(KB)에서 가져온다. 아래 검수 기록 값은 시연용 가상 값이다. */
+const INSP_DEMO={ 'H-06':['B','데크 논슬립 패드 일부 마모'], 'H-09':['C','메인세일 자외선 열화 · 2시즌 안 교체 예상'], 'H-10':['C','방식 아연 70% 소모 · 교체 권장',18],
+  'E-02':['A','냉간 시동 정상'], 'E-04':['C','임펠러 마모 · 냉각 성능 저하 전 교체 권장',12], 'E-08':['B','연료 필터 교체 주기 도래'],
+  'E-10':['A','저속·순항·최고 rpm 도달 · 전후진 전환 정상'], 'L-03':['N','계류장 육상전원이 연결되지 않아 확인 못 함'], 'L-11':['B','청수 펌프 작동 소음'] };
+let sumDemoD=false;   /* 시연 단추: "중대 결함이 있었다면?" */
+function inspRecord(){
+  const items=KB.filter(k=>/^1절 1-[1-4] /.test(k.ref)).map(k=>{ const no=k.title.split(' ')[0]; const v=INSP_DEMO[no]||['A','']; return {no,name:k.title.slice(no.length+1),g:v[0],note:v[1],cost:v[2]||0}; });
+  if(sumDemoD){ const e=items.find(x=>x.no==='E-02'); if(e) Object.assign(e,{g:'D',note:'냉간 시동 불가 (시연용 가정)',cost:0}); }
+  return items;
+}
+function summarizeInsp(items){
+  const cnt={A:0,B:0,C:0,D:0,N:0}; items.forEach(x=>cnt[x.g]++);
+  const by=g=>items.filter(x=>x.g===g), cost=items.reduce((a,x)=>a+(x.cost||0),0);
+  const parts=[];
+  if(cnt.D) parts.push(t('gs.d',{n:cnt.D}));
+  else if(cnt.C) parts.push(t('gs.c',{n:cnt.C})+(cost?' '+t('gs.cost',{c:fmtMan(cost)}):''));
+  else parts.push(t('gs.clean'));
+  if(cnt.N) parts.push(t('gs.n',{n:cnt.N}));
+  const trial=items.find(x=>x.no==='E-10');
+  const rows=[...by('D'),...by('C'),...by('N'),...(trial&&trial.g==='A'?[trial]:[])];
+  return {cnt,line:parts.join(' '),rows,total:items.length,lvl:cnt.D?'bad':cnt.C||cnt.N?'warn':'ok'};
+}
+function renderSum(){
+  const s=summarizeInsp(inspRecord()), cls={A:'ok',B:'ok',C:'warn',D:'bad',N:'na'};
+  $('#aiSum').innerHTML=`<div class="ai-sum"><b>${esc(t('gs.one'))}</b> ${esc(s.line)}</div>
+    <div class="grades" style="margin:8px 0">${['A','B','C','D','N'].filter(g=>s.cnt[g]).map(g=>`<span class="g${g}">${g==='N'?esc(t('n.na')):g} ${s.cnt[g]}</span>`).join('')}</div>
+    <ul class="chk">${s.rows.map(x=>`<li><span class="ic ${cls[x.g]}">${x.g==='N'?'?':x.g}</span><div><b>${esc(x.no)} ${esc(x.name)}</b> · ${esc(x.note)}${x.cost?` (${esc(t('gs.est'))} ${fmtMan(x.cost)})`:''}</div></li>`).join('')}</ul>
+    <p class="muted" style="font-size:12.5px;margin:8px 0 0">${esc(t('gs.how',{n:s.total}))}${LANG==='ko'?'':' · '+esc(t('gs.koSrc'))}</p>`;
+  /* 오른쪽 '무사고 대신' 카드의 현장 검수 줄·확인 못 한 것 줄도 같은 검수 기록에서 */
+  const c=s.cnt, na=s.rows.filter(x=>x.g==='N');
+  const n3=$('#noAcc [data-i18n-html="na3"]'); if(n3) n3.innerHTML=t('na3x',{n:s.total,a:c.A,b:c.B,c:c.C,d:c.D,x:c.N});
+  const n5=$('#noAcc [data-i18n-html="na5"]'); if(n5) n5.innerHTML=t('na5x',{w:na.length?esc(na.map(x=>x.no+' '+x.name).join(', ')):t('na5none')});
+  const i3=n3&&n3.previousElementSibling; if(i3){ i3.className='ic '+(c.D?'bad':c.C?'warn':'ok'); i3.textContent=c.D||c.C?'!':'✓'; }
+  $('#sumDemo').textContent=t(sumDemoD?'gs.demoOff':'gs.demoOn');
+  $('#sumDemo').setAttribute('aria-pressed',sumDemoD);
+}
+$('#sumDemo').addEventListener('click',()=>{ sumDemoD=!sumDemoD; renderT1();
+  if(sumDemoD) say('E-02 냉간 시동이 D(중대)로 바뀌면, 요약 맨 앞에 바로 올라오고 안전거래가 다음 단계로 안 넘어갑니더.','If E-02 cold start becomes D (major), it jumps to the top and safe payment stops at this stage.',5); });
+Object.assign(I18N.ko,{'na3x':'<b>현장 검수</b> {{n}}개 항목 · A {{a}} · B {{b}} · C {{c}} · D {{d}} · 확인 불가 {{x}}','na5x':'<b>확인 못 한 것</b> {{w}} → "정상"으로 쓰지 않음','na5none':'없음'});
+Object.assign(I18N.en,{'na3x':'<b>On-site inspection</b> {{n}} items · A {{a}} · B {{b}} · C {{c}} · D {{d}} · unchecked {{x}}','na5x':'<b>Not checked</b> {{w}} → not marked as "OK"','na5none':'none'});
+Object.assign(I18N.ja,{'na3x':'<b>現地検査</b> {{n}}項目・A{{a}}・B{{b}}・C{{c}}・D{{d}}・未確認{{x}}','na5x':'<b>未確認</b> {{w}} →「正常」とは書きません','na5none':'なし'});
+Object.assign(I18N.zh,{'na3x':'<b>现场检验</b> {{n}}项·A{{a}}·B{{b}}·C{{c}}·D{{d}}·未检{{x}}','na5x':'<b>未检查</b> {{w}} → 不标为"正常"','na5none':'无'});
+Object.assign(I18N.ko,{'gs.one':'한 줄 요약','gs.d':'중대 결함(D) {{n}}건 — 안전·운항에 영향이 있어 이대로는 안전거래가 다음 단계로 넘어가지 않습니다 (약관 제7조).','gs.c':'중대 결함은 없고, 수리가 필요한 항목(C) {{n}}건은 구매 전 가격 협의 대상입니다.','gs.cost':'견적 합계 {{c}}.','gs.clean':'중대 결함과 수리가 필요한 항목이 없습니다.','gs.n':'확인 못 한 항목 {{n}}건은 "정상"으로 보지 않습니다.','gs.est':'견적','gs.how':'규칙형 요약 · 검수 항목 {{n}}개의 등급을 문장으로 만듦 · 외부 AI 없음 · 검수 값은 시연용 가상','gs.koSrc':'항목 설명은 한국어 원문','gs.demoOn':'시연: 중대 결함이 있었다면?','gs.demoOff':'시연 끄기 (원래 검수 결과)'});
+Object.assign(I18N.en,{'gs.one':'In one line','gs.d':'{{n}} major defect(s) (D) affecting safety or operation — safe payment will not move to the next stage (Terms Art. 7).','gs.c':'No major defects; {{n}} item(s) needing repair (C) are for price negotiation before purchase.','gs.cost':'Estimates total {{c}}.','gs.clean':'No major defects and nothing that needs repair.','gs.n':'{{n}} item(s) could not be checked and are not treated as "OK".','gs.est':'est.','gs.how':'Rule-based summary · grades of {{n}} inspection items turned into sentences · no external AI · demo values','gs.koSrc':'item notes in Korean','gs.demoOn':'Demo: what if there were a major defect?','gs.demoOff':'Turn demo off (actual result)'});
+Object.assign(I18N.ja,{'gs.one':'一言で','gs.d':'重大な欠陥(D){{n}}件 — 安全・運航に影響があるため、このままでは安全取引が次の段階に進みません(約款第7条)。','gs.c':'重大な欠陥はなく、修理が必要な項目(C){{n}}件は購入前の価格交渉の対象です。','gs.cost':'見積合計 {{c}}。','gs.clean':'重大な欠陥も修理が必要な項目もありません。','gs.n':'確認できなかった項目{{n}}件は「正常」とみなしません。','gs.est':'見積','gs.how':'ルール型要約・検査項目{{n}}個の等級を文章化・外部AIなし・検査値はデモ用の架空','gs.koSrc':'項目説明は韓国語原文','gs.demoOn':'デモ:重大な欠陥があったら?','gs.demoOff':'デモをオフ(元の結果)'});
+Object.assign(I18N.zh,{'gs.one':'一句话','gs.d':'重大缺陷(D){{n}}项 — 影响安全或航行,安全交易不会进入下一阶段(条款第7条)。','gs.c':'没有重大缺陷;需要维修的项目(C){{n}}项可在购买前议价。','gs.cost':'估价合计 {{c}}。','gs.clean':'没有重大缺陷,也没有需要维修的项目。','gs.n':'无法确认的项目{{n}}项不视为"正常"。','gs.est':'估价','gs.how':'规则型摘要·把{{n}}个检验项目的等级写成句子·不使用外部AI·检验值为演示用虚拟数据','gs.koSrc':'项目说明为韩文原文','gs.demoOn':'演示:如果有重大缺陷?','gs.demoOff':'关闭演示(原始结果)'});
 $('#gauge').style.background='conic-gradient(var(--ok) 86.4deg,var(--g-3) 0)';
 let bidding=false,bidsDone=false;
 $('#bidBtn').addEventListener('click',()=>{
@@ -1478,8 +1590,8 @@ $('#dlBtn').addEventListener('click',()=>{
 /* ================= 4. 내비게이터 (캐릭터가 답함) ================= */
 const QA=[
  {q:{ko:'부산에서 요트를 사고팔려면 어떤 순서예요?',en:'What are the steps to buy or sell a yacht in Busan?',ja:'釜山でヨットを売買する手順は?',zh:'在釜山买卖游艇的流程是?'},
-  a:{ko:'순서는 이렇습니더.<ol><li>판매자가 매물 올리고 본인인증, 고지 확약 서명</li><li>검수원이 가서 54개 항목 현장 검수</li><li>인증 딜러들이 역경매로 값 부르기</li><li>에스크로 4단계: 계약금 → 잔금·서류 → 명의이전·인도 → 정산</li></ol>지금 Sun Odyssey 349는 <b>{step}</b>이라예.',
-     en:'Here are the steps.<ol><li>Seller lists, verifies ID and signs the disclosure</li><li>Inspector checks 54 items on site</li><li>Verified dealers bid in a reverse auction</li><li>4-stage escrow: deposit → balance & papers → title & delivery → settlement</li></ol>The Sun Odyssey 349 is now at <b>{step}</b>.'}},
+  a:{ko:'순서는 이렇습니더.<ol><li>판매자가 매물 올리고 본인인증, 고지 확약 서명</li><li>검수원이 가서 41개 항목 현장 검수</li><li>인증 딜러들이 역경매로 값 부르기</li><li>에스크로 4단계: 계약금 → 잔금·서류 → 명의이전·인도 → 정산</li></ol>지금 Sun Odyssey 349는 <b>{step}</b>이라예.',
+     en:'Here are the steps.<ol><li>Seller lists, verifies ID and signs the disclosure</li><li>Inspector checks 41 items on site</li><li>Verified dealers bid in a reverse auction</li><li>4-stage escrow: deposit → balance & papers → title & delivery → settlement</li></ol>The Sun Odyssey 349 is now at <b>{step}</b>.'}},
  {q:{ko:'에스크로 돈은 언제 판매자한테 가요?',en:'When does the seller get the escrow money?',ja:'代金はいつ売主に渡りますか?',zh:'托管的钱什么时候给卖家?'},
   a:{ko:'배 받고 <b>72시간 시운전</b> 동안 이의가 없거나 "인수 확정"을 누르시면예, 2영업일 안에 수수료·차감액 빼고 넘어갑니더. 그 전에는 계약금도 판매자한테 안 갑니더.<span class="note">72시간·2영업일·수수료는 설계 가정</span>',
      en:'After a <b>72-hour sea trial</b> with no objection (or when you press "accept"), it goes to the seller within 2 business days, minus fees. Until then, not even the deposit is released.<span class="note">Periods and fee are design assumptions</span>'}},
@@ -1508,6 +1620,7 @@ function botMsg(html,p){ return `<div class="bot"><div class="av">${avatarImg(p)
 function renderNav(){
   $('#qlist').innerHTML=QA.map((x,i)=>`<button class="q" data-i="${i}">${tl(x.q)}</button>`).join('');
   $('#chat').innerHTML=botMsg(t2line('t4'),1);
+  $('#askIn').placeholder=t('ask.ph');
   paintPoses($('#chat'));
 }
 $('#qlist').addEventListener('click',e=>{
@@ -1518,6 +1631,58 @@ $('#qlist').addEventListener('click',e=>{
   setTimeout(()=>{ let a=(x.a[LANG]||x.a.en); if(!x.a[LANG]&&LANG!=='en') a='<span class="note" style="margin:0 0 6px">'+({ja:'※ 詳しい回答は英語で表示します',zh:'※ 详细回答以英文显示'}[LANG]||'')+'</span>'+a;
     chat.insertAdjacentHTML('beforeend',botMsg(a.replace('{step}',navStepText()),[9,0,5,4,0,7,8,5][b.dataset.i])); paintPoses(chat); chat.lastElementChild.scrollIntoView({behavior:'smooth',block:'nearest'}); },350);
 });
+
+/* ================= 거래 내비 · 우리가 만든 검색형 AI (2026-11-25) =================
+   외부 AI를 부르지 않는다. 운영 기준서(operations-standard.md)를 조각(KB)으로 나눠 넣고,
+   질문과 가장 가까운 조각을 BM25(두 글자 단위)로 찾아 기준서 문장 그대로 답한다. 근거 조항을 항상 붙인다.
+   점수가 낮으면 지어내지 않고 "기준서에 없다"고 답한다. KB는 tools/build-kb.js 로 다시 만든다. */
+const KB=/*KB:START*/[{"ref":"1절 1-0","title":"판정 등급 (A 양호 · B 경미 · C 주의 · D 중대 · N 확인 불가)","text":"A 양호: 기능·외관 정상, 없음 / B 경미: 사용 가능, 소모품 교체 권장, 가격 협의 참고 / C 주의: 수리 필요, 안전에는 당장 문제 없음, 판매자 고지 필수, 견적 첨부 / D 중대: 안전·운항에 영향, 또는 고지와 다름, 에스크로 보류 사유 (2절 7조) / N 확인 불가: 접근 불가·장비 부재, \"확인 못 함\"으로 표시, \"정상\"으로 쓰지 않음","tags":"검수 등급 리포트"},{"ref":"1절 1-1 H-01","title":"H-01 선체 외판 균열·변형","text":"확인 방법: 육안 + 두드림(타진) 검사 / 사진·증빙: 좌·우현, 선수·선미 전체 사진 / D(중대) 기준 예시: 구조부 균열, 충돌 흔적 수리 미고지","tags":"검수 선체 (Hull)"},{"ref":"1절 1-1 H-02","title":"H-02 수면 아래 선저 상태","text":"확인 방법: 상가(육상 인양) 또는 수중 촬영 / 사진·증빙: 선저 사진·영상 / D(중대) 기준 예시: 대면적 오스모시스(물집), 박리","tags":"검수 선체 (Hull)"},{"ref":"1절 1-1 H-03","title":"H-03 FRP 함수율","text":"확인 방법: 함수율 측정기 / 사진·증빙: 측정값 기록표 / D(중대) 기준 예시: 기준치 크게 초과 구역 [확인 필요: 판정 기준치]","tags":"검수 선체 (Hull)"},{"ref":"1절 1-1 H-04","title":"H-04 용골(킬)·킬볼트","text":"확인 방법: 육안 + 볼트 부식 확인 / 사진·증빙: 킬 접합부 사진 / D(중대) 기준 예시: 접합부 틈, 볼트 심한 부식","tags":"검수 선체 (Hull)"},{"ref":"1절 1-1 H-05","title":"H-05 러더(타)·러더 베어링","text":"확인 방법: 유격 확인 / 사진·증빙: 동영상 / D(중대) 기준 예시: 큰 유격, 축 손상","tags":"검수 선체 (Hull)"},{"ref":"1절 1-1 H-06","title":"H-06 데크·데크 하드웨어","text":"확인 방법: 밟기 검사(물렁함), 클리트·윈치 고정 / 사진·증빙: 사진 / D(중대) 기준 예시: 데크 코어 부식(물렁) 넓은 면적","tags":"검수 선체 (Hull)"},{"ref":"1절 1-1 H-07","title":"H-07 관통부(스루헐)·밸브","text":"확인 방법: 개폐 작동, 부식 / 사진·증빙: 사진 / D(중대) 기준 예시: 밸브 고착, 누수","tags":"검수 선체 (Hull)"},{"ref":"1절 1-1 H-08","title":"H-08 빌지(선저 고인 물)","text":"확인 방법: 수위·오염 확인 / 사진·증빙: 사진 / D(중대) 기준 예시: 원인 모를 지속 침수","tags":"검수 선체 (Hull)"},{"ref":"1절 1-1 H-09","title":"H-09 마스트·리깅 (세일요트)","text":"확인 방법: 와이어 녹·끊어진 가닥, 턴버클 / 사진·증빙: 근접 사진 / D(중대) 기준 예시: 리깅 가닥 끊김, 마스트 스텝 변형","tags":"검수 선체 (Hull)"},{"ref":"1절 1-1 H-10","title":"H-10 방식 아연(징크)","text":"확인 방법: 소모 정도 / 사진·증빙: 사진 / D(중대) 기준 예시: 완전 소모 + 전식 흔적","tags":"검수 선체 (Hull)"},{"ref":"1절 1-2 E-01","title":"E-01 엔진 사용시간(아워미터)","text":"확인 방법: 계기 사진 + 정비기록 대조 / 사진·증빙: 계기 사진, 정비 영수증 / D(중대) 기준 예시: 정비기록과 시간이 안 맞음(조작 의심)","tags":"검수 추진·기관 (Propulsion / Engine)"},{"ref":"1절 1-2 E-02","title":"E-02 냉간 시동","text":"확인 방법: 엔진 식은 상태에서 시동 / 사진·증빙: 시동 영상 / D(중대) 기준 예시: 시동 불가, 과도한 매연","tags":"검수 추진·기관 (Propulsion / Engine)"},{"ref":"1절 1-2 E-03","title":"E-03 오일 상태","text":"확인 방법: 엔진오일·기어오일 색·유화 / 사진·증빙: 사진 / D(중대) 기준 예시: 오일에 물 섞임(유화)","tags":"검수 추진·기관 (Propulsion / Engine)"},{"ref":"1절 1-2 E-04","title":"E-04 냉각 계통","text":"확인 방법: 냉각수 배출, 임펠러, 열교환기 / 사진·증빙: 영상·온도 기록 / D(중대) 기준 예시: 과열","tags":"검수 추진·기관 (Propulsion / Engine)"},{"ref":"1절 1-2 E-05","title":"E-05 누유·누수","text":"확인 방법: 엔진룸 바닥, 개스킷 / 사진·증빙: 사진 / D(중대) 기준 예시: 지속 누유","tags":"검수 추진·기관 (Propulsion / Engine)"},{"ref":"1절 1-2 E-06","title":"E-06 압축압력(가능 시)","text":"확인 방법: 압축계 측정 / 사진·증빙: 측정표 / D(중대) 기준 예시: 실린더 간 큰 차이","tags":"검수 추진·기관 (Propulsion / Engine)"},{"ref":"1절 1-2 E-07","title":"E-07 샤프트·프로펠러·세일드라이브","text":"확인 방법: 진동, 날개 손상, 씰 / 사진·증빙: 사진 / D(중대) 기준 예시: 샤프트 휨, 씰 누수","tags":"검수 추진·기관 (Propulsion / Engine)"},{"ref":"1절 1-2 E-08","title":"E-08 연료 계통","text":"확인 방법: 연료 탱크·필터·호스 / 사진·증빙: 사진 / D(중대) 기준 예시: 연료 누유, 탱크 부식","tags":"검수 추진·기관 (Propulsion / Engine)"},{"ref":"1절 1-2 E-09","title":"E-09 배기 계통","text":"확인 방법: 배기 호스·엘보 / 사진·증빙: 사진 / D(중대) 기준 예시: 배기 누설(일산화탄소 위험)","tags":"검수 추진·기관 (Propulsion / Engine)"},{"ref":"1절 1-2 E-10","title":"E-10 시운전","text":"확인 방법: 저속·순항·최고 rpm, 전후진 전환 / 사진·증빙: 시운전 기록표 + 영상 / D(중대) 기준 예시: 목표 rpm 도달 불가, 전환 불량","tags":"검수 추진·기관 (Propulsion / Engine)"},{"ref":"1절 1-3 L-01","title":"L-01 배터리·충전","text":"확인 방법: 전압 측정, 충전기·발전기 / 사진·증빙: 측정값 / D(중대) 기준 예시: 충전 불가","tags":"검수 전장·항해·선내 (Electrical / Navigation / Interior)"},{"ref":"1절 1-3 L-02","title":"L-02 배선·분전반","text":"확인 방법: 탄 흔적, 임시 배선 / 사진·증빙: 사진 / D(중대) 기준 예시: 탄 흔적, 퓨즈 우회 배선","tags":"검수 전장·항해·선내 (Electrical / Navigation / Interior)"},{"ref":"1절 1-3 L-03","title":"L-03 육상전원(쇼어파워)·누전","text":"확인 방법: 누전 차단 작동 / 사진·증빙: 영상 / D(중대) 기준 예시: 누전 차단 미작동","tags":"검수 전장·항해·선내 (Electrical / Navigation / Interior)"},{"ref":"1절 1-3 L-04","title":"L-04 항해등·혼(경적)","text":"확인 방법: 점등·작동 / 사진·증빙: 사진 / D(중대) 기준 예시: 항해등 미작동","tags":"검수 전장·항해·선내 (Electrical / Navigation / Interior)"},{"ref":"1절 1-3 L-05","title":"L-05 GPS·플로터·AIS","text":"확인 방법: 전원·위치 표시 / 사진·증빙: 화면 사진 / D(중대) 기준 예시: (기능 불량은 보통 C)","tags":"검수 전장·항해·선내 (Electrical / Navigation / Interior)"},{"ref":"1절 1-3 L-06","title":"L-06 VHF 무선","text":"확인 방법: 송수신 점검 / 사진·증빙: 기록 / D(중대) 기준 예시: 송수신 불가","tags":"검수 전장·항해·선내 (Electrical / Navigation / Interior)"},{"ref":"1절 1-3 L-07","title":"L-07 빌지 펌프(자동·수동)","text":"확인 방법: 작동 / 사진·증빙: 영상 / D(중대) 기준 예시: 자동 펌프 미작동","tags":"검수 전장·항해·선내 (Electrical / Navigation / Interior)"},{"ref":"1절 1-3 L-08","title":"L-08 구명·소화 설비","text":"확인 방법: 구명조끼·소화기 유효기간 / 사진·증빙: 사진 / D(중대) 기준 예시: 필수 설비 없음·만료 [확인 필요: 선종별 법정 비치 품목]","tags":"검수 전장·항해·선내 (Electrical / Navigation / Interior)"},{"ref":"1절 1-3 L-09","title":"L-09 가스·조리 설비","text":"확인 방법: 가스 누설 확인 / 사진·증빙: 측정 / D(중대) 기준 예시: 가스 누설","tags":"검수 전장·항해·선내 (Electrical / Navigation / Interior)"},{"ref":"1절 1-3 L-10","title":"L-10 선내 마감·침수 흔적","text":"확인 방법: 곰팡이, 물 자국, 냄새 / 사진·증빙: 사진 / D(중대) 기준 예시: 침수 흔적 미고지","tags":"검수 전장·항해·선내 (Electrical / Navigation / Interior)"},{"ref":"1절 1-3 L-11","title":"L-11 화장실·청수·오수 탱크","text":"확인 방법: 작동·누수 / 사진·증빙: 사진 / D(중대) 기준 예시: 오수 누설","tags":"검수 전장·항해·선내 (Electrical / Navigation / Interior)"},{"ref":"1절 1-4 D-01","title":"D-01 등록 서류(선박 또는 수상레저기구 등록증)","text":"확인 방법: 원본 확인 + 등록 기관 조회 / 증빙: 사본(민감정보 가림) / D(중대) 기준 예시: 등록 명의 ≠ 판매자 [확인 필요: 선종·톤수별 등록 기관과 근거 법령]","tags":"검수 서류·이력 (Documents / Records)"},{"ref":"1절 1-4 D-02","title":"D-02 선체번호(HIN)·등록번호 일치","text":"확인 방법: 실물 각인과 서류 대조 / 증빙: 각인 사진 / D(중대) 기준 예시: 각인 훼손·불일치","tags":"검수 서류·이력 (Documents / Records)"},{"ref":"1절 1-4 D-03","title":"D-03 검사증서·검사 유효기간","text":"확인 방법: 검사기관 조회 / 증빙: 사본 / D(중대) 기준 예시: 검사 만료·미수검 [확인 필요: 검사 주체(예: 한국해양교통안전공단) 조회 방법]","tags":"검수 서류·이력 (Documents / Records)"},{"ref":"1절 1-4 D-04","title":"D-04 저당·압류 등 권리 제한","text":"확인 방법: 등록부 확인 / 증빙: 조회 결과 / D(중대) 기준 예시: 저당·압류 있음 + 말소 계획 없음","tags":"검수 서류·이력 (Documents / Records)"},{"ref":"1절 1-4 D-05","title":"D-05 사고·수리 이력","text":"확인 방법: 판매자 고지 + 정비소 기록 + 보험 이력(동의 시) / 증빙: 정비 영수증 / D(중대) 기준 예시: 큰 사고 수리 미고지","tags":"검수 서류·이력 (Documents / Records)"},{"ref":"1절 1-4 D-06","title":"D-06 정비 기록","text":"확인 방법: 영수증·정비 일지 / 증빙: 사본 / D(중대) 기준 예시: 기록과 실물 불일치","tags":"검수 서류·이력 (Documents / Records)"},{"ref":"1절 1-4 D-07","title":"D-07 수입 선박 통관 서류","text":"확인 방법: 수입신고필증 등 / 증빙: 사본 / D(중대) 기준 예시: 통관 서류 없음 [확인 필요: 필요 서류]","tags":"검수 서류·이력 (Documents / Records)"},{"ref":"1절 1-4 D-08","title":"D-08 계류장(마리나) 이용 계약","text":"확인 방법: 승계 가능 여부 / 증빙: 마리나 확인서 / D(중대) 기준 예시: 승계 불가인데 \"포함\"으로 고지","tags":"검수 서류·이력 (Documents / Records)"},{"ref":"1절 1-4 D-09","title":"D-09 판매자 본인 확인","text":"확인 방법: 본인인증 + 등록 명의 대조 / 증빙: 인증 기록 / D(중대) 기준 예시: 불일치 → 3절 사기 절차로","tags":"검수 서류·이력 (Documents / Records)"},{"ref":"1절 1-4 D-10","title":"D-10 판매자 고지 확약서","text":"확인 방법: 고지 항목 전자서명 / 증빙: 서명 기록·해시 / D(중대) 기준 예시: 서명 거부 → 노출 불가","tags":"검수 서류·이력 (Documents / Records)"},{"ref":"1절 1-5","title":"판매자 고지 확약 항목","text":"판매자가 \"예 / 아니오 / 모름\" 중 하나를 고르고 전자서명한다. \"모름\"은 허용하되 리포트에 그대로 보인다. / 침수·좌초·충돌·화재 이력 / 구조부(선체·킬·마스트) 수리 이력 / 엔진 교체·오버홀 이력, 아워미터 교체 여부 / 저당·압류·분쟁 여부 / 계류장 계약 승계 가능 여부 / 현재 알고 있는 고장·누수 / 공동 소유 여부와 다른 소유자 동의 ---","tags":"고지 확약 판매자 서명 등록"},{"ref":"2절 제1조","title":"제1조 목적","text":"이 조항은 마린딜러를 통한 요트·선박 매매에서 매수인의 대금을 단계별로 보관하고, 조건이 충족될 때만 판매자에게 지급하는 기준을 정한다.","tags":"안전거래 에스크로 약관"},{"ref":"2절 제2조","title":"제2조 용어","text":"1. \"보관금\"은 매수인이 예치하고 아직 판매자에게 지급되지 않은 돈이다. 2. \"인수 검수 기간\"은 인도 후 매수인이 시운전·확인할 수 있는 기간으로, 인도일부터 72시간[설계 가정]이다. 3. \"중대 결함\"은 제7조에 정한 결함이다.","tags":"안전거래 에스크로 약관"},{"ref":"2절 제3조","title":"제3조 1단계 · 계약금 예치","text":"1. 개시 조건: 매매계약서 양측 전자서명, 검수 리포트 열람 확인, 판매자 고지 확약 완료. 2. 매수인은 매매대금의 10%[설계 가정]를 3영업일 안에 예치한다. 기한을 넘기면 계약은 자동 취소되고 위약 책임은 없다. 3. 계약금은 이 단계에서 판매자에게 지급하지 않고 보관한다.","tags":"안전거래 에스크로 약관"},{"ref":"2절 제4조","title":"제4조 2단계 · 잔금 예치와 서류 검증","text":"1. 매수인은 잔금(매매대금의 90%)을 예치한다. 2. 판매자는 명의이전 서류(1-4절 D-01·D-03·D-04 및 양도 서류)를 업로드한다. 3. 해제(다음 단계로 넘어가는) 조건: ① 잔금 예치 확인, ② 서류 검증 통과(등록 명의 = 판매자, 권리 제한 없음 또는 말소 서류 첨부), ③ AI 리스크 점수가 \"고위험\"이 아님. 4. 저당이 있으면 보관금 중 저당 말소 금액을 채권자에게 직접 지급하는 방식을 고를 수 있다 [확인 필요: 운영 가능 여부].","tags":"안전거래 에스크로 약관"},{"ref":"2절 제5조","title":"제5조 3단계 · 명의이전과 인도","text":"1. 판매자는 서류 검증 통과일부터 14일[설계 가정] 안에 명의이전 신청을 마치고 선박을 약속 장소에서 인도한다. 2. 인도 때 양측은 인도 체크리스트(열쇠·서류 원본·장비 목록·연료량)에 전자서명한다. 3. 인도 후 인수 검수 기간(72시간) 동안 매수인은 시운전을 할 수 있다. 4. 해제 조건: ① 명의이전 완료 확인(새 등록증 또는 접수증), ② 인도 체크리스트 서명, ③ 인수 검수 기간 안에 이의 없음 또는 매수인의 \"인수 확정\" 클릭.","tags":"안전거래 에스크로 약관"},{"ref":"2절 제6조","title":"제6조 4단계 · 정산","text":"1. 3단계 해제 후 2영업일[설계 가정] 안에 보관금에서 플랫폼 수수료를 뺀 금액을 판매자에게 지급한다. 2. 제7~9조에 따른 차감액이 있으면 그 금액을 빼고 지급하며, 차감 내역서를 양측에 보낸다.","tags":"안전거래 에스크로 약관"},{"ref":"2절 제7조","title":"제7조 중대 결함 · 분쟁 보류","text":"1. 다음 중 하나면 \"중대 결함\"이다. - 가. 검수 리포트나 고지와 달리 D등급에 해당하는 결함이 인수 검수 기간 안에 확인됨 - 나. 시운전에서 엔진 시동 불가, 목표 rpm 도달 불가, 지속 침수, 조타 불능 - 다. 등록·검사 서류상 운항할 수 없는 상태 2. 매수인이 인수 검수 기간 안에 사진·영상과 함께 이의를 내면, 남은 보관금 전액을 보류한다. 판매자에게 지급되지 않는다. 3. 플랫폼은 5영업일[설계 가정] 안에 제3자 검수원 재검수를 배정한다. 비용은 결함이 확인되면 판매자, 확인되지 않으면 매수인이 낸다. 4. 재검수 결과에 따른 처리: - 가. 수리 가능 + 판매자 수리 동의: 판매자 비용으로 수리 → 재시운전 → 통과하면 제6조 정산 - 나. 수리 가능 + 합의 차감: 재검수 수리 견적 금액을 매매대금에서 차감하고 정산 - 다. 수리 불가 또는 수리 비용이 매매대금의 15%[설계 가정] 초과: 매수인은 계약을 해제할 수 있고, 보관금 전액 환불. 이미 명의이전이 됐다면 원상복구(명의 되돌리기) 뒤 환불","tags":"안전거래 에스크로 약관"},{"ref":"2절 제8조","title":"제8조 허위 고지","text":"1. 판매자 고지 확약(1-5절)과 사실이 다르고, 판매자가 알았거나 알 수 있었던 경우 \"허위 고지\"다. 2. 허위 고지가 확인되면: - 가. 매수인은 계약 해제와 보관금 전액 환불을 고를 수 있다. - 나. 매수인이 계약을 유지하면, 손해(수리 견적) 금액 + 매매대금의 3%[설계 가정]를 차감한다. - 다. 판매자 계정에 허위 고지 기록을 남기고, 재등록을 제한한다. 3. 의도적 속임(위조 서류·명의 도용 등)이 의심되면 3절 사기 절차로 넘긴다.","tags":"안전거래 에스크로 약관"},{"ref":"2절 제9조","title":"제9조 명의이전 지연","text":"1. 판매자 책임으로 제5조 1항 기한을 넘기면, 넘긴 하루마다 매매대금의 0.1%[설계 가정]를 지연 차감한다 (최대 3%). 2. 기한 후 30일[설계 가정]이 지나도 명의이전이 안 되면, 매수인은 계약을 해제하고 보관금 전액을 돌려받는다. 3. 기관 처리 지연 등 판매자 책임이 아닌 사유는 증빙을 내면 차감하지 않는다. 4. 매수인 책임으로 지연되면(서류 미제출 등) 차감하지 않고, 같은 기간만큼 기한을 늘린다.","tags":"안전거래 에스크로 약관"},{"ref":"2절 제10조","title":"제10조 보류 중 금지","text":"보류 기간에는 어느 쪽도 일방적으로 돈을 돌려받거나 지급받을 수 없다. 플랫폼 밖에서 직접 돈을 주고받으면 에스크로 보호가 끝난다는 점을 매 단계 화면에 안내한다.","tags":"안전거래 에스크로 약관"},{"ref":"2절 제11조","title":"제11조 최종 분쟁","text":"플랫폼 조정이 안 되면 양측은 법적 절차를 밟을 수 있고, 플랫폼은 보관 기록·검수 리포트·대화 기록을 제공한다 [확인 필요: 분쟁조정 기관].","tags":"안전거래 에스크로 약관"},{"ref":"2절 2-1","title":"안전거래 4단계 한눈에 보기","text":"1 계약금단계 — 돈: 10% 보관 / 넘어가는 조건: 서명 + 예치 / 막히면: 3영업일 안 예치 X → 자동 취소 · 2 잔금·서류단계 — 돈: 100% 보관 / 넘어가는 조건: 잔금 + 서류 검증 + 리스크 정상 / 막히면: 서류 불일치 → 보류, 고위험 → 동결 · 3 명의이전·인도단계 — 돈: 100% 보관 / 넘어가는 조건: 명의이전 + 인도 서명 + 72시간 이의 없음 / 막히면: 중대 결함 → 보류·재검수 / 지연 → 일 0.1% 차감 · 4 정산단계 — 돈: 판매자 지급 / 넘어가는 조건: 2영업일 안 / 막히면: 차감액 있으면 빼고 지급","tags":"안전거래 단계 에스크로"},{"ref":"3절 3-1","title":"사기 신호 · 가격: 비슷한 매물 시세보다 30% 이상 낮음","text":"가중치: 높음","tags":"사기 의심 탐지 신호"},{"ref":"3절 3-1","title":"사기 신호 · 계정: 가입 7일 이내, 기기·IP 여러 계정 공유","text":"가중치: 중간","tags":"사기 의심 탐지 신호"},{"ref":"3절 3-1","title":"사기 신호 · 소유: 등록 명의 ≠ 본인인증 이름","text":"가중치: 매우 높음","tags":"사기 의심 탐지 신호"},{"ref":"3절 3-1","title":"사기 신호 · 사진: 다른 사이트·해외 매물 사진과 같음(역검색)","text":"가중치: 높음","tags":"사기 의심 탐지 신호"},{"ref":"3절 3-1","title":"사기 신호 · 서류: 글꼴·도장 위치 이상, 메타데이터 수정 흔적","text":"가중치: 높음","tags":"사기 의심 탐지 신호"},{"ref":"3절 3-1","title":"사기 신호 · 대화: 외부 메신저·직접 송금 유도, \"오늘만\" 재촉","text":"가중치: 높음","tags":"사기 의심 탐지 신호"},{"ref":"3절 3-1","title":"사기 신호 · 선체: HIN·등록번호와 사진 속 각인 불일치","text":"가중치: 매우 높음","tags":"사기 의심 탐지 신호"},{"ref":"3절 3-1","title":"사기 신호 · 행동: 검수 일정 계속 거부","text":"가중치: 중간","tags":"사기 의심 탐지 신호"},{"ref":"3절 3-1","title":"사기 의심 점수 구간","text":"점수 구간 [설계 가정]: 0~39 정상 · 40~69 주의(사람 검토) · 70~100 고위험(자동 노출 중단)","tags":"사기 점수 노출 중단"},{"ref":"3절 3-2","title":"사기 의심 거래 운영 조치 절차","text":"1. 자동 플래그 + 점수 기록 (AI, 즉시) / 2. 70점 이상이면 매물 노출 중단, 신규 입찰 막기 (시스템, 즉시) / 3. 진행 중 거래가 있으면 거래 동결(보관금 지급 정지) (시스템 + 운영자 확인, 1시간 안) / 4. 매수인·입찰자에게 \"플랫폼 밖 송금 금지\" 경고 (시스템, 즉시) / 5. 판매자에게 추가 소유 확인 요청(원본 서류 영상, 현장 확인) (운영자, 24시간 안) / 6. 증거 보전: 매물 글·사진·대화·서류·접속 기록을 묶어 해시값 기록 (시스템, 동결과 동시) / 7. 판단: 해소(동결 풀기) / 사기 의심 확정 (운영 책임자, 72시간 안) / 8. 확정 시: 계정 정지, 보관금 매수인 반환, 해경 신고용 증거 패킷 생성 (운영자, 확정 당일) / 9. 피해자에게 공식 신고 채널 안내(본인 신고 원칙) + 수사기관 요청 시 자료 제공 (운영자, 요청 시) / 10. 사후: 탐지 규칙 업데이트, 비슷한 매물 재점검 (운영팀, 1주 안)","tags":"사기 의심 동결 조치 절차"},{"ref":"3절 3-2","title":"사기 대응 원칙 (플랫폼은 수사기관이 아님 · 본인 신고)","text":"/ 플랫폼은 수사기관이 아니다. \"범죄 확정\"이라고 쓰지 않고 \"의심 거래\"라고 쓴다. / 신고는 피해자 본인이 하는 것이 원칙이고, 플랫폼은 자료 정리와 채널 안내를 돕는다. 수사기관의 정식 요청에는 법 절차에 따라 자료를 준다 [확인 필요: 개인정보 제공 근거]. / 공식 신고 채널: 해양경찰 신고 창구·긴급신고 번호, 사이버 사기 신고 경로 [확인 필요: 공식 사이트에서 번호와 접수 경로 확인 후 기입].","tags":"신고 해경 원칙"},{"ref":"3절 3-3","title":"해경 신고 증거 패킷 P-01 표지·요약","text":"사건 번호, 생성 일시, 한 단락 요약, \"플랫폼 작성 참고자료(공식 수사 문서 아님)\" 표시 (형식: PDF 1쪽)","tags":"신고 해경 증거 패킷"},{"ref":"3절 3-3","title":"해경 신고 증거 패킷 P-02 시간순 경과표","text":"매물 등록 → 대화 → 입금 요청 → 동결까지 일시별 기록 (형식: 표)","tags":"신고 해경 증거 패킷"},{"ref":"3절 3-3","title":"해경 신고 증거 패킷 P-03 당사자 정보","text":"플랫폼 보유 범위만(계정 ID, 인증 이름, 연락처), 신고서에는 필요한 범위로 가림 (형식: 표)","tags":"신고 해경 증거 패킷"},{"ref":"3절 3-3","title":"해경 신고 증거 패킷 P-04 매물 원본","text":"게시 글·사진 원본 파일 + 게시 당시 화면 캡처 (형식: 원본 + 캡처)","tags":"신고 해경 증거 패킷"},{"ref":"3절 3-3","title":"해경 신고 증거 패킷 P-05 대화 기록","text":"플랫폼 안 메시지 전체 내보내기 (형식: 텍스트 + 캡처)","tags":"신고 해경 증거 패킷"},{"ref":"3절 3-3","title":"해경 신고 증거 패킷 P-06 금융 흐름","text":"보관금 예치·동결 기록, 판매자가 요구한 외부 계좌(있으면) (형식: 표)","tags":"신고 해경 증거 패킷"},{"ref":"3절 3-3","title":"해경 신고 증거 패킷 P-07 서류 사본","text":"판매자 제출 서류와 위변조 의심 지점 표시 (형식: 원본 + 표시본)","tags":"신고 해경 증거 패킷"},{"ref":"3절 3-3","title":"해경 신고 증거 패킷 P-08 선박 식별 정보","text":"등록번호, HIN, 선명, 계류 위치, 사진 속 각인 (형식: 표 + 사진)","tags":"신고 해경 증거 패킷"},{"ref":"3절 3-3","title":"해경 신고 증거 패킷 P-09 탐지 근거","text":"AI 신호 목록과 점수(판단 보조임을 명시) (형식: 표)","tags":"신고 해경 증거 패킷"},{"ref":"3절 3-3","title":"해경 신고 증거 패킷 P-10 접속 기록","text":"로그인 일시·기기·IP(법적 제공 범위 안) (형식: 표)","tags":"신고 해경 증거 패킷"},{"ref":"3절 3-3","title":"해경 신고 증거 패킷 P-11 무결성 증명","text":"파일마다 SHA-256 해시, 생성 일시, 패킷 전체 해시 (형식: 해시 목록)","tags":"신고 해경 증거 패킷"},{"ref":"3절 3-3","title":"해경 신고 증거 패킷 P-12 피해자 확인서","text":"피해자 진술 요약(본인 작성·서명) (형식: 서식)","tags":"신고 해경 증거 패킷"},{"ref":"3절 3-3","title":"해경 신고 증거 패킷 P-13 신고 안내문","text":"공식 채널, 준비물, 접수 후 할 일 (형식: 1쪽)","tags":"신고 해경 증거 패킷"},{"ref":"6절","title":"아직 하지 않은 것 (제휴·인터뷰·실제 AI 모델)","text":"- 해양경찰·금융기관·마리나·검수업체와 제휴·협의 없음 / 판매자·매수인 인터뷰, 수요 조사 없음 / 실제 작동하는 AI 모델 없음 (프로토타입은 미리 넣어 둔 시연용 데이터)","tags":"제휴 협의 해경 금융 마리나 인터뷰"}]/*KB:END*/;
+const SYN=[['돈','대금','보관금','금액','송금','입금','지급','정산'],['고장','결함','하자','불량','누수','누유'],['언제','기한','기간','며칠','시간','영업일'],['사기','의심','속임','위조','도용','가짜'],['명의','명의이전','소유','등록','등록증'],['엔진','기관','시동','rpm'],['취소','해제','환불','되돌'],['신고','해경','해양경찰','수사'],['검수','검사','점검'],['수수료','정산'],['계약금','1단계','예치'],['잔금','2단계','서류'],['인도','3단계','시운전'],['저당','압류','권리'],['돛','마스트','리깅','세일'],['물','침수','빌지','누수'],['사진','역검색','캡처'],['제휴','협의','협약'],['무사고','이력','사고'],['늦','지연','미루','미뤄','미룬'],
+  ['소송','법적','분쟁','조정','법원'],['등급','판정','양호','경미','주의','중대'],['물집','오스모시스','선저','바닥'],['보류','묶','동결','정지'],['자료','증거','패킷'],['문제','이의','결함'],['진짜','본인','진위']];
+/* 질문 말투에서 나오는 두 글자(뜻이 없는 것)는 뺀다 */
+const STOP=new Set(['어떻','떻게','게돼','게해','해요','에요','이에','나요','하나','하면','되면','돼요','되요','인가','가요','까요','니까','는지','인지','있어','어요','아요','데요','세요','주세','뭐가','무슨','건가','는데','이야','예요','해야','어야','하는','있나','없나','이랑','한테','에서','으로','까지','부터','도봐','봐요','어떡','떡해']);
+function grams(s){ s=String(s).toLowerCase().replace(/[^0-9a-z가-힣]+/g,' '); const out=[];
+  for(const w of s.split(' ').filter(Boolean)){ if(!/[가-힣]/.test(w)){ out.push(w); continue; } if(w.length===1) continue; for(let i=0;i<w.length-1;i++){ const g=w.slice(i,i+2); if(!STOP.has(g)) out.push(g); } }
+  return out; }
+const NAV_MIN=4.0, NAV_STRONG=9.0; /* 답하는 기준: (점수 4 이상 + 질문 단어 2개 이상 일치) 또는 점수 9 이상. 못 넘으면 "기준서에 없다" */
+const NAV_AI=(()=>{ let idx=null;
+  function build(){ const docs=KB.map(k=>{ const g=[...grams(k.title),...grams(k.title),...grams(k.tags),...grams(k.text)]; const tf=new Map(); g.forEach(x=>tf.set(x,(tf.get(x)||0)+1)); return {tf,len:g.length}; });
+    const df=new Map(); docs.forEach(d=>d.tf.forEach((_,x)=>df.set(x,(df.get(x)||0)+1)));
+    const N=docs.length, avg=docs.reduce((a,d)=>a+d.len,0)/N; return {docs,df,N,avg}; }
+  function search(q){ idx=idx||build(); const {docs,df,N,avg}=idx; const k1=1.2,b=0.75;
+    const qw=new Map(); grams(q).forEach(x=>qw.set(x,(qw.get(x)||0)+1)); const own=[...qw.keys()];
+    const ql=q.toLowerCase(); SYN.forEach(g=>{ if(g.some(w=>ql.includes(w))) g.forEach(w=>grams(w).forEach(x=>{ if(!qw.has(x)) qw.set(x,0.4); })); });
+    const scores=docs.map((d,i)=>{ let s=0; qw.forEach((w,x)=>{ const f=d.tf.get(x); if(!f) return; const idf=Math.log(1+(N-df.get(x)+.5)/(df.get(x)+.5)); s+=w*idf*(f*(k1+1))/(f+k1*(1-b+b*d.len/avg)); });
+      const m=own.filter(x=>d.tf.has(x)).length;   /* 질문 자체 단어(비슷한 말 제외)가 몇 개 맞았나 */
+      return {i,s,m}; });
+    scores.sort((a,b)=>b.s-a.s);
+    return scores.slice(0,4).map(x=>({...KB[x.i],score:+x.s.toFixed(2),cover:x.m,ok:x.s>=NAV_MIN&&x.m>=2||x.s>=NAV_STRONG})); }
+  return {search,MIN:NAV_MIN};
+})();
+window.NAV_AI=NAV_AI; // 시험 도구(tools/nav-test.mjs)가 부를 수 있게. 기준서 검색만 열어 둔다.
+function fmtKB(text){ return esc(text).replace(/\[(설계 가정|확인 필요[^\]]*)\]/g,'<span class="kb-tag">[$1]</span>').replace(/ \/ /g,'<br>'); }
+function askNav(q){
+  q=String(q||'').trim().slice(0,120); if(!q) return; const chat=$('#chat');
+  chat.insertAdjacentHTML('beforeend',`<div class="msg me">${esc(q)}</div>`);
+  const hits=NAV_AI.search(q), top=hits[0];
+  let html;
+  if(!top||!top.ok){
+    html=`${esc(t('ask.none'))}<span class="note">${esc(t('ask.src'))} · ${esc(t('ask.noMatch'))}</span>`;
+  } else {
+    const now=/지금|다음|뭐.*(해|내|하)|어디까지/.test(q)?`<p>${esc(t('ask.now'))} <b>${esc(navStepText())}</b></p>`:'';
+    const rel=hits.slice(1).filter(h=>h.ok&&h.title!==top.title).slice(0,2);
+    html=`${now}<p>${esc(t('ask.found'))}</p><div class="kb-ans"><b>${esc(top.title)}</b><p>${fmtKB(top.text)}</p></div>`
+      +(rel.length?`<div class="kb-rel">${esc(t('ask.rel'))} ${rel.map(h=>`<button type="button" class="linkbtn" data-ask="${esc(h.title)}">${esc(h.title)}</button>`).join(' · ')}</div>`:'')
+      +`<span class="note">${esc(t('ask.ref'))}: ${esc(top.ref)} · ${esc(t('ask.src'))} (${esc(t('ask.score'))} ${top.score})</span>`;
+  }
+  setTimeout(()=>{ chat.insertAdjacentHTML('beforeend',botMsg(html,top&&top.ok?5:4)); paintPoses(chat); chat.lastElementChild.scrollIntoView({behavior:'smooth',block:'nearest'}); },250);
+}
+$('#askForm').addEventListener('submit',e=>{ e.preventDefault(); const i=$('#askIn'); askNav(i.value); i.value=''; i.focus(); });
+$('#chat').addEventListener('click',e=>{ const b=e.target.closest('[data-ask]'); if(b) askNav(b.dataset.ask); });
+Object.assign(I18N.ko,{'ask.ph':'예: 엔진 시동이 안 걸리면 돈은 어떻게 돼요?','ask.btn':'물어보기','ask.note':'우리가 만든 검색형 AI예요. 운영 기준서에서 가장 가까운 조항을 찾아 그대로 보여 줘요. 외부 AI를 쓰지 않고 이 기기 안에서 돌아가요.','ask.found':'기준서에서 찾아봤습니더. 이 조항이 제일 가깝습니더.','ask.none':'그건 운영 기준서에 없는 내용이라예. 지어내서 답하지 않을게요. 안전거래·검수·사기 대응에 대해 물어봐 주이소.','ask.now':'지금 이 거래는','ask.rel':'같이 보면 좋은 조항:','ask.ref':'근거','ask.src':'운영 기준서 검색 (초안)','ask.score':'일치 점수','ask.noMatch':'맞는 조항 없음'});
+Object.assign(I18N.en,{'ask.ph':'e.g. What happens to my money if the engine won\'t start?','ask.btn':'Ask','ask.note':'Our own search-based AI. It finds the closest clause in the operations standard and shows it as written (Korean). No external AI; it runs on this device.','ask.found':'Here is the closest clause in our standard (Korean source).','ask.none':'That is not covered by our operations standard, so I won\'t make up an answer. Ask about safe payment, inspection or fraud.','ask.now':'This deal is at:','ask.rel':'Related clauses:','ask.ref':'Source','ask.src':'Operations standard search (draft)','ask.score':'match score','ask.noMatch':'no matching clause'});
+Object.assign(I18N.ja,{'ask.ph':'例:エンジンがかからないとお金はどうなりますか?','ask.btn':'質問する','ask.note':'私たちが作った検索型AIです。運営基準書から最も近い条項を探し、そのまま(韓国語)表示します。外部AIは使わず、この端末で動きます。','ask.found':'基準書で最も近い条項です(韓国語原文)。','ask.none':'運営基準書にない内容なので、作り話では答えません。安全取引・検査・詐欺対応について聞いてください。','ask.now':'この取引は現在:','ask.rel':'関連条項:','ask.ref':'根拠','ask.src':'運営基準書検索(草案)','ask.score':'一致スコア','ask.noMatch':'該当条項なし'});
+Object.assign(I18N.zh,{'ask.ph':'例:发动机打不着火,钱会怎样?','ask.btn':'提问','ask.note':'我们自己做的检索型AI。从运营标准中找出最接近的条款并原文(韩文)显示。不使用外部AI,在本设备上运行。','ask.found':'这是标准中最接近的条款(韩文原文)。','ask.none':'运营标准中没有这项内容,我不会编造答案。请询问安全交易、检验或诈骗应对。','ask.now':'该交易当前处于:','ask.rel':'相关条款:','ask.ref':'依据','ask.src':'运营标准检索(草案)','ask.score':'匹配分','ask.noMatch':'无匹配条款'});
 
 /* ===== 캐릭터 포즈 (assets/character-sheet.png · 4칸×3줄)
    0 기본 1 손인사 2 하트 3 신남 4 물음표 5 돋보기 6 배 들기 7 말풍선 8 체크배지 9 가리키기 10 잠 11 깃발 점프 ===== */
@@ -1584,6 +1749,7 @@ function applyLang(l){
   $$('#bids .bid').forEach(b=>{b.firstElementChild.textContent=t(b.dataset.w); b.lastElementChild.textContent=fmtMan(+b.dataset.a);});
   logEmpty();
   renderHome(); renderT1(); render(); renderTx(); renderCL(); renderNav(); endTour(); say(); paintPoses();
+  if(typeof renderAcct==='function') renderAcct();
   try{localStorage.setItem('md-lang',l);}catch(_){}
 }
 $$('.lang button').forEach(b=>b.addEventListener('click',()=>applyLang(b.dataset.lang)));
@@ -1604,7 +1770,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigato
 
 /* ================= 내 배 등록 (IndexedDB) · AI 사전 점검 (실제 계산) ================= */
 /* 기존 매물 사진 지문: tools/hash-assets.html 로 크롬에서 계산 (같은 dhash 방식) */
-const KNOWN_PHOTOS=[{"f":"yacht-01-main.jpg","label":"Jeanneau Sun Odyssey 349","h":"295cd0c84c45690c"},{"f":"us-azimut-alinakacharho.jpg","label":"Azimut 55","h":"ae9cccdc9a98d644"},{"f":"us-whaler-austinhervias.jpg","label":"Boston Whaler 280 Outrage","h":"0f1f0f1531235717"},{"f":"us-oceanis-evansmogor.jpg","label":"Beneteau Oceanis 46.1","h":"010301111109090f"},{"f":"us-axopar-danielmainye.jpg","label":"Axopar 37","h":"33738f8f071b1bdb"},{"f":"fraud-031.jpg","label":"Princess V40","h":"004048b2a6c6c8c8"},{"f":"fraud-027.jpg","label":"Bavaria SR36","h":"80808079ce1c60c0"}];
+const KNOWN_PHOTOS=[{"f":"yacht-01-main.jpg","label":"Jeanneau Sun Odyssey 349","h":"295cd0c84c45690c"},{"f":"us-azimut-alinakacharho.jpg","label":"Azimut 55","h":"0ed64c1c1c189440"},{"f":"us-whaler-austinhervias.jpg","label":"Boston Whaler 280 Outrage","h":"0f0f0f1571614717"},{"f":"us-oceanis-evansmogor.jpg","label":"Beneteau Oceanis 46.1","h":"010b01011129190f"},{"f":"us-axopar-danielmainye.jpg","label":"Axopar 37","h":"5db1ed8e130b1bcb"},{"f":"fraud-031.jpg","label":"Princess V40","h":"004048b2a6c6c8c8"},{"f":"fraud-027.jpg","label":"Bavaria SR36","h":"80808079ce1c60c0"}];
 const DB={
   open(){ return new Promise((ok,no)=>{ if(!('indexedDB' in window)) return no(new Error('no idb')); const r=indexedDB.open('marinedealer',1); r.onupgradeneeded=()=>r.result.createObjectStore('listings',{keyPath:'id'}); r.onsuccess=()=>ok(r.result); r.onerror=()=>no(r.error); }); },
   async tx(mode,fn){ const db=await DB.open(); return new Promise((ok,no)=>{ const t=db.transaction('listings',mode); const st=t.objectStore('listings'); const out=fn(st); t.oncomplete=()=>ok(out&&out.result!==undefined?out.result:out); t.onerror=()=>no(t.error); }); },
@@ -1626,8 +1792,11 @@ const norm=v=>String(v||'').replace(/\s+/g,'').toLowerCase();
 function assess(r, userHashes){
   const sig=[]; const add=(p,ko,en)=>sig.push({p,ko,en});
   add(10,'가입 직후 첫 등록 (신규 계정)','First listing right after sign-up (new account)');
-  const pool0=LIST.filter(l=>!l.user&&!l.blocked); const pool=pool0.filter(l=>l.type===r.type).length?pool0.filter(l=>l.type===r.type):pool0;
-  const per=pool.map(l=>l.man/l.ft).sort((a,b)=>a-b); const med=per[Math.floor(per.length/2)]; const ratio=r.man/(med*r.ft);
+  /* 시세 비교 (2026-11-25 고침): 같은 선종 중 길이 ±25% 안의 배와 비교. 없으면 길이가 가장 가까운 배 1척. 가운데 값은 짝수면 두 값의 평균. */
+  const pool0=LIST.filter(l=>!l.user&&!l.blocked); const same=pool0.filter(l=>l.type===r.type); const base=same.length?same:pool0;
+  const near=base.filter(l=>Math.abs(l.ft-r.ft)/r.ft<=0.25);
+  const comp=near.length?near:[base.slice().sort((a,b)=>Math.abs(a.ft-r.ft)-Math.abs(b.ft-r.ft))[0]];
+  const per=comp.map(l=>l.man/l.ft).sort((a,b)=>a-b), n=per.length; const med=n%2?per[(n-1)/2]:(per[n/2-1]+per[n/2])/2; const ratio=r.man/(med*r.ft);
   if(ratio<0.7){ const pct=Math.round((1-ratio)*100); add(25,`비슷한 매물 시세보다 ${pct}% 낮음`,`Priced ${pct}% below similar listings`); }
   if(norm(r.owner)!==norm(r.idName)) add(30,'선박 등록 명의 ≠ 본인인증 이름','Registered owner ≠ verified ID name');
   const unk=['d1','d2','d3','d4'].filter(k=>r[k]==='unk').length; if(unk) add(5*unk,`고지 항목 '모름' ${unk}개`,`${unk} disclosure item(s) answered "unknown"`);
@@ -1639,13 +1808,14 @@ function assess(r, userHashes){
 }
 let userHashes=[];
 function addUserListing(r,front){
-  const url=r.photos&&r.photos[0]?URL.createObjectURL(r.photos[0]):''; const k=r.type==='sail'?'sail':r.type==='fish'?'fish':'power';
-  const bad=r.risk>=70, txid='U-'+r.id.slice(-6);
-  const l={nm:r.nm,type:r.type,ft:r.ft,yr:r.yr,port:r.port,man:r.man,risk:r.risk,blocked:bad,review:!bad,user:true,sigs:r.signals,tx:bad?txid:'',photo:{f:'user-'+r.id,k,src:url,pos:'50% 50%'},go:bad?'t3':''};
+  const url=r.photos&&r.photos[0]?URL.createObjectURL(r.photos[0]):(r.photoUrl||''); const k=r.type==='sail'?'sail':r.type==='fish'?'fish':'power';
+  /* 서버 매물은 서버가 정한 상태(status)를 따른다. 로컬 시연 매물은 점수로 정한다. */
+  const bad=r.status?r.status==='blocked':r.risk>=70, txid='U-'+r.id.slice(-6);
+  const l={id:r.id,server:!!r.status,mine:r.status?!!r.mine:true,nm:r.nm,type:r.type,ft:r.ft,yr:r.yr,port:r.port,man:r.man,risk:r.risk,blocked:bad,review:r.status?r.status==='pending':!bad,user:true,sigs:r.signals,tx:bad?txid:'',photo:{f:'user-'+r.id,k,src:url,pos:'50% 50%'},go:bad?'t3':''};
   front?LIST.unshift(l):LIST.push(l);
   (r.hashes||[]).forEach(h=>userHashes.push({f:'user-'+r.id,label:r.nm,h}));
   if(bad){ const ts=new Date(r.createdAt); const hm=ts.toTimeString().slice(0,5);
-    TX.unshift({id:txid,user:1,nm:r.nm,type:r.type,ft:r.ft,yr:r.yr,man:r.man,score:r.risk,lvl:'bad',photo:{...l.photo},seller:'내 계정 (시연 등록)',buyer:'-',
+    TX.unshift({id:txid,user:1,nm:r.nm,type:r.type,ft:r.ft,yr:r.yr,man:r.man,score:r.risk,lvl:'bad',photo:{...l.photo},seller:r.status?'내 계정':'내 계정 (시연 등록)',buyer:'-',
       sig:r.signals.map(s=>[s.ko,'+'+s.p]),sigEn:r.signals.map(s=>s.en),ev:r.dup?'match':'user',pct:r.dup&&r.dup.pct,dupOf:r.dup?{f:r.dup.f,label:r.dup.label}:null,
       timeline:[`${hm} 매물 등록 (사진 ${r.photoCount}장)`,`${hm} AI 사전 점검 ${r.risk}점 · 노출 자동 중단`]}); }
 }
@@ -1665,14 +1835,16 @@ $('#sellForm').addEventListener('submit',async e=>{
   if(!(nums.ft>=8&&nums.ft<=150&&nums.yr>=1970&&nums.yr<=2026&&nums.man>=100&&nums.man<=9999999)) return err.textContent=t('err.num');
   if(!files.length||files.length>6||files.some(f=>!/^image\/(jpeg|png|webp)$/.test(f.type)||f.size>10*1024*1024)) return err.textContent=t('err.photo');
   if(!fm.agree.checked) return err.textContent=t('err.agree');
-  err.textContent=t('sf.busy'); $('#sfSubmit').disabled=true;
+  err.textContent=t('sf.busy'); const sb=$('#sfSubmit'); sb.disabled=true; sb.textContent=t('sf.busyBtn'); fm.setAttribute('aria-busy','true'); let stored=true;
   try{
     const hashes=[]; for(const f of files) hashes.push(await dhash(f));
     const r=assess({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),type:v.type,nm:String(v.nm).trim().slice(0,20),ft:nums.ft,yr:nums.yr,port:v.port,man:nums.man,owner:v.owner,idName:v.idName,d1:v.d1,d2:v.d2,d3:v.d3,d4:v.d4,photos:files,photoCount:files.length,hashes,createdAt:Date.now()},userHashes);
-    try{ await DB.put(r); }catch(_){}
-    addUserListing(r,true); renderHome(); renderTx(); showResult(r); fm.reset(); $('#sfPrev').innerHTML=''; toast(t('toast.saved'));
-  }catch(ex){ err.textContent=t('err.photo'); }
-  finally{ $('#sfSubmit').disabled=false; }
+    if(SB.s){ const row=await saveServer(r,files,v); r.id=row.id; r.status=row.status; r.mine=true; }   /* 로그인: 서버에 저장 */
+    else { try{ await DB.put(r); }catch(_){ stored=false; } }                               /* 로그인 안 함: 이 기기에만 (시연) */
+    addUserListing(r,true); renderHome(); renderTx(); showResult(r); fm.reset(); $('#sfPrev').innerHTML=''; err.textContent='';
+    toast(t(r.status?'toast.server':stored?'toast.saved':'toast.notSaved'),stored?0:4500);
+  }catch(ex){ err.textContent=SB.s?t('err.server')+' ('+String(ex.message||ex).slice(0,80)+')':t('err.save'); }
+  finally{ sb.disabled=false; sb.textContent=t('sf.submit'); fm.removeAttribute('aria-busy'); }
 });
 function showResult(r){
   const lvl=r.risk>=70?'bad':r.risk>=40?'warn':'ok', msg=r.risk>=70?'res.bad':r.risk>=40?'res.mid':'res.ok';
@@ -1691,19 +1863,137 @@ $('#sellResult').addEventListener('click',e=>{ const a=e.target.dataset.r; if(!a
   if(a==='list'){ show('t0'); setTimeout(()=>$('#cards').scrollIntoView({behavior:'smooth',block:'start'}),50); }
   if(a==='fraud'){ cur=TX.find(x=>x.id===box.dataset.tx)||cur; renderTx(); show('t3'); } });
 $('#demoReset').addEventListener('click',async()=>{ try{ await DB.clear(); }catch(_){} ['md-es','md-bids','md-greeted'].forEach(store.del); toast(t('toast.reset')); setTimeout(()=>location.reload(),600); });
-async function loadUserListings(){ try{ const rows=await DB.all(); rows.sort((a,b)=>a.createdAt-b.createdAt).forEach(r=>addUserListing(r,true)); if(rows.length){ renderHome(); renderTx(); } }catch(_){} }
+async function loadUserListings(){ try{ const rows=await DB.all(); rows.sort((a,b)=>a.createdAt-b.createdAt).forEach(r=>addUserListing(r,true)); if(rows.length){ renderHome(); renderTx(); } }catch(_){ toast(t('toast.loadFail'),4500); } }
+function netState(){ const b=$('#offline'); if(b) b.hidden=navigator.onLine!==false; }
+addEventListener('online',()=>{ netState(); toast(t('net.back')); }); addEventListener('offline',netState); netState();
 
 Object.assign(I18N.ko,{'sell.btn':'내 배 등록하기','demo.reset':'시연 데이터 초기화','sf.title':'내 배 등록하기','sf.type':'선종','sf.nm':'배 이름','sf.ft':'길이 (ft)','sf.yr':'연식','sf.port':'계류지','sf.man':'희망가 (만 원)','sf.photos':'사진 (1~6장 · JPG·PNG·WEBP · 장당 10MB 이하)','sf.owner':'선박 등록 명의','sf.idName':'본인인증 이름 (시연에서는 직접 입력)','sf.disc':'판매자 고지 확약','sf.d1':'침수·좌초·화재 이력','sf.d2':'구조부(선체·킬·마스트) 수리 이력','sf.d3':'저당·압류','sf.d4':'알고 있는 고장·누수','o.no':'없음','o.yes':'있음','o.unk':'모름','sf.agree':'사실과 다르게 고지하면 계약 해제·대금 차감이 될 수 있음을 확인합니다.','sf.submit':'등록하고 AI 사전 점검 받기','sf.busy':'사진 지문을 비교하는 중…','err.req':'배 이름, 등록 명의, 본인인증 이름을 채워 주세요.','err.num':'길이(8~150ft), 연식(1970~2026), 희망가(100만 원 이상)를 확인해 주세요.','err.photo':'사진을 1~6장 올려 주세요. JPG·PNG·WEBP, 장당 10MB 이하만 됩니다.','err.agree':'고지 확약에 동의해야 등록할 수 있어요.','res.title':'AI 사전 점검 결과','res.ok':'검수 대기 · 검수원이 현장 일정을 잡습니다','res.mid':'사람 검토 · 운영자가 확인한 뒤 공개됩니다','res.bad':'노출 중단 · 사기 의심 신호가 많아 공개하지 않습니다','res.view':'목록에서 보기','res.fraud':'사기 탐지 화면에서 보기','res.again':'하나 더 등록','card.review':'검수 대기','toast.saved':'등록했어요. 새로 고쳐도 남아 있어요.','toast.review':'검수원이 현장 검수 일정을 잡는 중이에요 (시연)','toast.detail':'상세 화면은 Jeanneau Sun Odyssey 349로 시연합니다','toast.reset':'시연 데이터를 지웠어요','ev.dup':'이미 올라온 매물 「{{n}}」 사진'});
 Object.assign(I18N.en,{'sell.btn':'List my boat','demo.reset':'Reset demo data','sf.title':'List my boat','sf.type':'Type','sf.nm':'Boat name','sf.ft':'Length (ft)','sf.yr':'Year','sf.port':'Marina','sf.man':'Asking price (₩10k units)','sf.photos':'Photos (1–6 · JPG·PNG·WEBP · up to 10MB each)','sf.owner':'Registered owner','sf.idName':'Verified ID name (typed in for the demo)','sf.disc':'Seller disclosure','sf.d1':'Flooding, grounding or fire','sf.d2':'Structural repairs (hull, keel, mast)','sf.d3':'Liens or seizures','sf.d4':'Known faults or leaks','o.no':'None','o.yes':'Yes','o.unk':'Unknown','sf.agree':'I understand that false disclosure can cancel the deal or reduce the payment.','sf.submit':'List and run AI pre-check','sf.busy':'Comparing photo fingerprints…','err.req':'Fill in the boat name, registered owner and verified ID name.','err.num':'Check length (8–150ft), year (1970–2026) and price (at least ₩1M).','err.photo':'Upload 1–6 photos. JPG, PNG or WEBP, up to 10MB each.','err.agree':'You need to agree to the disclosure terms to list.','res.title':'AI pre-check result','res.ok':'Awaiting inspection · an inspector will schedule a visit','res.mid':'Human review · published after an operator checks it','res.bad':'Hidden · too many fraud signals to publish','res.view':'See it in the list','res.fraud':'Open the fraud screen','res.again':'List another','card.review':'Awaiting inspection','toast.saved':'Listed. It stays after a refresh.','toast.review':'An inspector is scheduling the on-site check (demo)','toast.detail':'The detail screen is demonstrated with the Jeanneau Sun Odyssey 349','toast.reset':'Demo data cleared','ev.dup':'Photo of existing listing "{{n}}"'});
 
 /* ================= 시작 ================= */
+Object.assign(I18N.ko,{'sf.busyBtn':'저장 중…','err.save':'저장하지 못했어요. 잠시 뒤 다시 눌러 주세요.','toast.notSaved':'등록은 됐지만 이 기기에 저장하지 못했어요. 새로 고치면 사라져요.','toast.loadFail':'저장해 둔 매물을 불러오지 못했어요. 새로 고쳐 보세요.','net.off':'인터넷 연결이 끊겼어요. 저장해 둔 화면만 보여요.','net.back':'인터넷에 다시 연결됐어요.'});
+Object.assign(I18N.en,{'sf.busyBtn':'Saving…','err.save':'Could not save. Please try again in a moment.','toast.notSaved':'Listed, but not saved on this device. It will disappear after a reload.','toast.loadFail':'Could not load your saved listings. Try reloading.','net.off':'You are offline. Only saved screens are available.','net.back':'Back online.'});
+Object.assign(I18N.ja,{'sf.busyBtn':'保存中…','err.save':'保存できませんでした。少し待ってからもう一度押してください。','toast.notSaved':'登録はできましたが、この端末に保存できませんでした。再読み込みすると消えます。','toast.loadFail':'保存した物件を読み込めませんでした。再読み込みしてください。','net.off':'インターネットに接続されていません。保存済みの画面のみ表示されます。','net.back':'インターネットに再接続しました。'});
+Object.assign(I18N.zh,{'sf.busyBtn':'保存中…','err.save':'未能保存。请稍后再试。','toast.notSaved':'已登记,但未能保存到本设备。刷新后会消失。','toast.loadFail':'无法加载已保存的船只。请刷新页面。','net.off':'网络已断开,仅显示已保存的页面。','net.back':'网络已恢复。'});
+/* ================= 서버 연결 (Supabase · S2 · 2026-11-25) =================
+   라이브러리 없이 fetch로 직접 부른다. 화면에 넣는 키는 공개용(publishable) 키뿐이다.
+   누가 무엇을 볼 수 있는지는 서버의 잠금장치(RLS, supabase/schema.sql)가 정한다. 화면은 믿지 않는다. */
+const SB={url:'https://cjyeupxawxockywampnk.supabase.co',key:'sb_publishable_27rKHo-duFfaftW4PmBolg_r5mvaznN',bucket:'listing-photos',
+  get s(){ try{ return JSON.parse(store.get('md-sb')||'null'); }catch(_){ return null; } },
+  set s(v){ v?store.set('md-sb',JSON.stringify(v)):store.del('md-sb'); },
+  async auth(path,body){
+    const r=await fetch(SB.url+'/auth/v1/'+path,{method:'POST',headers:{apikey:SB.key,'Content-Type':'application/json'},body:JSON.stringify(body)});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok) throw Object.assign(new Error(j.msg||j.error_description||j.message||('HTTP '+r.status)),{code:j.error_code||j.code||r.status});
+    return j; },
+  keep(j){ if(!j.access_token||!j.user) throw new Error('no session');
+    return SB.s={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000,uid:j.user.id,email:j.user.email}; },
+  async signUp(e,p){ const j=await SB.auth('signup',{email:e,password:p}); if(!j.access_token) throw Object.assign(new Error('confirm'),{code:'confirm'}); return SB.keep(j); },
+  async signIn(e,p){ return SB.keep(await SB.auth('token?grant_type=password',{email:e,password:p})); },
+  async token(){ const s=SB.s; if(!s) return null; if(Date.now()<s.exp-60000) return s.at;
+    try{ return SB.keep(await SB.auth('token?grant_type=refresh_token',{refresh_token:s.rt})).at; }catch(_){ SB.s=null; renderAcct(); return null; } },
+  async signOut(){ const tk=await SB.token(); SB.s=null; if(tk) await fetch(SB.url+'/auth/v1/logout',{method:'POST',headers:{apikey:SB.key,Authorization:'Bearer '+tk}}).catch(()=>{}); },
+  async rest(path,opt={}){ const tk=await SB.token();
+    const r=await fetch(SB.url+'/rest/v1/'+path,{...opt,headers:{apikey:SB.key,Authorization:'Bearer '+(tk||SB.key),'Content-Type':'application/json',...(opt.headers||{})}});
+    if(!r.ok){ const j=await r.json().catch(()=>({})); throw new Error(j.message||('HTTP '+r.status)); }
+    return r.status===204||r.status===201&&!(opt.headers&&opt.headers.Prefer)?null:r.json(); },
+  async upload(path,file){ const tk=await SB.token(); if(!tk) throw new Error('login');
+    const r=await fetch(`${SB.url}/storage/v1/object/${SB.bucket}/${path}`,{method:'POST',headers:{apikey:SB.key,Authorization:'Bearer '+tk,'Content-Type':file.type,'x-upsert':'false'},body:file});
+    if(!r.ok){ const j=await r.json().catch(()=>({})); throw new Error(j.message||('upload '+r.status)); } return path; },
+  pub(path){ return `${SB.url}/storage/v1/object/public/${SB.bucket}/${path.split('/').map(encodeURIComponent).join('/')}`; }
+};
+const EXT={'image/jpeg':'jpg','image/png':'png','image/webp':'webp'};
+async function saveServer(r,files,v){
+  const base=`${SB.s.uid}/${r.id}`; const paths=[];
+  for(let i=0;i<files.length;i++) paths.push(await SB.upload(`${base}/${i}.${EXT[files[i].type]}`,files[i]));
+  const [row]=await SB.rest('listings',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({
+    boat_type:r.type,name:r.nm,length_ft:r.ft,year:r.yr,port:r.port,price_man:r.man,d1:r.d1,d2:r.d2,d3:r.d3,d4:r.d4,
+    photo_paths:paths,photo_hashes:r.hashes,risk_client:r.risk,signals:r.signals})});
+  await SB.rest('listing_private',{method:'POST',body:JSON.stringify({listing_id:row.id,reg_owner:String(v.owner).trim().slice(0,30),id_name:String(v.idName).trim().slice(0,30)})});
+  return row;
+}
+const fromRow=x=>({id:x.id,type:x.boat_type,nm:x.name,ft:+x.length_ft,yr:x.year,port:x.port,man:+x.price_man,risk:x.risk_client,signals:Array.isArray(x.signals)?x.signals:[],
+  hashes:x.photo_hashes||[],photoCount:(x.photo_paths||[]).length,photoUrl:x.photo_paths&&x.photo_paths[0]?SB.pub(x.photo_paths[0]):'',createdAt:Date.parse(x.created_at)||Date.now(),status:x.status,mine:!!(SB.s&&x.owner_id===SB.s.uid)});
+async function loadServerListings(){
+  if(navigator.onLine===false) return;
+  try{ const rows=await SB.rest('listings?select=id,owner_id,boat_type,name,length_ft,year,port,price_man,photo_paths,photo_hashes,risk_client,signals,status,created_at&order=created_at.asc&limit=200');
+    const have=new Set(LIST.map(l=>l.id).filter(Boolean)); let n=0;
+    rows.forEach(x=>{ if(!have.has(x.id)){ addUserListing(fromRow(x),true); n++; } });
+    if(n){ renderHome(); renderTx(); }
+  }catch(_){ toast(t('toast.serverFail'),4500); }
+}
+function renderAcct(){
+  const s=SB.s, b=$('#acctBtn'); if(!b) return;
+  b.textContent=s?s.email.split('@')[0]:t('au.btn'); b.title=s?s.email:''; b.setAttribute('aria-label',s?t('au.me')+': '+s.email:t('au.btn'));
+  const m=$('#sfMode'); if(m) m.innerHTML=s?esc(t('sf.server').replace('{{e}}',s.email)):`${esc(t('sf.local'))} <button type="button" class="linkbtn" id="sfLogin">${esc(t('au.btn'))}</button>`;
+}
+function openAuth(){ const s=SB.s; $('#authForm').hidden=!!s; $('#authMe').hidden=!s; $('#aerr').textContent='';
+  if(s) $('#authWho').textContent=t('au.me')+': '+s.email;
+  const d=$('#authDlg'); if(d.showModal) d.showModal(); else d.setAttribute('open','');
+  (s?$('#auOut'):$('#authForm [name=email]')).focus(); }
+const AUTH_ERR={invalid_credentials:'au.e.bad',user_already_exists:'au.e.exists',email_exists:'au.e.exists',weak_password:'au.e.weak',email_address_invalid:'au.e.email',over_request_rate_limit:'au.e.rate',over_email_send_rate_limit:'au.e.rate',confirm:'au.e.confirm'};
+async function doAuth(kind){
+  const f=$('#authForm'), e=String(f.email.value||'').trim(), p=String(f.pw.value||''), err=$('#aerr');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) return err.textContent=t('au.e.email');
+  if(p.length<8) return err.textContent=t('au.e.weak');
+  const bs=[$('#auIn'),$('#auUp')]; bs.forEach(b=>b.disabled=true); f.setAttribute('aria-busy','true'); err.textContent=t('au.busy');
+  try{ await (kind==='up'?SB.signUp(e,p):SB.signIn(e,p)); f.reset(); $('#authDlg').close(); renderAcct(); toast(t(kind==='up'?'au.ok.up':'au.ok.in')); loadServerListings(); }
+  catch(ex){ err.textContent=t(AUTH_ERR[ex.code]||'au.e.other'); }
+  finally{ bs.forEach(b=>b.disabled=false); f.removeAttribute('aria-busy'); }
+}
+$('#acctBtn').addEventListener('click',openAuth);
+$('#authClose').addEventListener('click',()=>$('#authDlg').close());
+$('#authForm').addEventListener('submit',e=>{ e.preventDefault(); doAuth('in'); });
+$('#auUp').addEventListener('click',()=>doAuth('up'));
+$('#auOut').addEventListener('click',async()=>{ await SB.signOut(); $('#authDlg').close(); toast(t('au.ok.out')); setTimeout(()=>location.reload(),600); });
+$('#sellDlg').addEventListener('click',e=>{ if(e.target.id==='sfLogin') openAuth(); });
+$('#authDlg').addEventListener('close',renderAcct);
+
+/* ================= 입찰 (서버 · 2026-11-25) =================
+   서버 매물 카드를 누르면 열린다. 누가 무엇을 볼지·할지는 서버 잠금장치가 정한다:
+   입찰은 공개된 남의 매물에만, 입찰 목록은 입찰자 본인과 판매자만 본다 (supabase/schema.sql). */
+let bidSid=null;
+function openBid(sid){ const l=LIST.find(x=>x.id===sid); if(!l) return; bidSid=sid;
+  $('#bidTitle').textContent=l.nm; $('#bidMeta').textContent=`${t('cat.'+l.type)} · ${l.yr} · ${l.ft}ft · ${t('bd.ask')} ${fmtMan(l.man)}`;
+  const d=$('#bidDlg'); if(d.showModal) d.showModal(); else d.setAttribute('open',''); paintBid(l); }
+async function paintBid(l){
+  const body=$('#bidBody'), s=SB.s;
+  if(!s){ body.innerHTML=`<p>${esc(t('bd.login'))}</p><button class="btn primary" type="button" id="bdLogin">${esc(t('au.btn'))}</button>`; return; }
+  body.innerHTML=`<p class="muted">${esc(t('au.busy'))}</p>`;
+  let rows; try{ rows=await SB.rest(`bids?select=id,amount_man,bidder_id,created_at&listing_id=eq.${encodeURIComponent(l.id)}&order=amount_man.desc`); }
+  catch(_){ body.innerHTML=`<p class="ferr">${esc(t('bd.loadFail'))}</p>`; return; }
+  const list=rows.length?`<ol class="bd-list">${rows.map((b,i)=>`<li><span>${esc(b.bidder_id===s.uid?t('bd.mine'):t('bd.bidder',{n:i+1}))}</span><b>${fmtMan(+b.amount_man)}</b></li>`).join('')}</ol>`
+    :`<p class="muted">${esc(t(l.mine?'bd.none':'bd.noneYet'))}</p>`;
+  if(l.mine){ body.innerHTML=`<h3>${esc(t('bd.recv'))} (${rows.length})</h3>${list}${l.review?`<p class="muted">${esc(t('bd.pendingNote'))}</p>`:''}`; return; }
+  body.innerHTML=`<form id="bidForm" novalidate><label class="bd-amt"><span>${esc(t('bd.amount'))}</span><input name="amt" type="number" inputmode="numeric" min="100" max="9999999" required></label>
+    <p class="ferr" id="bderr" role="alert"></p><button class="btn primary" type="submit" id="bdSubmit">${esc(t('bd.submit'))}</button></form>
+    <h3>${esc(t('bd.myBids'))}</h3>${list}<p class="muted" style="font-size:12.5px">${esc(t('bd.note'))}</p>`;
+}
+$('#bidDlg').addEventListener('submit',async e=>{ if(e.target.id!=='bidForm') return; e.preventDefault();
+  const l=LIST.find(x=>x.id===bidSid); const f=e.target, err=$('#bderr'), a=Math.round(Number(f.amt.value));
+  if(!(a>=100&&a<=9999999)) return err.textContent=t('bd.e.range');
+  const btn=$('#bdSubmit'); btn.disabled=true; f.setAttribute('aria-busy','true'); err.textContent=t('au.busy');
+  try{ await SB.rest('bids',{method:'POST',body:JSON.stringify({listing_id:l.id,amount_man:a})}); toast(t('bd.ok')); await paintBid(l); }
+  catch(_){ err.textContent=t('bd.e.fail'); btn.disabled=false; f.removeAttribute('aria-busy'); } });
+$('#bidDlg').addEventListener('click',e=>{ if(e.target.id==='bdLogin'){ $('#bidDlg').close(); openAuth(); } });
+$('#bidClose').addEventListener('click',()=>$('#bidDlg').close());
+Object.assign(I18N.ko,{'bd.ask':'희망가','bd.login':'입찰하거나 받은 입찰을 보려면 로그인해 주세요.','bd.loadFail':'입찰 정보를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.','bd.mine':'내 입찰','bd.bidder':'입찰자 {{n}}','bd.none':'아직 받은 입찰이 없어요.','bd.noneYet':'아직 이 매물에 입찰하지 않았어요.','bd.recv':'받은 입찰','bd.pendingNote':'검수 대기 중인 매물이라 아직 다른 사람에게 보이지 않고 입찰도 받을 수 없어요. 관리자 검수 뒤 공개돼요.','bd.amount':'입찰가 (만 원)','bd.submit':'입찰하기','bd.myBids':'내가 넣은 입찰','bd.note':'다른 사람의 입찰 금액은 판매자만 볼 수 있어요. 낙찰 뒤 돈은 안전거래(에스크로)로만 오가요.','bd.e.range':'입찰가는 100만 원 이상으로 적어 주세요.','bd.e.fail':'입찰하지 못했어요. 공개된 남의 매물에만 입찰할 수 있어요. 잠시 뒤 다시 해 주세요.','bd.ok':'입찰했어요. 판매자에게 보여요.'});
+Object.assign(I18N.en,{'bd.ask':'Asking','bd.login':'Log in to bid or to see bids you received.','bd.loadFail':'Could not load bids. Please reopen shortly.','bd.mine':'My bid','bd.bidder':'Bidder {{n}}','bd.none':'No bids received yet.','bd.noneYet':'You have not bid on this listing yet.','bd.recv':'Bids received','bd.pendingNote':'This listing awaits inspection, so others cannot see it or bid yet. It is published after admin review.','bd.amount':'Bid (₩10k units)','bd.submit':'Place bid','bd.myBids':'My bids','bd.note':'Only the seller sees other people\'s bid amounts. After a win, money moves only through safe payment (escrow).','bd.e.range':'Enter a bid of at least ₩1M.','bd.e.fail':'Could not place the bid. You can only bid on other people\'s published listings. Please try again shortly.','bd.ok':'Bid placed. The seller can see it.'});
+Object.assign(I18N.ja,{'bd.ask':'希望価格','bd.login':'入札や受けた入札を見るにはログインしてください。','bd.loadFail':'入札情報を読み込めませんでした。少し待って開き直してください。','bd.mine':'自分の入札','bd.bidder':'入札者 {{n}}','bd.none':'まだ入札はありません。','bd.noneYet':'この物件にはまだ入札していません。','bd.recv':'受けた入札','bd.pendingNote':'検査待ちの物件なので、まだ他の人には見えず入札も受けられません。管理者の検査後に公開されます。','bd.amount':'入札額(万ウォン)','bd.submit':'入札する','bd.myBids':'自分の入札','bd.note':'他の人の入札額は売主だけが見られます。落札後のお金は安全取引(エスクロー)だけで動きます。','bd.e.range':'入札額は100万ウォン以上で入力してください。','bd.e.fail':'入札できませんでした。公開された他人の物件にだけ入札できます。','bd.ok':'入札しました。売主に表示されます。'});
+Object.assign(I18N.zh,{'bd.ask':'期望价','bd.login':'请登录后出价或查看收到的出价。','bd.loadFail':'无法加载出价信息,请稍后重新打开。','bd.mine':'我的出价','bd.bidder':'出价者 {{n}}','bd.none':'还没有收到出价。','bd.noneYet':'您还没有对这条船出价。','bd.recv':'收到的出价','bd.pendingNote':'该船正在等待检验,其他人还看不到,也不能出价。管理员检验后公开。','bd.amount':'出价(万韩元)','bd.submit':'出价','bd.myBids':'我的出价','bd.note':'只有卖家能看到其他人的出价金额。成交后资金只通过安全交易(托管)流转。','bd.e.range':'出价请至少100万韩元。','bd.e.fail':'出价失败。只能对他人已公开的船出价。','bd.ok':'已出价,卖家可以看到。'});
+Object.assign(I18N.ko,{'au.btn':'로그인','au.me':'로그인됨','au.title':'로그인 · 회원가입','au.email':'이메일','au.pw':'비밀번호 (8자 이상)','au.note':'가입하면 등록한 매물이 서버에 저장돼 다른 기기에서도 보여요. 비밀번호는 마린딜러가 아니라 인증 서버(Supabase)에 암호화돼 저장돼요.','au.in':'로그인','au.up':'회원가입','au.out':'로그아웃','au.busy':'확인하는 중…','au.ok.in':'로그인했어요.','au.ok.up':'가입하고 로그인했어요.','au.ok.out':'로그아웃했어요.','au.e.bad':'이메일 또는 비밀번호가 맞지 않아요.','au.e.exists':'이미 가입한 이메일이에요. 로그인을 눌러 주세요.','au.e.weak':'비밀번호를 8자 이상으로 해 주세요.','au.e.email':'이메일 주소를 확인해 주세요.','au.e.rate':'요청이 너무 많아요. 잠시 뒤 다시 해 주세요.','au.e.confirm':'가입 메일의 확인 링크를 누른 뒤 로그인해 주세요.','au.e.other':'지금 로그인할 수 없어요. 인터넷 연결을 확인하고 다시 해 주세요.','sf.server':'서버에 저장돼요 ({{e}}). 다른 기기에서도 보이고, 공개는 관리자 검수 뒤에 돼요.','sf.local':'로그인하지 않으면 이 기기에만 저장돼요 (시연).','err.server':'서버에 저장하지 못했어요. 잠시 뒤 다시 눌러 주세요.','toast.server':'서버에 저장했어요. 관리자 검수 뒤 공개돼요.','toast.serverFail':'서버 매물을 불러오지 못했어요.'});
+Object.assign(I18N.en,{'au.btn':'Log in','au.me':'Logged in','au.title':'Log in · Sign up','au.email':'Email','au.pw':'Password (8+ characters)','au.note':'With an account, your listings are saved on the server and visible on any device. Passwords are stored encrypted by the auth server (Supabase), not by MarineDealer.','au.in':'Log in','au.up':'Sign up','au.out':'Log out','au.busy':'Checking…','au.ok.in':'Logged in.','au.ok.up':'Signed up and logged in.','au.ok.out':'Logged out.','au.e.bad':'Wrong email or password.','au.e.exists':'This email is already registered. Please log in.','au.e.weak':'Use a password of 8 or more characters.','au.e.email':'Please check the email address.','au.e.rate':'Too many requests. Please try again shortly.','au.e.confirm':'Click the link in the confirmation email, then log in.','au.e.other':'Cannot log in right now. Check your connection and try again.','sf.server':'Saved to the server ({{e}}). Visible on any device; published after admin review.','sf.local':'Without logging in, it is saved on this device only (demo).','err.server':'Could not save to the server. Please try again shortly.','toast.server':'Saved to the server. Published after admin review.','toast.serverFail':'Could not load listings from the server.'});
+Object.assign(I18N.ja,{'au.btn':'ログイン','au.me':'ログイン中','au.title':'ログイン・会員登録','au.email':'メール','au.pw':'パスワード(8文字以上)','au.note':'登録すると物件がサーバーに保存され、他の端末でも見られます。パスワードは認証サーバー(Supabase)に暗号化して保存されます。','au.in':'ログイン','au.up':'会員登録','au.out':'ログアウト','au.busy':'確認中…','au.ok.in':'ログインしました。','au.ok.up':'登録してログインしました。','au.ok.out':'ログアウトしました。','au.e.bad':'メールまたはパスワードが違います。','au.e.exists':'登録済みのメールです。ログインしてください。','au.e.weak':'パスワードは8文字以上にしてください。','au.e.email':'メールアドレスを確認してください。','au.e.rate':'リクエストが多すぎます。少し待ってから試してください。','au.e.confirm':'確認メールのリンクを押してからログインしてください。','au.e.other':'今はログインできません。接続を確認してもう一度試してください。','sf.server':'サーバーに保存されます({{e}})。他の端末でも見られ、管理者の検査後に公開されます。','sf.local':'ログインしないとこの端末にのみ保存されます(デモ)。','err.server':'サーバーに保存できませんでした。少し待ってからもう一度押してください。','toast.server':'サーバーに保存しました。管理者の検査後に公開されます。','toast.serverFail':'サーバーの物件を読み込めませんでした。'});
+Object.assign(I18N.zh,{'au.btn':'登录','au.me':'已登录','au.title':'登录·注册','au.email':'邮箱','au.pw':'密码(8位以上)','au.note':'注册后,登记的船只保存在服务器上,其他设备也能看到。密码由认证服务器(Supabase)加密保存。','au.in':'登录','au.up':'注册','au.out':'退出登录','au.busy':'确认中…','au.ok.in':'已登录。','au.ok.up':'已注册并登录。','au.ok.out':'已退出登录。','au.e.bad':'邮箱或密码不正确。','au.e.exists':'该邮箱已注册,请直接登录。','au.e.weak':'密码请至少8位。','au.e.email':'请检查邮箱地址。','au.e.rate':'请求过多,请稍后再试。','au.e.confirm':'请点击确认邮件中的链接后再登录。','au.e.other':'暂时无法登录。请检查网络后重试。','sf.server':'将保存到服务器({{e}})。其他设备也能看到,管理员检验后公开。','sf.local':'未登录时只保存在本设备(演示)。','err.server':'未能保存到服务器。请稍后再试。','toast.server':'已保存到服务器。管理员检验后公开。','toast.serverFail':'无法加载服务器上的船只。'});
+
 let saved='ko'; try{saved=localStorage.getItem('md-lang')||'ko';}catch(_){}
 const qLang=new URLSearchParams(location.search).get('lang'); if(qLang) saved=qLang;
 window.addEventListener('load',()=>{ if(location.hash) window.scrollTo(0,0); });
 restoreState();
 if(store.get('md-greeted')) $('#guide').classList.add('min'); // 이미 인사한 방문자는 캐릭터만 보이게 시작
 applyLang(I18N[saved]?saved:'ko');
-loadUserListings();
+renderAcct();
+loadUserListings().then(loadServerListings);
 bindAll(document);
 const h=location.hash.match(/^#(t[0-4])$/); show(h?h[1]:'t0',true); setTimeout(()=>window.scrollTo(0,0),0);
 })();

@@ -1,10 +1,10 @@
 // 마린딜러 PWA 서비스 워커 (오프라인에서도 첫 화면이 열리게 함)
 // https:// 또는 http://localhost 에서만 동작한다. 파일을 더블클릭해 연 file:// 에서는 등록하지 않는다.
-const CACHE = 'marinedealer-v3';
+const CACHE = 'marinedealer-v4';
 const SHELL = [
   './', './index.html', './manifest.webmanifest',
   './assets/logo-64.png', './assets/logo-128.png', './assets/icon-192.png', './assets/icon-512.png',
-  './assets/character-sheet.jpg', './assets/yacht-01-main.jpg', './assets/us-oceanis-evansmogor.jpg', './assets/fonts/PretendardVariable.woff2'
+  './assets/character-sheet.jpg', './assets/yacht-01-main.jpg', './assets/us-oceanis-evansmogor.jpg', './assets/fonts/PretendardVariable-subset.woff2'
 ];
 
 self.addEventListener('install', e => {
