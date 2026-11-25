@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MqQG6y/TwcuKUyt56Bjq3sdFHDyyAjiPlQvD/cZD5dw='; style-src 'unsafe-inline'; img-src 'self' data: blob: file: https://cjyeupxawxockywampnk.supabase.co; font-src 'self'; manifest-src 'self' file:; worker-src 'self'; connect-src https://cjyeupxawxockywampnk.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-g8JpqrlBYJr1nf6HadfQg1Ba1YElTQiklUSqJ2QO7Mc='; style-src 'unsafe-inline'; img-src 'self' data: blob: file: https://cjyeupxawxockywampnk.supabase.co; font-src 'self'; manifest-src 'self' file:; worker-src 'self'; connect-src https://cjyeupxawxockywampnk.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>마린딜러 MarineDealer · 시연용 프로토타입</title>
 <link rel="icon" href="./assets/logo-64.png">
@@ -103,6 +103,24 @@ h2{font-size:17px;margin:0 0 var(--s3);letter-spacing:-.3px}
 .hero .shot .stamp i{width:8px;height:8px;border-radius:50%;background:var(--ok);display:block}
 @media(max-width:860px){.hero{grid-template-columns:1fr;padding:32px 24px}}
 @media(max-width:420px){.promise{grid-template-columns:1fr}}
+/* 활동으로 찾기 (research/2026-11-25-해외-요트플랫폼-기능-검증.md) */
+.act{margin-top:var(--s8);background:#fff;border:1px solid var(--g-4);border-radius:8px;padding:var(--s4) var(--s5)}
+.act-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.act-head h2{margin:0;font-size:18px}.act-head p{margin:0;font-size:13.5px}
+.act-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+@media(max-width:640px){.act-btns{grid-template-columns:1fr}}
+.act-btns button{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--g-4);border-radius:8px;background:#fff;padding:12px 14px;font:inherit;color:var(--g-12)}
+.act-btns button:hover{border-color:var(--hover)}
+.act-btns button[aria-pressed=true]{border-color:var(--navy);outline:1px solid var(--navy)}
+.act-btns .ico{width:22px;height:22px;flex:none;color:var(--navy)}
+.act-btns b{display:block;font-size:15px}.act-btns small{display:block;font-size:12.5px;color:var(--g-11)}
+.act-guide{margin-top:12px;border-top:1px solid var(--g-3);padding-top:12px;display:grid;grid-template-columns:1fr 1.4fr auto;gap:12px 24px;align-items:start}
+.act-guide[hidden]{display:none}
+@media(max-width:860px){.act-guide{grid-template-columns:1fr}}
+.act-guide h3{font-size:13px;margin:0 0 6px;color:var(--g-11)}
+.act-guide ul{margin:0;padding-left:18px;font-size:14px;line-height:1.7}
+.act-guide .note{grid-column:1/-1;font-size:12.5px;color:var(--g-11);margin:0}
+.act+.market{margin-top:var(--s6)}
 /* 매물 찾기: 왼쪽 다중 조건 필터 + 오른쪽 4:3 사진 격자 (DESIGN-RULES.md) */
 .market{display:grid;grid-template-columns:264px 1fr;gap:var(--s6);align-items:start;margin-top:var(--s8)}
 .filters{background:#fff;border:1px solid var(--g-4);border-radius:8px;padding:var(--s4);position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto} /* 헤더 68px 아래 */
@@ -528,6 +546,11 @@ h1,h2,h3,.hero h1,.pd-model,.price,.pd-price .price,.lcard .pr,.lcard .nm,.sell 
     </div></div>
   </div>
 
+  <div class="act" id="act" aria-labelledby="actTitle">
+    <div class="act-head"><h2 id="actTitle" data-i18n="act.title"></h2><p class="muted" data-i18n="act.sub"></p></div>
+    <div class="act-btns" id="actBtns"></div>
+    <div class="act-guide" id="actGuide" aria-live="polite" hidden></div>
+  </div>
   <div class="market" id="market">
     <aside class="filters" id="filters" aria-label="filters">
       <button class="f-toggle" id="fToggle" type="button" aria-expanded="false" aria-controls="fBody"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></svg><span id="fToggleTxt"></span><svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
@@ -1257,9 +1280,27 @@ function renderCards(){
   bindAll($('#cards')); bindAll($('#t0'));
 }
 const PIN='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>';
-function renderHome(){ renderFilters(); renderCards(); }
+/* 활동으로 찾기 [설계 가정]: 활동 → 맞는 선종 + 거래 전에 볼 점. 처음 사는 사람용 길잡이. */
+const ACTS=[
+ {k:'fish',types:['fish','power'],ic:'<path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z"/><path d="M18 12v.5"/><path d="M16 17.93a9.77 9.77 0 0 1 0-11.86"/><path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33"/>'},
+ {k:'family',types:['sail','motor'],ic:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>'},
+ {k:'party',types:['motor','power'],ic:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>'}
+];
+let ACT=null;
+function renderAct(){
+  $('#actBtns').innerHTML=ACTS.map(a=>`<button type="button" data-act="${a.k}" aria-pressed="${ACT===a.k}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${a.ic}</svg><span><b>${t('act.'+a.k)}</b><small>${t('act.'+a.k+'.d')}</small></span></button>`).join('');
+  const g=$('#actGuide'), a=ACTS.find(x=>x.k===ACT); g.hidden=!a; if(!a){ g.innerHTML=''; return; }
+  g.innerHTML=`<div><h3>${t('act.types')}</h3><ul>${a.types.map(k=>`<li>${t('cat.'+k)}</li>`).join('')}</ul></div>
+   <div><h3>${t('act.check')}</h3><ul>${[1,2,3].map(i=>`<li>${t('act.'+a.k+'.c'+i)}</li>`).join('')}</ul></div>
+   <div><button class="btn primary" type="button" data-act-go>${t('act.go')}</button></div>
+   <p class="note">${t('act.note')}</p>`;
+}
+$('#actBtns').addEventListener('click',e=>{ const b=e.target.closest('[data-act]'); if(!b) return; const a=ACTS.find(x=>x.k===b.dataset.act);
+  ACT=ACT===a.k?null:a.k; F.types.clear(); if(ACT) a.types.forEach(k=>F.types.add(k)); renderHome(); });
+$('#actGuide').addEventListener('click',e=>{ if(e.target.closest('[data-act-go]')) show('t2'); });
+function renderHome(){ renderAct(); renderFilters(); renderCards(); }
 function resetFilters(){
-  F.types.clear(); F.ports.clear(); F.insp=false; F.sort='new';
+  F.types.clear(); F.ports.clear(); F.insp=false; F.sort='new'; ACT=null;
   RANGE_KEYS.forEach(k=>F[k]='');
   $$('#fBody input[type=number]').forEach(i=>i.value=''); $('#fInsp').checked=false; $('#fSort').value='new';
   renderHome();
@@ -1894,6 +1935,10 @@ async function loadUserListings(){ try{ const rows=await DB.all(); rows.sort((a,
 function netState(){ const b=$('#offline'); if(b) b.hidden=navigator.onLine!==false; }
 addEventListener('online',()=>{ netState(); toast(t('net.back')); }); addEventListener('offline',netState); netState();
 
+Object.assign(I18N.ko,{'act.title':'바다에서 뭘 하고 싶으세요?','act.sub':'배 이름을 몰라도 괜찮아요. 하고 싶은 걸 고르면 맞는 배와 미리 볼 점을 알려 드려요.','act.fish':'낚시','act.fish.d':'가까운 바다에서 낚시','act.family':'가족 크루징','act.family.d':'주말에 가족과 한나절','act.party':'선상 모임','act.party.d':'친구·손님과 바다 위에서','act.types':'맞는 배 종류','act.check':'거래 전에 꼭 볼 점','act.go':'안전거래 순서 보기','act.note':'추천은 마린딜러가 정한 설계 가정이에요. 필요한 면허와 승선 정원은 배마다 달라서, 거래 전에 서류와 공식 기준으로 확인해요 [확인 필요].','act.fish.c1':'엔진 사용시간과 정비 기록','act.fish.c2':'어군탐지기·GPS가 실제로 켜지는지','act.fish.c3':'갑판 물빠짐과 물고기 보관함 상태','act.family.c1':'선실·화장실·주방 상태 (필수 사진의 선실 칸)','act.family.c2':'발전기·청수 탱크 작동','act.family.c3':'계류비 등 해마다 드는 돈','act.party.c1':'서류에 적힌 승선 정원','act.party.c2':'갑판 넓이와 그늘','act.party.c3':'계류지 주차와 타고 내리기 편한지'});
+Object.assign(I18N.en,{'act.title':'What do you want to do on the water?','act.sub':'No need to know boat models. Pick an activity and we will show matching boats and what to check.','act.fish':'Fishing','act.fish.d':'Sea fishing near the coast','act.family':'Family cruising','act.family.d':'Half a day out with family','act.party':'Gatherings on board','act.party.d':'Friends and guests on the water','act.types':'Matching boat types','act.check':'Check before you buy','act.go':'See the safe-deal steps','act.note':'These suggestions are MarineDealer design assumptions. Licences and passenger limits differ by boat, so confirm them with the papers and official rules before buying.','act.fish.c1':'Engine hours and service records','act.fish.c2':'Fish finder and GPS actually power on','act.fish.c3':'Deck drainage and fish-box condition','act.family.c1':'Cabin, head and galley condition (cabin photo)','act.family.c2':'Generator and fresh-water tank work','act.family.c3':'Yearly costs such as berth fees','act.party.c1':'Passenger limit stated in the papers','act.party.c2':'Deck space and shade','act.party.c3':'Marina parking and easy boarding'});
+Object.assign(I18N.ja,{'act.title':'海で何をしたいですか?','act.sub':'船の名前を知らなくても大丈夫。やりたいことを選ぶと、合う船と事前に見る点をご案内します。','act.fish':'釣り','act.fish.d':'沿岸での海釣り','act.family':'家族クルージング','act.family.d':'週末に家族と半日','act.party':'船上の集まり','act.party.d':'友人・お客様と海の上で','act.types':'合う船の種類','act.check':'取引前に必ず見る点','act.go':'安心取引の流れを見る','act.note':'おすすめはマリンディーラーの設計上の仮定です。必要な免許と定員は船ごとに違うため、取引前に書類と公式基準で確認します。','act.fish.c1':'エンジン使用時間と整備記録','act.fish.c2':'魚群探知機・GPSが実際に動くか','act.fish.c3':'甲板の排水と魚倉の状態','act.family.c1':'船室・トイレ・キッチンの状態(必須写真の船室)','act.family.c2':'発電機・清水タンクの作動','act.family.c3':'係留費など毎年かかる費用','act.party.c1':'書類に記載の定員','act.party.c2':'甲板の広さと日よけ','act.party.c3':'マリーナの駐車と乗り降りのしやすさ'});
+Object.assign(I18N.zh,{'act.title':'你想在海上做什么?','act.sub':'不知道船型也没关系。选择想做的事,我们推荐合适的船和需要事先查看的要点。','act.fish':'钓鱼','act.fish.d':'近海海钓','act.family':'家庭巡航','act.family.d':'周末和家人出海半天','act.party':'船上聚会','act.party.d':'和朋友、客人在海上','act.types':'合适的船型','act.check':'交易前必看','act.go':'查看安全交易步骤','act.note':'推荐内容为MarineDealer的设计假设。所需执照和载客限额因船而异,交易前请以文件和官方标准确认。','act.fish.c1':'发动机使用时数和保养记录','act.fish.c2':'探鱼器、GPS能否正常开机','act.fish.c3':'甲板排水和鱼舱状况','act.family.c1':'船舱、卫生间、厨房状况(必备照片中的船舱)','act.family.c2':'发电机、淡水箱运转','act.family.c3':'泊位费等每年的费用','act.party.c1':'文件上记载的载客限额','act.party.c2':'甲板面积和遮阳','act.party.c3':'码头停车和上下船是否方便'});
 Object.assign(I18N.ko,{'ps.title':'필수 사진 체크','ps.sub':'정해진 7부위 사진이 다 있는지 봅니다. 사진은 미리 거르는 용도이고, 배 상태는 현장 검수로 확인합니다.','ps.count':'올라온 필수 사진','ps.ok':'사진 있음','ps.miss':'사진 없음 · 검수 보고서로 확인','ps.orig':'사진 대신 원본 서류를 검수원이 대조','sf.shots':'올린 사진에 들어 있는 부위 (필수 7곳 · 빠지면 사전 점검 점수에 반영)','sh.full':'전경 (옆모습)','sh.hull':'선체 바닥·수면 아래','sh.deck':'갑판','sh.eng':'엔진룸','sh.nav':'계기판','sh.cabin':'선실','sh.doc':'선박 등록 서류'});
 Object.assign(I18N.en,{'ps.title':'Required photo check','ps.sub':"We check that all 7 required areas are photographed. Photos are for pre-screening; the boat's condition is confirmed by on-site inspection.",'ps.count':'Required photos uploaded','ps.ok':'Photo provided','ps.miss':'No photo · see inspection report','ps.orig':'Inspector checked the original instead','sf.shots':'Areas shown in your photos (7 required · missing ones count in the pre-check score)','sh.full':'Full profile','sh.hull':'Hull bottom / below waterline','sh.deck':'Deck','sh.eng':'Engine room','sh.nav':'Helm & instruments','sh.cabin':'Cabin','sh.doc':'Registration papers'});
 Object.assign(I18N.ja,{'ps.title':'必須写真チェック','ps.sub':'決められた7か所の写真がそろっているか確認します。写真は事前の絞り込み用で、船の状態は現地検査で確認します。','ps.count':'掲載された必須写真','ps.ok':'写真あり','ps.miss':'写真なし・検査報告で確認','ps.orig':'写真の代わりに原本書類を検査員が照合','sf.shots':'写真に写っている部位 (必須7か所・不足は事前チェック点数に反映)','sh.full':'全景 (側面)','sh.hull':'船底・喫水線下','sh.deck':'甲板','sh.eng':'エンジンルーム','sh.nav':'計器盤','sh.cabin':'船室','sh.doc':'船舶登録書類'});
