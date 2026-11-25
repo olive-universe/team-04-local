@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-45MX/6CkPZ1nwLFSGLgasSgDSYOVdJn62QtV1eSAcrQ='; style-src 'unsafe-inline'; img-src 'self' data: blob: file: https://cjyeupxawxockywampnk.supabase.co; font-src 'self'; manifest-src 'self' file:; worker-src 'self'; connect-src https://cjyeupxawxockywampnk.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-n2xZ6AzqNB8iOWeezmu4KKxOKlXpTGDyJ41WFXWwmkg='; style-src 'unsafe-inline'; img-src 'self' data: blob: file: https://cjyeupxawxockywampnk.supabase.co; font-src 'self'; manifest-src 'self' file:; worker-src 'self'; connect-src https://cjyeupxawxockywampnk.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>마린딜러 MarineDealer · 시연용 프로토타입</title>
 <link rel="icon" href="./assets/logo-64.png">
@@ -173,6 +173,21 @@ button.gd-card:hover{border-color:var(--hover)}
 .gd-tbl a{color:var(--sea-10)}
 .gd-links{list-style:none;padding:0;margin:0;display:grid;gap:8px}.gd-links a{color:var(--sea-10);font-weight:700}
 .gd-note{font-size:12.5px;color:var(--g-11);margin:8px 0 0}
+/* 2단계: 등록·의뢰·제안 창 */
+fieldset.ckset{border:1px solid var(--g-4);border-radius:8px;padding:10px 14px;margin:0 0 12px}
+fieldset.ckset legend{font-weight:800;font-size:13px;color:var(--navy);padding:0 6px}
+.ckrow{display:flex;flex-wrap:wrap;gap:6px 16px}
+.ckrow label{display:flex;gap:6px;align-items:center;font-size:13.5px;font-weight:600}
+[data-for][hidden]{display:none}
+.rf-note{display:grid;gap:5px;font-size:13px;font-weight:700;color:var(--g-11);margin-top:12px}
+.rf-note textarea,.fgrid textarea{font:inherit;font-weight:500;border:1px solid var(--g-4);border-radius:8px;padding:10px 12px;resize:vertical}
+.rf-warn{margin:8px 0 0;font-size:12.5px}
+.of-pick{display:grid;gap:6px}
+.of-pick label{display:flex;gap:8px;align-items:center;border:1px solid var(--g-4);border-radius:8px;padding:8px 12px;font-size:14px}
+.of-pick label small{margin-left:auto;color:var(--g-11);font-variant-numeric:tabular-nums}
+.of-pick .empty{font-size:14px;color:var(--g-11);display:grid;gap:8px;justify-items:start}
+.eqcard .ei img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.eqcard .mine,.rq .mine{font-size:11px;font-weight:800;color:var(--sea-10);background:var(--sea-2);border-radius:4px;padding:2px 6px;justify-self:start}
 .qbar{position:fixed;right:8px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:4px;background:#fff;border:1px solid var(--g-4);border-radius:8px;padding:5px}
 .qbar button{display:grid;justify-items:center;gap:3px;border:0;background:none;padding:8px 4px;border-radius:6px;font:inherit;font-size:11px;font-weight:700;color:var(--g-11);width:56px;line-height:1.25}
 .qbar button:hover{background:var(--sea-1);color:var(--g-12)}
@@ -523,6 +538,7 @@ fieldset.disc4 legend{font-weight:800;font-size:14px;color:var(--navy);padding:0
 .ferr{color:var(--bad);font-weight:700;font-size:13.5px;min-height:20px;margin:6px 0 10px}
 .bd-list{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}.bd-list li{display:flex;justify-content:space-between;border:1px solid var(--g-4);border-radius:8px;padding:8px 12px;background:#fff;font-variant-numeric:tabular-nums}
 .bd-amt{display:grid;gap:6px;margin:4px 0}.bd-amt input{border:1px solid var(--g-4);border-radius:8px;padding:10px 12px;font:inherit}
+.adm-row{display:grid;grid-template-columns:96px 1fr;gap:14px;border:1px solid var(--g-4);border-radius:12px;padding:12px;margin-top:12px}.adm-row img,.adm-noimg{width:96px;height:72px;object-fit:cover;border-radius:8px;background:var(--g-3)}.adm-row h3{margin:0 0 4px;font-size:16px}.adm-main p{margin:2px 0;font-size:13.5px}.adm-sig{margin:4px 0;padding-left:18px;font-size:13px}.adm-main .row{margin-top:8px;gap:8px;flex-wrap:wrap}@media (max-width:520px){.adm-row{grid-template-columns:1fr}}
 #bidBody h3{font-size:14px;margin:14px 0 4px}
 .ask{display:flex;gap:8px;margin-top:12px}.ask input{flex:1;min-width:0;border:1px solid var(--g-4);border-radius:8px;padding:10px 12px;font:inherit;font-size:14px;background:#fff}
 .ask-note{font-size:12.5px;color:var(--g-9);margin:8px 0 0}
@@ -530,6 +546,7 @@ fieldset.disc4 legend{font-weight:800;font-size:14px;color:var(--navy);padding:0
 .kb-tag{color:var(--warn);font-weight:700}.kb-rel{font-size:13px;margin:6px 0}
 .sf-mode{font-size:13.5px;color:var(--g-11);background:var(--g-2);border:1px solid var(--g-4);border-radius:8px;padding:10px 12px;margin:12px 0 0}
 .linkbtn{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--sea-9);text-decoration:underline;cursor:pointer}
+.party-note{margin:10px 0;padding:8px 12px;border-left:3px solid var(--navy);background:var(--g-2);border-radius:6px;font-size:12.5px;line-height:1.6;color:var(--g-11)}.party-note .linkbtn{font-size:12.5px}
 .acct{white-space:nowrap;max-width:160px;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:560px){.acct{padding:4px 8px;font-size:11.5px;max-width:96px}}
 .res-top{display:flex;gap:18px;align-items:center;margin-bottom:12px}
@@ -597,6 +614,7 @@ h1,h2,h3,.hero h1,.pd-model,.price,.pd-price .price,.lcard .pr,.lcard .nm,.sell 
         <button data-lang="ko">한국어</button><button data-lang="en">EN</button><button data-lang="ja">日本語</button><button data-lang="zh">中文</button>
       </div>
       <button class="btn acct" id="acctBtn" type="button"></button>
+      <button class="btn acct" id="admBtn" type="button" hidden></button>
       <span class="demo-badge" data-i18n="badge"></span>
     </div>
   </div>
@@ -733,6 +751,7 @@ h1,h2,h3,.hero h1,.pd-model,.price,.pd-price .price,.lcard .pr,.lcard .nm,.sell 
         <button class="btn" id="bidBtn" data-i18n="b.bid"></button>
         <button class="btn primary" id="escrowStartBtn" data-i18n="b.escrow"></button>
       </div>
+      <p class="party-note"><span data-i18n="pn.text"></span> <button type="button" class="linkbtn" data-dlg="terms" data-i18n="pn.link"></button></p>
       <div class="bids" id="bids" aria-live="polite"></div>
       <dl class="pd-spec">
         <dt data-i18n="pd.loa"></dt><dd>34ft (10.34m)</dd>
@@ -792,6 +811,7 @@ h1,h2,h3,.hero h1,.pd-model,.price,.pd-price .price,.lcard .pr,.lcard .nm,.sell 
   <button class="pd-back" type="button" data-tab="t7"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span data-i18n="gd.back"></span></button>
   <h1 data-i18n="t2.title"></h1>
   <p class="lead" data-i18n="t2.lead"></p>
+  <p class="party-note"><span data-i18n="pn.text"></span> <span data-i18n="pn.escrow"></span> <button type="button" class="linkbtn" data-dlg="terms" data-i18n="pn.link"></button></p>
   <div class="card deal">
     <img data-f="yacht-01-main.jpg" data-k="sail" data-pos="50% 60%" alt="Jeanneau Sun Odyssey 349">
     <div style="flex:1;min-width:180px"><div class="muted" data-i18n="t2.target"></div><b><span data-i18n="cat.sail"></span> Jeanneau Sun Odyssey 349 · 34ft</b><div class="muted" id="t2Price"></div></div>
@@ -961,6 +981,63 @@ h1,h2,h3,.hero h1,.pd-model,.price,.pd-price .price,.lcard .pr,.lcard .nm,.sell 
   <div id="sellResult" hidden></div>
 </div></dialog>
 
+<dialog class="dlg" id="eqDlg" aria-labelledby="eqDlgT"><div class="dlg-in">
+  <div class="dlg-h"><h2 id="eqDlgT" data-i18n="ef.title"></h2><button class="btn ghost" type="button" data-close data-i18n="lg.close"></button></div>
+  <form id="eqForm" novalidate>
+    <div class="fgrid">
+      <label><span data-i18n="ef.cat"></span><select name="category" id="efCat"></select></label>
+      <label><span data-i18n="ef.cond"></span><select name="condition" id="efCond"></select></label>
+      <label class="full"><span data-i18n="ef.name"></span><input name="name" maxlength="40" autocomplete="off" required></label>
+      <label><span data-i18n="ef.maker"></span><input name="maker" maxlength="40" autocomplete="off"></label>
+      <label><span data-i18n="ef.spec"></span><input name="spec" maxlength="80" autocomplete="off"></label>
+      <label><span data-i18n="ef.price"></span><input name="price" type="number" inputmode="numeric" min="1000" max="1000000000" required></label>
+      <label><span data-i18n="ef.region"></span><select name="region" class="sel-region"></select></label>
+      <label class="full"><span data-i18n="ef.photos"></span><input name="photos" id="efPhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
+    </div>
+    <label class="agree"><input type="checkbox" name="agree"> <span data-i18n="ef.agree"></span></label>
+    <p class="sf-mode" data-mode></p>
+    <p class="ferr" role="alert"></p>
+    <button class="btn primary" type="submit" data-i18n="ef.submit"></button>
+  </form>
+</div></dialog>
+
+<dialog class="dlg" id="rqDlg" aria-labelledby="rqDlgT"><div class="dlg-in">
+  <div class="dlg-h"><h2 id="rqDlgT" data-i18n="rf.title"></h2><button class="btn ghost" type="button" data-close data-i18n="lg.close"></button></div>
+  <form id="rqForm" novalidate>
+    <fieldset class="ckset"><legend data-i18n="rf.target"></legend><div class="ckrow" id="rfTarget"></div></fieldset>
+    <fieldset class="ckset" data-for="vessel"><legend data-i18n="rf.types"></legend><div class="ckrow" id="rfTypes"></div></fieldset>
+    <div class="fgrid">
+      <label data-for="vessel"><span data-i18n="rf.lenMin"></span><input name="lenMin" type="number" inputmode="numeric" min="8" max="150"></label>
+      <label data-for="vessel"><span data-i18n="rf.lenMax"></span><input name="lenMax" type="number" inputmode="numeric" min="8" max="150"></label>
+      <label class="full" data-for="equipment" hidden><span data-i18n="ef.cat"></span><select name="cat" id="rfCat"></select></label>
+      <label><span data-i18n="rf.budMin"></span><input name="budMin" type="number" inputmode="numeric" min="1" max="9999999"></label>
+      <label><span data-i18n="rf.budMax"></span><input name="budMax" type="number" inputmode="numeric" min="1" max="9999999"></label>
+    </div>
+    <fieldset class="ckset"><legend data-i18n="rf.regions"></legend><div class="ckrow" id="rfRegions"></div></fieldset>
+    <label class="full rf-note"><span data-i18n="rf.note"></span><textarea name="note" maxlength="300" rows="3"></textarea></label>
+    <p class="muted rf-warn" data-i18n="of.warn"></p>
+    <p class="sf-mode" data-mode></p>
+    <p class="ferr" role="alert"></p>
+    <button class="btn primary" type="submit" data-i18n="rf.submit"></button>
+  </form>
+</div></dialog>
+
+<dialog class="dlg" id="ofDlg" aria-labelledby="ofDlgT"><div class="dlg-in">
+  <div class="dlg-h"><h2 id="ofDlgT" data-i18n="of.title"></h2><button class="btn ghost" type="button" data-close data-i18n="lg.close"></button></div>
+  <p class="muted" id="ofFor"></p>
+  <form id="ofForm" novalidate>
+    <fieldset class="ckset"><legend data-i18n="of.pick"></legend><div id="ofPick" class="of-pick"></div></fieldset>
+    <div class="fgrid">
+      <label><span data-i18n="of.price"></span><input name="price" type="number" inputmode="numeric" min="1" max="9999999"></label>
+      <label class="full"><span data-i18n="of.msg"></span><textarea name="msg" maxlength="300" rows="3"></textarea></label>
+    </div>
+    <p class="muted rf-warn" data-i18n="of.warn"></p>
+    <p class="sf-mode" data-mode></p>
+    <p class="ferr" role="alert"></p>
+    <button class="btn primary" type="submit" data-i18n="of.submit"></button>
+  </form>
+</div></dialog>
+
 <dialog class="dlg" id="authDlg" aria-labelledby="authTitle"><div class="dlg-in">
   <div class="dlg-h"><h2 id="authTitle" data-i18n="au.title"></h2><button class="btn ghost" id="authClose" type="button" data-i18n="lg.close"></button></div>
   <form id="authForm" novalidate>
@@ -975,15 +1052,21 @@ h1,h2,h3,.hero h1,.pd-model,.price,.pd-price .price,.lcard .pr,.lcard .nm,.sell 
   <div id="authMe" hidden><p id="authWho"></p><button class="btn" type="button" id="auOut" data-i18n="au.out"></button></div>
 </div></dialog>
 
+<dialog class="dlg" id="admDlg" aria-labelledby="admTitle"><div class="dlg-in">
+  <div class="dlg-h"><h2 id="admTitle"></h2><button class="btn ghost" id="admClose" type="button" data-i18n="lg.close"></button></div>
+  <p class="muted" id="admNote"></p>
+  <div id="admBody" aria-live="polite"></div>
+</div></dialog>
 <dialog class="dlg" id="bidDlg" aria-labelledby="bidTitle"><div class="dlg-in">
   <div class="dlg-h"><h2 id="bidTitle"></h2><button class="btn ghost" id="bidClose" type="button" data-i18n="lg.close"></button></div>
   <p class="muted" id="bidMeta"></p>
+  <p class="party-note"><span data-i18n="pn.text"></span> <button type="button" class="linkbtn" data-dlg="terms" data-i18n="pn.link"></button></p>
   <div id="bidBody" aria-live="polite"></div>
 </div></dialog>
 
 <template id="tpl-terms">
   <h3>제1조 (목적)</h3><p>이 약관은 마린딜러(가칭)가 제공하는 요트·선박 중개, 현장 검수, 안전거래(에스크로) 서비스의 이용 조건을 정합니다.</p>
-  <h3>제2조 (회사의 지위)</h3><p>회사는 거래를 중개하며 매매의 당사자가 아닙니다 [확인 필요: 적용 법령과 고지 문구]. 다만 안전거래(에스크로)로 진행한 거래는 단계별 조건이 확인될 때까지 회사가 대금 보관을 책임집니다. 안전거래 밖에서 한 직거래에는 관여하지 않으며, 그 책임은 거래 당사자에게 있습니다.</p>
+  <h3>제2조 (회사의 지위)</h3><p>① 회사는 거래를 연결하는 통신판매중개자이며 매매의 당사자가 아닙니다 (「전자상거래 등에서의 소비자보호에 관한 법률」 제20조에 따른 고지). ② 매물 정보와 배의 상태는 판매자가 제공하고, 회사는 확인 절차와 안전거래 연결을 돕습니다. ③ 안전거래(에스크로) 대금은 회사가 아니라 금융위원회에 등록한 결제대금예치업자 또는 은행이 보관합니다 [제휴 전 · 시연]. ④ 회사의 고의 또는 과실로 생긴 손해는 회사가 책임집니다. ⑤ 안전거래 밖에서 한 직거래에는 회사가 관여하지 않습니다. [법률 검토 전]</p>
   <h3>제3조 (회원과 본인인증)</h3><p>판매·입찰·안전거래에는 본인인증이 필요합니다. 판매자의 선박 등록 명의는 본인인증 이름과 같아야 합니다.</p>
   <h3>제4조 (매물 등록과 고지 확약)</h3><p>판매자는 침수·좌초·충돌·화재 이력 등 7개 항목을 사실대로 고지하고 전자서명합니다. 사실과 다른 고지는 계약 해제와 대금 차감의 사유가 됩니다.</p>
   <h3>제5조 (현장 검수)</h3><p>검수 결과는 A~D 등급과 '확인 불가'로 표시합니다. 확인하지 못한 항목은 '정상'으로 표시하지 않습니다.</p>
@@ -1035,7 +1118,7 @@ ko:{
  'nav.t0':'매물','nav.t1':'AI 검수','nav.t2':'안전거래','nav.t3':'사기 탐지','nav.t4':'거래 내비',
  badge:'시연용 가상 데이터',
  pr1:'현장 검수 <b>41개 항목</b>',pr2:'대금 <b>4단계 보관</b>',pr3:'사기 의심 <b>즉시 동결</b>',pr4:'해경 신고 <b>자료 지원</b>',
- 'home.brand':'마린딜러 · 부산 요트·보트 거래','home.title':'내 배를 만나는<br>가장 쉬운 방법','home.cta':'새로운 항해의 시작','home.sub':'검수 끝난 배만 올라오고, 돈은 배를 받을 때까지 마린딜러가 맡아 둡니다.',
+ 'home.brand':'마린딜러 · 부산 요트·보트 거래','home.title':'내 배를 만나는<br>가장 쉬운 방법','home.cta':'새로운 항해의 시작','home.sub':'검수 끝난 배만 올라오고, 돈은 배를 받을 때까지 제휴 결제사업자(은행)가 맡아 둡니다.',
  'home.stamp':'Beneteau Oceanis 46.1 · 현장 검수 완료 · 리스크 22점','home.list':'검수 완료 매물','home.listSub':'모든 매물·가격은 시연용 가상입니다',
  'f.type':'선종 전체','f.len':'길이 전체','f.port':'계류지 전체','f.btn':'매물 보기',
  'port.suyeong':'수영만','port.haeundae':'해운대','port.gijang':'기장','port.dadaepo':'다대포','port.gwangan':'광안리',
@@ -1055,7 +1138,7 @@ ko:{
  'a.hull':'선체','a.eng':'추진·기관','a.elec':'전장·항해','a.cabin':'선내','a.doc':'서류·이력','a.seller':'판매자 신뢰','a.full':'전경','n.na':'확인불가',
  'p0':'항해 중 전경|시운전 당일 · 세일 2장 정상 전개','p1':'돛·리깅 근접 (H-09)|메인세일 자외선 열화 · 2시즌 안 교체 예상','p2':'선체 외판·수면선 (H-01)|균열·충돌 흔적 없음','p3':'엔진룸 (E-04)|임펠러 마모 · 냉간 시동은 정상','p4':'조타석·플로터 (L-05)|GPS·AIS 정상 · 마스트 꼭대기는 확인 불가','p5':'선실 (L-10)|침수 흔적·곰팡이 없음',
  'it0':'방식 아연 70% 소모 · 메인세일 열화','it1':'임펠러 마모 · 견적 12만 원','it2':'마스트 꼭대기 장비 확인 불가','it3':'침수 흔적·가스 누설 없음','insp':'검수',
- 't2.title':'마일스톤 에스크로 진행 현황','t2.lead':'돈은 마린딜러가 보관하고, 조건이 채워질 때만 다음 단계로 넘어갑니다. (비율·기간은 설계 가정)',
+ 't2.title':'마일스톤 에스크로 진행 현황','t2.lead':'돈은 제휴 결제대금예치업자(또는 은행)가 보관하고, 조건이 채워질 때만 다음 단계로 넘어갑니다. (제휴 전 · 비율·기간은 설계 가정)',
  't2.target':'거래 대상','t2.seller':'판매자','t2.buyer':'매수자 (본인인증)','t2.where':'돈은 지금 어디에?','m.held':'보관 중','m.paid':'판매자 지급','m.ded':'차감·환불',
  'b.hold':'시운전 하자 발견 (보류)','b.delay':'명의이전 지연 +5일','b.reset':'처음부터','b.start':'1단계 시작 (계약금 예치)','b.nextTo':'다음 단계로 ({{s}})','b.done':'정산 완료',
  't2.log':'진행 기록','koOnly':'',
@@ -1071,14 +1154,14 @@ ko:{
  'ev.myPhoto':'판매자가 올린 대표 사진','ev.cmp':'비슷한 매물 시세와 비교 (가상)','ev.avg':'비슷한 42ft 파워보트 평균','ev.this':'Princess V40 판매가','ev.ours':'마린딜러에 올라온 사진','ev.web':'해외 중고 사이트 매물 사진 (가상)','ev.match':'일치','ev.ok':'사진·서류·각인 일치','ev.okSub':'현장 검수원이 직접 찍은 사진만 대표 사진으로 씁니다.','ev.okCap':'현장 검수 사진과 일치',
  't4.title':'AI 거래 내비게이터','t4.lead':'처음 요트를 사고파는 사람도 "지금 뭘 해야 하는지" 알 수 있게, 캐릭터가 지금 단계에 맞춰 안내합니다.','t4.ctx':'지금 안내 중인 거래','t4.faq':'자주 묻는 질문',
  'g.tour':'둘러보기','g.close':'접기','g.next':'다음','g.end':'끝','g.hint':'눌러서 설명 듣기',
- disc:'안전거래로 진행한 거래는 단계별 조건이 확인될 때까지 마린딜러가 대금을 보관합니다. 안전거래 밖의 직거래에는 관여하지 않으며, 그 책임은 거래 당사자에게 있습니다. (설계 문구 · 법률 검토 전)',
+ disc:'안전거래로 진행한 거래의 대금은 단계별 조건이 확인될 때까지 제휴 결제대금예치업자(또는 은행)가 보관합니다. 마린딜러의 고의·과실로 생긴 손해는 마린딜러가 책임지며, 안전거래 밖의 직거래에는 관여하지 않습니다. (제휴 전 · 설계 문구 · 법률 검토 전)',
  footer:'마린딜러(가칭) 발표 시연용 목업 · 모든 매물·금액·사람·거래는 가상입니다 · 사진은 시연용 예시 이미지 · 법령·기관 절차는 확인 필요 항목 포함 · 외국어는 번역 검수 전 · 키보드 <kbd>0</kbd>~<kbd>4</kbd> 화면, <kbd>←</kbd><kbd>→</kbd> 사진, <kbd>T</kbd> 둘러보기'
 },
 en:{
  'nav.t0':'Browse','nav.t1':'AI Inspection','nav.t2':'Escrow','nav.t3':'Fraud','nav.t4':'Navigator',
  badge:'Demo data only',
  pr1:'<b>41-point</b> on-site inspection',pr2:'Payment held in <b>4 stages</b>',pr3:'Suspicious deals <b>frozen instantly</b>',pr4:'<b>Report kit</b> for the Coast Guard',
- 'home.brand':'MarineDealer · Busan yachts & boats','home.title':'The easiest way<br>to meet your boat','home.cta':'Start a new voyage','home.sub':'Only inspected boats are listed, and MarineDealer holds your money until the boat is handed over.',
+ 'home.brand':'MarineDealer · Busan yachts & boats','home.title':'The easiest way<br>to meet your boat','home.cta':'Start a new voyage','home.sub':'Only inspected boats are listed, and a partner escrow provider (bank) holds your money until the boat is handed over.',
  'home.stamp':'Beneteau Oceanis 46.1 · Inspected on site · Risk 22','home.list':'Inspected listings','home.listSub':'All listings and prices are fictional demo data',
  'f.type':'All types','f.len':'Any length','f.port':'Any marina','f.btn':'Search',
  'port.suyeong':'Suyeong Bay','port.haeundae':'Haeundae','port.gijang':'Gijang','port.dadaepo':'Dadaepo','port.gwangan':'Gwangalli',
@@ -1098,7 +1181,7 @@ en:{
  'a.hull':'Hull','a.eng':'Engine','a.elec':'Electrics & Nav','a.cabin':'Cabin','a.doc':'Papers','a.seller':'Seller trust','a.full':'Overview','n.na':'Unchecked',
  'p0':'Under sail|Sea-trial day · both sails set normally','p1':'Sails & rigging (H-09)|Mainsail UV wear · replace within 2 seasons','p2':'Hull & waterline (H-01)|No cracks or collision marks','p3':'Engine room (E-04)|Impeller wear · cold start OK','p4':'Helm & plotter (L-05)|GPS·AIS OK · masthead unchecked','p5':'Cabin (L-10)|No water marks or mold',
  'it0':'Zinc 70% worn · mainsail UV wear','it1':'Impeller wear · est. ₩120k','it2':'Masthead equipment unchecked','it3':'No flooding or gas leaks','insp':'Grade',
- 't2.title':'Milestone escrow progress','t2.lead':'MarineDealer holds the money and releases it only when each condition is met. (Rates and periods are design assumptions.)',
+ 't2.title':'Milestone escrow progress','t2.lead':'A partner escrow provider (or bank) holds the money and releases it only when each condition is met. (No partner yet · rates and periods are design assumptions.)',
  't2.target':'Vessel','t2.seller':'Seller','t2.buyer':'Buyer (verified)','t2.where':'Where is the money now?','m.held':'Held','m.paid':'Paid to seller','m.ded':'Deducted / refunded',
  'b.hold':'Defect in sea trial (hold)','b.delay':'Title transfer late +5 days','b.reset':'Reset','b.start':'Start stage 1 (deposit)','b.nextTo':'Next: {{s}}','b.done':'Settled',
  't2.log':'Activity log','koOnly':'Log entries are kept in Korean (original record).',
@@ -1114,14 +1197,14 @@ en:{
  'ev.myPhoto':'Seller\'s main photo','ev.cmp':'Compared with similar listings (demo)','ev.avg':'Avg. similar 42ft powerboat','ev.this':'Princess V40 asking price','ev.ours':'Photo on MarineDealer','ev.web':'Same photo on an overseas site (demo)','ev.match':'match','ev.ok':'Photos, papers, engraving match','ev.okSub':'Only photos taken by our inspector are used as the main photo.','ev.okCap':'Matches inspection photos',
  't4.title':'AI deal navigator','t4.lead':'Our guide tells first-time buyers and sellers exactly what to do at the current stage.','t4.ctx':'Deal being guided','t4.faq':'Frequently asked',
  'g.tour':'Take the tour','g.close':'Hide','g.next':'Next','g.end':'Done','g.hint':'Tap for a guide',
- disc:'For deals made through Safe Deal, MarineDealer holds the payment until the conditions of each step are confirmed. We are not involved in direct deals made outside Safe Deal; responsibility for those lies with the parties. (Draft wording, pending legal review)',
+ disc:'For deals made through Safe Deal, a partner escrow provider (or bank) holds the payment until the conditions of each step are confirmed. MarineDealer is responsible for losses caused by its own intent or negligence, and is not involved in direct deals made outside Safe Deal. (No partner yet · draft wording, pending legal review)',
  footer:'MarineDealer (working name) · demo mock-up · all listings, prices, people and deals are fictional · sample photos · legal steps still to be confirmed · translations not yet reviewed · Keys <kbd>0</kbd>–<kbd>4</kbd> screens, <kbd>←</kbd><kbd>→</kbd> photos, <kbd>T</kbd> tour'
 },
 ja:{
  'nav.t0':'物件','nav.t1':'AI検査','nav.t2':'安心取引','nav.t3':'詐欺検知','nav.t4':'取引ナビ',
  badge:'デモ用の架空データ',
  pr1:'現地検査 <b>41項目</b>',pr2:'代金を<b>4段階で保管</b>',pr3:'詐欺の疑いは<b>即時凍結</b>',pr4:'海洋警察への<b>通報資料を支援</b>',
- 'home.brand':'マリンディーラー・釜山のヨット・ボート取引','home.title':'あなたの船に出会う、<br>いちばん簡単な方法','home.cta':'新しい航海のはじまり','home.sub':'検査済みの船だけを掲載し、引き渡しまで代金はマリンディーラーがお預かりします。',
+ 'home.brand':'マリンディーラー・釜山のヨット・ボート取引','home.title':'あなたの船に出会う、<br>いちばん簡単な方法','home.cta':'新しい航海のはじまり','home.sub':'検査済みの船だけを掲載し、引き渡しまで代金は提携する決済事業者(銀行)がお預かりします。',
  'home.stamp':'Beneteau Oceanis 46.1・現地検査済み・リスク22点','home.list':'検査済み物件','home.listSub':'物件・価格はすべてデモ用の架空データです',
  'f.type':'全ての船種','f.len':'全ての長さ','f.port':'全ての係留地','f.btn':'検索',
  'port.suyeong':'水営湾','port.haeundae':'海雲台','port.gijang':'機張','port.dadaepo':'多大浦','port.gwangan':'広安里',
@@ -1140,7 +1223,7 @@ ja:{
  'a.hull':'船体','a.eng':'推進・機関','a.elec':'電装・航海','a.cabin':'船内','a.doc':'書類・履歴','a.seller':'売主の信頼','a.full':'全景','n.na':'未確認',
  'p0':'帆走中の全景|試運転当日・セイル2枚正常','p1':'セイル・リギング(H-09)|メインセイルの紫外線劣化','p2':'船体・喫水線(H-01)|亀裂・衝突痕なし','p3':'エンジンルーム(E-04)|インペラー摩耗・冷間始動は正常','p4':'操舵席・プロッター(L-05)|GPS・AIS正常・マストトップ未確認','p5':'キャビン(L-10)|浸水痕・カビなし',
  'it0':'防食亜鉛70%消耗・セイル劣化','it1':'インペラー摩耗・見積12万ウォン','it2':'マストトップ機器は未確認','it3':'浸水痕・ガス漏れなし','insp':'検査',
- 't2.title':'マイルストーン・エスクロー進行状況','t2.lead':'代金はマリンディーラーが預かり、条件を満たした時だけ次へ進みます。(比率・期間は設計上の仮定)',
+ 't2.title':'マイルストーン・エスクロー進行状況','t2.lead':'代金は提携する決済代金預託業者(または銀行)が預かり、条件を満たした時だけ次へ進みます。(提携前・比率・期間は設計上の仮定)',
  't2.target':'取引対象','t2.seller':'売主','t2.buyer':'買主(本人確認済み)','t2.where':'お金は今どこに?','m.held':'保管中','m.paid':'売主へ支払','m.ded':'差引・返金',
  'b.hold':'試運転で不具合(保留)','b.delay':'名義変更の遅延 +5日','b.reset':'最初から','b.start':'第1段階を開始(手付金)','b.nextTo':'次へ:{{s}}','b.done':'精算完了',
  't2.log':'進行記録','koOnly':'記録は韓国語の原文で残します。',
@@ -1156,14 +1239,14 @@ ja:{
  'ev.myPhoto':'売主が載せた写真','ev.cmp':'類似物件の相場と比較(架空)','ev.avg':'類似42ftパワーボート平均','ev.this':'Princess V40の価格','ev.ours':'マリンディーラー上の写真','ev.web':'海外中古サイトの同じ写真(架空)','ev.match':'一致','ev.ok':'写真・書類・刻印が一致','ev.okSub':'検査員が撮った写真だけを代表写真にします。','ev.okCap':'検査写真と一致',
  't4.title':'AI取引ナビ','t4.lead':'初めての方でも「今何をすべきか」分かるよう、キャラクターが段階に合わせて案内します。','t4.ctx':'案内中の取引','t4.faq':'よくある質問',
  'g.tour':'ガイドを見る','g.close':'閉じる','g.next':'次へ','g.end':'終了','g.hint':'押すと説明します',
- disc:'安心取引で進めた取引は、各段階の条件が確認されるまでマリンディーラーが代金を預かります。安心取引以外の直接取引には関与せず、その責任は取引の当事者にあります。(設計文言・法務確認前)',
+ disc:'安心取引で進めた取引の代金は、各段階の条件が確認されるまで提携する決済代金預託業者(または銀行)が預かります。マリンディーラーの故意・過失による損害はマリンディーラーが責任を負い、安心取引以外の直接取引には関与しません。(提携前・設計文言・法務確認前)',
  footer:'マリンディーラー(仮称)・発表用デモ・物件・金額・人物・取引はすべて架空・写真はサンプル・翻訳は未検収・キー <kbd>0</kbd>〜<kbd>4</kbd> 画面、<kbd>←</kbd><kbd>→</kbd> 写真、<kbd>T</kbd> ガイド'
 },
 zh:{
  'nav.t0':'船只','nav.t1':'AI检验','nav.t2':'安全托管','nav.t3':'欺诈检测','nav.t4':'交易导航',
  badge:'演示用虚拟数据',
  pr1:'现场检验 <b>41项</b>',pr2:'货款<b>分4阶段托管</b>',pr3:'可疑交易<b>立即冻结</b>',pr4:'协助准备<b>海警举报材料</b>',
- 'home.brand':'MarineDealer·釜山游艇交易','home.title':'遇见你的船,<br>最简单的方法','home.cta':'开启新的航程','home.sub':'只上架检验过的船,货款由MarineDealer托管至交船。',
+ 'home.brand':'MarineDealer·釜山游艇交易','home.title':'遇见你的船,<br>最简单的方法','home.cta':'开启新的航程','home.sub':'只上架检验过的船,货款由合作的托管机构(银行)保管至交船。',
  'home.stamp':'Beneteau Oceanis 46.1·已现场检验·风险22分','home.list':'已检验船只','home.listSub':'所有船只和价格均为演示用虚拟数据',
  'f.type':'全部船型','f.len':'全部长度','f.port':'全部泊位','f.btn':'搜索',
  'port.suyeong':'水营湾','port.haeundae':'海云台','port.gijang':'机张','port.dadaepo':'多大浦','port.gwangan':'广安里',
@@ -1182,7 +1265,7 @@ zh:{
  'a.hull':'船体','a.eng':'推进·机舱','a.elec':'电气·导航','a.cabin':'船舱','a.doc':'文件·记录','a.seller':'卖家信誉','a.full':'全景','n.na':'未检',
  'p0':'航行全景|试航当天·两面帆正常','p1':'帆与索具(H-09)|主帆紫外线老化','p2':'船体·水线(H-01)|无裂缝或碰撞痕迹','p3':'机舱(E-04)|叶轮磨损·冷启动正常','p4':'驾驶位·海图仪(L-05)|GPS·AIS正常·桅顶未检','p5':'船舱(L-10)|无进水痕迹或霉斑',
  'it0':'锌块消耗70%·主帆老化','it1':'叶轮磨损·估价12万韩元','it2':'桅顶设备未检','it3':'无进水·无燃气泄漏','insp':'等级',
- 't2.title':'分阶段托管进度','t2.lead':'货款由MarineDealer保管,满足条件才进入下一阶段。(比例和期限为设计假设)',
+ 't2.title':'分阶段托管进度','t2.lead':'货款由合作的托管机构(或银行)保管,满足条件才进入下一阶段。(尚未合作·比例和期限为设计假设)',
  't2.target':'交易船只','t2.seller':'卖家','t2.buyer':'买家(已认证)','t2.where':'钱现在在哪里?','m.held':'托管中','m.paid':'已付卖家','m.ded':'扣减·退款',
  'b.hold':'试航发现缺陷(暂停)','b.delay':'过户延迟 +5天','b.reset':'重新开始','b.start':'开始第1阶段(定金)','b.nextTo':'下一步:{{s}}','b.done':'已结算',
  't2.log':'进度记录','koOnly':'记录保留韩文原文。',
@@ -1198,7 +1281,7 @@ zh:{
  'ev.myPhoto':'卖家上传的主图','ev.cmp':'与同类船只行情比较(虚拟)','ev.avg':'同类42ft快艇均价','ev.this':'Princess V40售价','ev.ours':'MarineDealer上的照片','ev.web':'海外二手网站上的同一照片(虚拟)','ev.match':'一致','ev.ok':'照片·文件·刻印一致','ev.okSub':'只用检验员亲自拍摄的照片作主图。','ev.okCap':'与检验照片一致',
  't4.title':'AI交易导航','t4.lead':'即使第一次买卖,角色也会按当前阶段告诉您该做什么。','t4.ctx':'当前引导的交易','t4.faq':'常见问题',
  'g.tour':'开始导览','g.close':'收起','g.next':'下一步','g.end':'结束','g.hint':'点击听说明',
- disc:'通过安心交易进行的交易,在各阶段条件确认之前由MarineDealer保管货款。对安心交易以外的直接交易不予参与,其责任由交易当事人承担。(设计文案·待法律审核)',
+ disc:'通过安心交易进行的交易,在各阶段条件确认之前由合作的托管机构(或银行)保管货款。因MarineDealer的故意或过失造成的损失由MarineDealer负责;对安心交易以外的直接交易不予参与。(尚未合作·设计文案·待法律审核)',
  footer:'MarineDealer(暂定名)·演示样机·所有船只、金额、人物、交易均为虚拟·照片为示例·翻译未经审校·按键 <kbd>0</kbd>–<kbd>4</kbd> 切换,<kbd>←</kbd><kbd>→</kbd> 照片,<kbd>T</kbd> 导览'
 }};
 const SIG_T={
@@ -1255,22 +1338,22 @@ function fmtMan(man){ // 만원 단위
 const LINES={
  ko:{t5:'배에 다는 장비도 여기서 사고팔 수 있습니더. 초록 딱지는 작동하는 거 확인한 거라예.',t6:'원하는 배 조건만 올리 두이소. 딜러하고 선주가 먼저 찾아와가 제안합니더.',t7:'처음이시면 여기부터 보이소. 순서, 서류, 공식 창구 다 모아 놨습니더.',t0:'어서 오이소! 마린딜러 안내 맡은 {{n}}이라예. 여기는 검수 끝난 배만 올라옵니더. 빨간 딱지 붙은 거는 AI가 멈춰 둔 매물이라예.',
      t1:'이 배 한번 보이소. "무사고" 한마디 대신에, 서류·현장 검수·판매자 약속, 세 겹으로 확인해 드립니더.',
-     t2:'돈은 마린딜러가 딱 맡아 둡니더. 조건 다 채워지기 전에는 판매자한테 한 푼도 안 넘어갑니더.',
+     t2:'돈은 제휴 결제사업자(은행)가 딱 맡아 둡니더. 조건 다 채워지기 전에는 판매자한테 한 푼도 안 넘어갑니더. (지금은 제휴 전 시연이라예)',
      t3:'수상한 거래는 바로 멈추고예, 해경에 낼 자료까지 한 번에 묶어 드립니더. 신고는 본인이 하시면 됩니더.',
      t4:'모르는 거 있으면 편하게 물어보이소. 지금 단계에 맞춰가 알려 드릴게예.'},
  en:{t5:'You can buy and sell boat gear here too. Green tags mean we checked it works.',t6:'Just post what you want. Dealers and owners will come to you with offers.',t7:'New to this? Start here. Steps, papers and official contacts are all in one place.',t0:'Welcome! I\'m {{n}}, your MarineDealer guide. Only inspected boats are listed here. Red labels mean our AI has paused that listing.',
      t1:'Take a look at this boat. Instead of just saying "accident-free", we check three layers: records, on-site inspection and the seller\'s signed disclosure.',
-     t2:'MarineDealer holds the money. Not a single won goes to the seller until every condition is met.',
+     t2:'A partner escrow provider (or bank) holds the money. Not a single won goes to the seller until every condition is met. (No partner yet — this is a demo.)',
      t3:'Suspicious deals are stopped right away, and we bundle the evidence for the Coast Guard. You file the report yourself.',
      t4:'Ask me anything. I\'ll answer based on the stage you\'re in right now.'},
  ja:{t5:'船の装備もここで売買できます。緑の表示は動作を確認したものです。',t6:'欲しい船の条件を登録するだけ。ディーラーや船主から提案が届きます。',t7:'初めてならここから。手順・書類・公式窓口をまとめました。',t0:'いらっしゃいませ!案内役の{{n}}です。ここには検査済みの船だけが並びます。赤いラベルはAIが止めた物件です。',
      t1:'この船をご覧ください。「無事故」の一言ではなく、記録・現地検査・売主の確約の三重で確認します。',
-     t2:'代金はマリンディーラーがお預かりします。条件がそろうまで売主には一円も渡りません。',
+     t2:'代金は提携する決済事業者(銀行)がお預かりします。条件がそろうまで売主には一円も渡りません。(現在は提携前のデモです)',
      t3:'怪しい取引はすぐに止め、海洋警察に出す資料までまとめます。通報はご本人が行います。',
      t4:'分からないことは気軽に聞いてください。今の段階に合わせてお答えします。'},
  zh:{t5:'船上设备也可以在这里买卖。绿色标记表示已确认能正常运行。',t6:'只要发布想要的船的条件,经销商和船东会主动来推荐。',t7:'第一次的话从这里开始。流程、文件和官方窗口都汇总好了。',t0:'欢迎光临!我是MarineDealer向导{{n}}。这里只上架检验过的船。红色标签表示AI已暂停该船只。',
      t1:'请看这条船。我们不只说"无事故",而是用记录、现场检验、卖家承诺三重确认。',
-     t2:'货款由MarineDealer保管。条件全部满足前,一分钱也不会付给卖家。',
+     t2:'货款由合作的支付托管机构(银行)保管。条件全部满足前,一分钱也不会付给卖家。(目前尚未合作,仅为演示)',
      t3:'可疑交易会立即暂停,并整理好提交给海警的材料。举报由您本人提交。',
      t4:'有不懂的尽管问我,我会按您当前的阶段回答。'}
 };
@@ -1483,8 +1566,9 @@ function renderEq(){
   $('#eqCats').innerHTML=$('#eqCatsLbl').outerHTML+EQC.map(([k])=>`<button type="button" data-eqc="${k}" aria-pressed="${EQF===k}">${t('eqc.'+k)}<em>${k==='all'?EQ.length:EQ.filter(e=>e.cat===k).length}</em></button>`).join('');
   const items=EQ.filter(e=>EQF==='all'||e.cat===EQF);
   $('#eqCount').textContent=t('eq.count',{n:items.length});
-  $('#eqCards').innerHTML=items.map(e=>`<article class="eqcard"><div class="ei">${svgI(EQC.find(c=>c[0]===e.cat)[1])}<span class="vb ${e.ok?'ok':'pend'}">${e.ok?IC.check:IC.hour}${t(e.ok?'eq.ok':'eq.pending')}</span></div>
-    <div class="bd"><span class="cat">${t('eqc.'+e.cat)}</span><span class="nm">${esc(e.nm[LANG]||e.nm.en)}</span><span class="mk">${esc(e.maker==='국산'?t('eq.domestic'):e.maker)} · ${esc(e.sp[LANG]||e.sp.en)}</span><span class="pr">${fmtWon(e.won)}</span></div></article>`).join('');
+  $('#eqCards').innerHTML=items.map(e=>{ const live=!e.mine||e.status==='approved';
+    return `<article class="eqcard"><div class="ei">${svgI(EQC.find(c=>c[0]===e.cat)[1])}${e.photo?`<img src="${esc(e.photo)}" alt="">`:''}<span class="vb ${e.ok?'ok':'pend'}">${e.ok?IC.check:IC.hour}${t(e.ok?'eq.ok':'eq.pending')}</span></div>
+    <div class="bd">${e.mine?`<span class="mine">${t(live?'eq.mine':'eq.minePend')}</span>`:''}<span class="cat">${t('eqc.'+e.cat)}</span><span class="nm">${esc(e.nm[LANG]||e.nm.en)}</span><span class="mk">${esc(e.maker==='국산'?t('eq.domestic'):(e.maker||'-'))}${(e.sp[LANG]||e.sp.en)?' · '+esc(e.sp[LANG]||e.sp.en):''}</span><span class="pr">${fmtWon(e.won)}</span></div></article>`; }).join('');
 }
 $('#eqCats').addEventListener('click',e=>{ const b=e.target.closest('[data-eqc]'); if(!b) return; EQF=b.dataset.eqc; renderEq(); });
 /* 맞춤 매물 의뢰 (역경매 게시판, 가상) */
@@ -1494,22 +1578,25 @@ const RQ=[
  {id:'R-1024',tg:'equipment',cat:'lifesaving',bud:[150,250],reg:['busan'],note:'rq.n3',offers:1,st:'matched',ago:6}
 ];
 let RQF='all';
+const rqTitle=r=>r.tg==='vessel'?`${(r.types||[r.type]).map(k=>t('cat.'+k)).join('·')}${r.len&&r.len[0]!=null?` · ${r.len[0]}~${r.len[1]??''}ft`:r.len&&r.len[1]!=null?` · ~${r.len[1]}ft`:''}`:t('eqc.'+(r.cat||'engine_etc'));
+const rqBudget=r=>{ const [a,b]=r.bud||[]; return a!=null&&b!=null?`${fmtMan(a)} ~ ${fmtMan(b)}`:a!=null?`${fmtMan(a)} ~`:b!=null?`~ ${fmtMan(b)}`:t('rq.any'); };
 function renderRq(){
   $('#rqTabs').innerHTML=$('#rqTabsLbl').outerHTML+['all','vessel','equipment'].map(k=>`<button type="button" data-rqf="${k}" aria-pressed="${RQF===k}">${t('rqf.'+k)}</button>`).join('');
   $('#rqList').innerHTML=RQ.filter(r=>RQF==='all'||r.tg===RQF).map(r=>`<article class="rq"><div>
-     <h3>${r.tg==='vessel'?`${t('cat.'+r.type)} · ${r.len[0]}~${r.len[1]}ft`:t('eqc.'+r.cat)}</h3>
-     <div class="meta"><span>${t('rq.budget')} <b>${fmtMan(r.bud[0])} ~ ${fmtMan(r.bud[1])}</b></span><span>${t('rq.region')} <b>${r.reg.map(k=>t('sido.'+k)).join(', ')}</b></span><span>${esc(r.id)} · ${t('rq.ago',{n:r.ago})}</span></div>
-     <p>${t(r.note)}</p></div>
-     <div class="side"><span class="tag ${r.st==='open'?'t-sea':'t-gray'}">${t('rqs.'+r.st)}</span><span class="muted">${t('rq.offers',{n:r.offers})}</span>${r.st==='open'?`<button class="btn" type="button" data-qa="offer">${t('rq.offer')}</button>`:''}</div></article>`).join('');
+     ${r.mine?`<span class="mine">${t('rq.mine')}</span>`:''}<h3>${rqTitle(r)}</h3>
+     <div class="meta"><span>${t('rq.budget')} <b>${rqBudget(r)}</b></span><span>${t('rq.region')} <b>${(r.reg||[]).length?r.reg.map(k=>t('sido.'+k)).join(', '):t('rq.any')}</b></span><span>${esc(r.id)} · ${r.ago?t('rq.ago',{n:r.ago}):t('rq.today')}</span></div>
+     <p>${r.noteText!=null?esc(r.noteText):t(r.note)}</p></div>
+     <div class="side"><span class="tag ${r.st==='open'?'t-sea':'t-gray'}">${t('rqs.'+r.st)}</span><span class="muted">${t('rq.offers',{n:r.offers})}</span>${r.st==='open'&&!r.mine?`<button class="btn" type="button" data-of="${esc(r.sid||r.id)}">${t('rq.offer')}</button>`:''}</div></article>`).join('');
+  if(!$('#rqList').innerHTML) $('#rqList').innerHTML=`<p class="muted">${t('rq.none')}</p>`;
 }
 $('#rqTabs').addEventListener('click',e=>{ const b=e.target.closest('[data-rqf]'); if(!b) return; RQF=b.dataset.rqf; renderRq(); });
 /* 퀵 액션 · 퀵바 */
 function qa(k){
   if(k==='vSell'){ show('t0',true); openSell(); }
   else if(k==='vBuy'){ RQF='vessel'; renderRq(); show('t6'); }
-  else if(k==='eSell'){ if(curTab!=='t5') show('t5'); toast(t('soon.form'),2600); }
+  else if(k==='eSell'){ if(curTab!=='t5') show('t5',true); openEq(); }
   else if(k==='eBuy'){ RQF='equipment'; renderRq(); show('t6'); }
-  else if(k==='rqNew'||k==='offer') toast(t('soon.form'),2600);
+  else if(k==='rqNew') openRq();
 }
 document.addEventListener('click',e=>{
   const a=e.target.closest('[data-qa]'); if(a){ qa(a.dataset.qa); return; }
@@ -2151,7 +2238,7 @@ $('#sellResult').addEventListener('click',e=>{ const a=e.target.dataset.r; if(!a
   $('#sellDlg').close();
   if(a==='list'){ show('t0'); setTimeout(()=>$('#cards').scrollIntoView({behavior:'smooth',block:'start'}),50); }
   if(a==='fraud'){ cur=TX.find(x=>x.id===box.dataset.tx)||cur; renderTx(); show('t3'); } });
-$('#demoReset').addEventListener('click',async()=>{ try{ await DB.clear(); }catch(_){} ['md-es','md-bids','md-greeted'].forEach(store.del); toast(t('toast.reset')); setTimeout(()=>location.reload(),600); });
+$('#demoReset').addEventListener('click',async()=>{ try{ await DB.clear(); }catch(_){} ['md-es','md-bids','md-greeted','md-eq','md-rq','md-of'].forEach(store.del); toast(t('toast.reset')); setTimeout(()=>location.reload(),600); });
 async function loadUserListings(){ try{ const rows=await DB.all(); rows.sort((a,b)=>a.createdAt-b.createdAt).forEach(r=>addUserListing(r,true)); if(rows.length){ renderHome(); renderTx(); } }catch(_){ toast(t('toast.loadFail'),4500); } }
 function netState(){ const b=$('#offline'); if(b) b.hidden=navigator.onLine!==false; }
 addEventListener('online',()=>{ netState(); toast(t('net.back')); }); addEventListener('offline',netState); netState();
@@ -2160,6 +2247,10 @@ Object.assign(I18N.ko,{"nav.v":"선박 매물","nav.eq":"설비·기자재","nav
 Object.assign(I18N.en,{"nav.v":"Boats","nav.eq":"Equipment","nav.req":"Requests","nav.guide":"Deal guide","qa.title":"Sell or find","qa.sub":"Boats and gear alike: we help sellers and seekers equally.","qa.vSell":"Sell a boat","qa.vSellD":"Listed after inspection","qa.vBuy":"Request a boat","qa.vBuyD":"Post what you are looking for","qa.eSell":"List equipment","qa.eSellD":"Engines, radios, safety gear","qa.eBuy":"Request equipment","qa.eBuyD":"Post the gear you need","vc.label":"Boat class","vc.all":"All","vc.leisure":"Leisure boats & yachts","vc.fishing":"Fishing vessels","vc.charter":"Fishing charter","vc.soon":"Coming later","vc.lockT":"Fishing vessels are not open yet","vc.lockB":"Brokering fishing vessels requires registration as a fishing-vessel broker (training, a surety bond and an office). We will open this only after checking those rules and how fishing licences transfer. For now we handle leisure boats and yachts only.","vc.lockTon":"When it opens, you will be able to search by tonnage like this.","vc.lockL":"Fishing vessels can be traded on the public Fishing Vessel Trading System (new window)","ton.t1":"2 t or less","ton.t2":"2–3 t","ton.t3":"3–5 t","ton.t4":"5–10 t","ton.t5":"10–20 t","ton.t6":"20–40 t","ton.t7":"40–80 t","ton.t8":"80 t or more","f.gMaker":"Builder","tb.docs":"Papers","tb.site":"On-site check","tb.eng":"Engine & hull","card.seller":"Seller","card.me":"My listing","sido.busan":"Busan","sido.incheon":"Incheon","sido.gyeonggi":"Gyeonggi","sido.gyeongnam":"Gyeongnam","stg.listed":"For sale","stg.inspecting":"Inspecting","stg.bidding":"Bidding","stg.escrow":"In escrow","stg.done":"Sold","eq.title":"Equipment market","eq.sub":"Buy and sell gear for your boat. Green tags mean we checked the condition with a working video or photos.","eq.sell":"List equipment","eq.buy":"Request equipment","eq.catLbl":"Equipment type","eq.count":"{{n}} items","eq.virtual":"All items and prices are demo data","eq.ok":"Checked","eq.pending":"Pending","eq.domestic":"Made in Korea","eqc.all":"All","eqc.radio":"Radio & comms","eqc.fishing_gear":"Fishing & handling","eqc.deck_mooring":"Steering, mooring & anchoring","eqc.lifesaving":"Life-saving","eqc.electrical":"Electrical","eqc.engine_etc":"Engines & other","rq.title":"Custom requests","rq.sub":"Post what you need and dealers and owners will offer matching listings first.","rq.new":"Post a request","rq.s1":"Post your terms: type, length, budget, area","rq.s2":"Dealers and owners send offers","rq.s3":"Your pick goes through inspection → escrow","rq.tabLbl":"Request type","rqf.all":"All","rqf.vessel":"Boats","rqf.equipment":"Equipment","rq.virtual":"The requests below are demo examples","rq.budget":"Budget","rq.region":"Area","rq.ago":"{{n}} days ago","rq.offers":"{{n}} offers","rq.offer":"Offer a listing","rqs.open":"Taking offers","rqs.matched":"Matched","rq.n1":"First boat, for family cruising. Inspected boats only, please.","rq.n2":"Weekend fishing. Looking for low engine hours.","rq.n3":"Liferaft for 6–8 people with service time left.","gd.title":"Deal guide","gd.sub":"Steps, papers and official contacts in one place, so first-time buyers and sellers do not get lost.","gd.back":"Back to deal guide","gd.c1t":"4-step escrow","gd.c1d":"Money is held step by step until you get the boat","gd.c2t":"Ask the navigator","gd.c2d":"Answers from our rulebook for your current step","gd.c3t":"Suspicious deals","gd.c3d":"AI warning signs and a ready report kit","gd.c4t":"Standard sales contract","gd.c4d":"Preview and print open in the next stage","gd.regT":"Ownership transfer & registration (legal deadlines)","gd.regNote":"These are legal deadlines. Source: Korean law via the National Law Information Center (links below). The transfer deadline in our escrow is our own design assumption, so read it separately.","gd.linksT":"Official links","gd.l1":"National Law Information Center · Water Leisure Craft Registration and Inspection Act","gd.l2":"National Law Information Center · Ship Act","gd.l3":"Korean National Police cybercrime report site (victims file themselves)","gd.l4":"Fishing Vessel Trading System (fishing vessels)","gd.noPartner":"MarineDealer has no partnership with these organisations. These are links only.","qb.label":"Quick menu","qb.search":"Search","qb.contract":"Contract","qb.req":"Request","soon.form":"The form opens in the next stage (stage 2).","gd.reg":"<table class=\"gd-tbl\"><thead><tr><th>Boat</th><th>Law</th><th>Where</th><th>Deadline</th></tr></thead><tbody>\n<tr><td>Yachts and motorboats under 20 GT (powered water-leisure craft)</td><td>Water Leisure Craft Registration and Inspection Act</td><td>Mayor / county head / district head of your address</td><td>Register within 1 month of purchase · change registration within 30 days after a sale · private craft: periodic inspection every 5 years</td></tr>\n<tr><td>Vessels of 20 GT or more</td><td>Ship Act</td><td>Regional Oceans and Fisheries Office of the port of registry</td><td>Register within 60 days of purchase</td></tr></tbody></table>"});
 Object.assign(I18N.ja,{"nav.v":"船舶物件","nav.eq":"設備・機材","nav.req":"オーダー依頼","nav.guide":"取引ガイド","qa.title":"売る・探す","qa.sub":"船も設備も、売る人と探す人を同じように支えます。","qa.vSell":"船を売る","qa.vSellD":"検査後に公開","qa.vBuy":"船を探す依頼","qa.vBuyD":"希望条件を登録","qa.eSell":"設備を出品","qa.eSellD":"エンジン・無線機・救命設備","qa.eBuy":"設備を探す依頼","qa.eBuyD":"必要な設備の条件を登録","vc.label":"船種","vc.all":"すべて","vc.leisure":"レジャーボート・ヨット","vc.fishing":"漁船","vc.charter":"遊漁船","vc.soon":"今後対応","vc.lockT":"漁船・遊漁船はまだ公開していません","vc.lockB":"漁船の仲介には漁船仲介業の登録(教育修了・保証保険・事務所)が必要です。登録要件と漁業許可の移転手続きを確認してから公開する予定です。現在はレジャーボート・ヨットのみ扱います。","vc.lockTon":"公開後はこのようにトン数で探せるようにします。","vc.lockL":"漁船の売買は公共の漁船取引システムで行えます(新しいウィンドウ)","ton.t1":"2トン以下","ton.t2":"2〜3トン","ton.t3":"3〜5トン","ton.t4":"5〜10トン","ton.t5":"10〜20トン","ton.t6":"20〜40トン","ton.t7":"40〜80トン","ton.t8":"80トン以上","f.gMaker":"メーカー","tb.docs":"書類・原簿","tb.site":"現地確認","tb.eng":"エンジン・船体","card.seller":"売主","card.me":"自分の物件","sido.busan":"釜山","sido.incheon":"仁川","sido.gyeonggi":"京畿","sido.gyeongnam":"慶南","stg.listed":"販売中","stg.inspecting":"検査中","stg.bidding":"入札中","stg.escrow":"安心取引中","stg.done":"取引完了","eq.title":"設備・機材マーケット","eq.sub":"船に付ける機器も売買できます。動作動画や写真で状態を確認したものだけ緑の表示が付きます。","eq.sell":"設備を出品","eq.buy":"設備を探す","eq.catLbl":"設備の種類","eq.count":"{{n}}件","eq.virtual":"設備・価格はすべてデモ用の架空データです","eq.ok":"状態確認済み","eq.pending":"確認待ち","eq.domestic":"韓国製","eqc.all":"すべて","eqc.radio":"無線・通信設備","eqc.fishing_gear":"漁労・荷役設備","eqc.deck_mooring":"操舵・係船・揚錨設備","eqc.lifesaving":"救命設備","eqc.electrical":"電気設備","eqc.engine_etc":"エンジン・その他","rq.title":"オーダー依頼","rq.sub":"欲しい船や設備の条件を登録すると、ディーラーや船主が合う物件を提案します。","rq.new":"依頼を登録","rq.s1":"条件を登録:船種・長さ・予算・地域","rq.s2":"ディーラー・船主が提案","rq.s3":"選んだ物件は検査 → 安心取引","rq.tabLbl":"依頼の種類","rqf.all":"すべて","rqf.vessel":"船舶","rqf.equipment":"設備","rq.virtual":"以下の依頼はデモ用の架空例です","rq.budget":"予算","rq.region":"地域","rq.ago":"{{n}}日前","rq.offers":"提案{{n}}件","rq.offer":"物件を提案","rqs.open":"提案受付中","rqs.matched":"マッチ済み","rq.n1":"家族クルージング用に初めて買います。検査済みの船だけ見たいです。","rq.n2":"週末の釣り用。エンジン使用時間の短い船を探しています。","rq.n3":"救命いかだ6〜8人乗り、点検期限が残っているもの。","gd.title":"取引ガイド","gd.sub":"初めて船を売買する人が迷わないよう、手順・書類・公式窓口を一か所にまとめました。","gd.back":"取引ガイドへ","gd.c1t":"安心取引4段階","gd.c1d":"船を受け取るまで代金を段階的に預かります","gd.c2t":"取引ナビに質問","gd.c2d":"今の段階で何をすべきか基準書で答えます","gd.c3t":"詐欺が疑われる取引","gd.c3d":"AIが選んだ疑わしい兆候と通報資料","gd.c4t":"標準売買契約書","gd.c4d":"プレビュー・印刷は次の段階で公開します","gd.regT":"名義変更・登録(法定期限)","gd.regNote":"法律で定められた期限です。出典:国家法令情報センター(下のリンク)。マリンディーラー安心取引の名義変更期限は私たちの設計上の仮定なので、別に見てください。","gd.linksT":"公式窓口","gd.l1":"国家法令情報センター・水上レジャー機器登録法","gd.l2":"国家法令情報センター・船舶法","gd.l3":"警察庁サイバー犯罪通報システム(被害者本人が通報)","gd.l4":"漁船取引システム(漁船の売買)","gd.noPartner":"マリンディーラーは上記機関と提携していません。公式サイトへのリンクのみです。","qb.label":"クイックメニュー","qb.search":"物件検索","qb.contract":"契約書","qb.req":"依頼する","soon.form":"登録フォームは次の段階(第2段階)で公開します。","gd.reg":"<table class=\"gd-tbl\"><thead><tr><th>船</th><th>根拠法</th><th>届出先</th><th>期限</th></tr></thead><tbody>\n<tr><td>20トン未満のヨット・モーターボート(動力水上レジャー機器)</td><td>水上レジャー機器登録法</td><td>住所地の市長・郡守・区庁長</td><td>購入日から1か月以内に登録・売買などで変わったら30日以内に変更登録・個人用は5年ごとに定期検査</td></tr>\n<tr><td>20トン以上の船舶</td><td>船舶法</td><td>船籍港を管轄する地方海洋水産庁長</td><td>購入日から60日以内に登録</td></tr></tbody></table>"});
 Object.assign(I18N.zh,{"nav.v":"船只","nav.eq":"设备·器材","nav.req":"定制求购","nav.guide":"交易指南","qa.title":"出售与求购","qa.sub":"无论船只还是设备,卖方和买方我们同样支持。","qa.vSell":"出售船只","qa.vSellD":"检验后上架","qa.vBuy":"求购船只","qa.vBuyD":"发布想要的条件","qa.eSell":"出售设备","qa.eSellD":"发动机·无线电·救生设备","qa.eBuy":"求购设备","qa.eBuyD":"发布需要的设备条件","vc.label":"船型","vc.all":"全部","vc.leisure":"休闲船·游艇","vc.fishing":"渔船","vc.charter":"游钓船","vc.soon":"即将开放","vc.lockT":"渔船·游钓船尚未开放","vc.lockB":"中介渔船买卖需要登记为渔船中介业(完成培训、保证保险、办公室)。我们将在确认登记要件和渔业许可转让程序后开放。目前只处理休闲船和游艇。","vc.lockTon":"开放后可以像这样按吨位查找。","vc.lockL":"渔船买卖可在公共渔船交易系统进行(新窗口)","ton.t1":"2吨以下","ton.t2":"2~3吨","ton.t3":"3~5吨","ton.t4":"5~10吨","ton.t5":"10~20吨","ton.t6":"20~40吨","ton.t7":"40~80吨","ton.t8":"80吨以上","f.gMaker":"制造商","tb.docs":"文件·登记簿","tb.site":"现场核查","tb.eng":"发动机·船体","card.seller":"卖家","card.me":"我的船","sido.busan":"釜山","sido.incheon":"仁川","sido.gyeonggi":"京畿","sido.gyeongnam":"庆南","stg.listed":"在售","stg.inspecting":"检验中","stg.bidding":"竞价中","stg.escrow":"托管交易中","stg.done":"已成交","eq.title":"设备·器材市场","eq.sub":"船上设备也可以买卖。只有通过运行视频或照片确认状态的设备才有绿色标记。","eq.sell":"出售设备","eq.buy":"求购设备","eq.catLbl":"设备类别","eq.count":"{{n}}件","eq.virtual":"所有设备和价格均为演示用虚拟数据","eq.ok":"已确认状态","eq.pending":"待确认","eq.domestic":"韩国产","eqc.all":"全部","eqc.radio":"无线·通信设备","eqc.fishing_gear":"捕捞·装卸设备","eqc.deck_mooring":"操舵·系泊·锚设备","eqc.lifesaving":"救生设备","eqc.electrical":"电气设备","eqc.engine_etc":"发动机·其他","rq.title":"定制求购","rq.sub":"发布想要的船或设备条件,经销商和船东会先推荐合适的物件。","rq.new":"发布求购","rq.s1":"发布条件:船型·长度·预算·地区","rq.s2":"经销商·船东推荐物件","rq.s3":"选中的物件 → 检验 → 托管交易","rq.tabLbl":"求购类别","rqf.all":"全部","rqf.vessel":"船只","rqf.equipment":"设备","rq.virtual":"以下求购为演示用虚拟示例","rq.budget":"预算","rq.region":"地区","rq.ago":"{{n}}天前","rq.offers":"推荐{{n}}件","rq.offer":"推荐物件","rqs.open":"接受推荐中","rqs.matched":"已匹配","rq.n1":"第一次买船,用于家庭巡航。只看检验完成的船。","rq.n2":"周末钓鱼用。找发动机时数少的船。","rq.n3":"6~8人救生筏,检验期限未到期。","gd.title":"交易指南","gd.sub":"把流程、文件和官方窗口集中在一处,让第一次买卖船只的人不迷路。","gd.back":"返回交易指南","gd.c1t":"托管交易4步","gd.c1d":"在您收到船之前分阶段保管款项","gd.c2t":"问交易导航","gd.c2d":"根据标准书回答当前阶段该做什么","gd.c3t":"可疑交易应对","gd.c3d":"AI筛选的可疑信号和举报材料","gd.c4t":"标准买卖合同","gd.c4d":"预览·打印将在下一阶段开放","gd.regT":"过户·登记(法定期限)","gd.regNote":"以上为法定期限。出处:国家法令信息中心(下方链接)。MarineDealer托管交易中的过户期限是我们的设计假设,请分开看待。","gd.linksT":"官方窗口","gd.l1":"国家法令信息中心·水上休闲器具登记及检验法","gd.l2":"国家法令信息中心·船舶法","gd.l3":"韩国警察厅网络犯罪举报系统(由受害人本人举报)","gd.l4":"渔船交易系统(渔船买卖)","gd.noPartner":"MarineDealer与上述机构没有合作关系,仅提供官方网站链接。","qb.label":"快捷菜单","qb.search":"搜索","qb.contract":"合同","qb.req":"求购","soon.form":"登记表将在下一阶段(第2阶段)开放。","gd.reg":"<table class=\"gd-tbl\"><thead><tr><th>船</th><th>依据法律</th><th>办理机关</th><th>期限</th></tr></thead><tbody>\n<tr><td>20吨以下游艇·摩托艇(动力水上休闲器具)</td><td>水上休闲器具登记法</td><td>住所地市长·郡守·区厅长</td><td>购买之日起1个月内登记·因买卖等变更时30日内变更登记·个人用每5年定期检验</td></tr>\n<tr><td>20吨以上船舶</td><td>船舶法</td><td>船籍港管辖地方海洋水产厅长</td><td>购买之日起60日内登记</td></tr></tbody></table>"});
+Object.assign(I18N.ko,{"rq.today":"오늘","ef.title":"설비·기자재 등록","ef.cat":"종류","ef.cond":"상태","ef.c.used":"중고","ef.c.new":"신품","ef.name":"제품 이름 (예: 고정형 VHF 무선전화기)","ef.maker":"제조사","ef.spec":"규격·설명 (예: 12V, 사용 2년)","ef.price":"판매가 (원)","ef.region":"지역","ef.photos":"사진 (0~6장 · 작동 영상 캡처가 있으면 확인이 빨라요)","ef.agree":"실제 상태와 다르게 적으면 거래가 취소될 수 있음을 확인합니다.","ef.submit":"등록하기 (검수 대기로 올라가요)","ef.e.name":"제품 이름을 적어 주세요.","ef.e.price":"판매가는 1,000원 ~ 10억 원 사이로 적어 주세요.","ef.ok.server":"서버에 등록했어요. 관리자 확인 뒤 공개돼요.","ef.ok.local":"이 기기에 등록했어요 (시연).","eq.mine":"내 설비","eq.minePend":"내 설비 · 공개 전","rf.title":"맞춤 매물 의뢰 올리기","rf.target":"무엇을 구하세요?","rf.types":"원하는 선종 (여러 개 가능)","rf.lenMin":"길이 최소 (ft)","rf.lenMax":"길이 최대 (ft)","rf.budMin":"예산 최소 (만 원)","rf.budMax":"예산 최대 (만 원)","rf.regions":"지역 (5곳까지)","rf.note":"하고 싶은 일·조건 (300자)","rf.any":"상관없음","rf.submit":"의뢰 올리기","rf.e.types":"선종을 하나 이상 골라 주세요.","rf.e.len":"길이는 8~150ft, 최소가 최대보다 작게 적어 주세요.","rf.e.bud":"금액은 1 ~ 9,999,999만 원, 최소가 최대보다 작게 적어 주세요.","rf.e.regions":"지역은 5곳까지 고를 수 있어요.","rf.e.max":"열린 의뢰는 5개까지 올릴 수 있어요.","rf.ok.server":"의뢰를 올렸어요. 제안이 오면 여기서 개수가 늘어나요.","rf.ok.local":"이 기기에 의뢰를 올렸어요 (시연).","rq.mine":"내 의뢰","rq.any":"상관없음","rq.none":"조건에 맞는 의뢰가 없어요.","of.title":"매물 제안하기","of.for":"제안할 의뢰:","of.pick":"제안할 내 매물","of.price":"제안 가격 (만 원, 선택)","of.msg":"한마디 (300자, 선택)","of.warn":"전화번호·계좌번호·메신저 아이디는 적을 수 없어요. 연락과 돈은 마린딜러 안에서만 오가요.","of.submit":"제안 보내기","of.noneV":"제안하려면 먼저 내 배를 등록해야 해요.","of.noneEq":"제안하려면 먼저 내 설비를 등록해야 해요.","of.e.pick":"제안할 매물을 골라 주세요.","of.e.contact":"연락처·계좌·메신저 아이디로 보이는 글이 있어요. 플랫폼 밖 거래로 이어지면 사기 위험이 커서 지워 주세요.","of.e.notLive":"서버 의뢰에는 관리자 검수를 마치고 공개된 매물만 제안할 수 있어요.","of.e.login":"서버에 올라온 의뢰에 제안하려면 로그인해 주세요.","of.e.dup":"이 매물은 이미 이 의뢰에 제안했어요.","of.ok":"제안을 보냈어요. 의뢰한 분이 고르면 검수·안전거래로 이어져요.","sido.ulsan":"울산","sido.gyeongbuk":"경북","sido.jeonnam":"전남","sido.jeju":"제주"});
+Object.assign(I18N.en,{"rq.today":"today","ef.title":"List equipment","ef.cat":"Type","ef.cond":"Condition","ef.c.used":"Used","ef.c.new":"New","ef.name":"Product name (e.g. fixed-mount VHF radio)","ef.maker":"Maker","ef.spec":"Spec / notes (e.g. 12V, 2 years used)","ef.price":"Price (KRW)","ef.region":"Area","ef.photos":"Photos (0–6 · a frame from a working video speeds up checks)","ef.agree":"I understand the deal can be cancelled if the description is not accurate.","ef.submit":"List it (goes to review first)","ef.e.name":"Please enter a product name.","ef.e.price":"Price must be between ₩1,000 and ₩1 billion.","ef.ok.server":"Saved to the server. It goes public after admin review.","ef.ok.local":"Saved on this device (demo).","eq.mine":"My item","eq.minePend":"My item · not public yet","rf.title":"Post a custom request","rf.target":"What are you looking for?","rf.types":"Boat types (pick any)","rf.lenMin":"Min length (ft)","rf.lenMax":"Max length (ft)","rf.budMin":"Min budget (₩10k)","rf.budMax":"Max budget (₩10k)","rf.regions":"Areas (up to 5)","rf.note":"What you want to do / conditions (300 chars)","rf.any":"Any","rf.submit":"Post request","rf.e.types":"Pick at least one boat type.","rf.e.len":"Length must be 8–150 ft, with min below max.","rf.e.bud":"Amount must be 1–9,999,999 (₩10k), with min below max.","rf.e.regions":"You can pick up to 5 areas.","rf.e.max":"You can have up to 5 open requests.","rf.ok.server":"Request posted. The offer count goes up here as offers arrive.","rf.ok.local":"Request saved on this device (demo).","rq.mine":"My request","rq.any":"Any","rq.none":"No requests match.","of.title":"Offer a listing","of.for":"Request:","of.pick":"Which of my listings","of.price":"Offer price (₩10k, optional)","of.msg":"Message (300 chars, optional)","of.warn":"Phone numbers, bank accounts and messenger IDs are not allowed. Contact and money stay inside MarineDealer.","of.submit":"Send offer","of.noneV":"List your boat first to make an offer.","of.noneEq":"List your equipment first to make an offer.","of.e.pick":"Pick a listing to offer.","of.e.contact":"This looks like a phone number, bank account or messenger ID. Off-platform deals carry high fraud risk, so please remove it.","of.e.notLive":"Only listings that passed admin review can be offered on server requests.","of.e.login":"Please log in to offer on a server request.","of.e.dup":"You already offered this listing on this request.","of.ok":"Offer sent. If chosen, it continues to inspection and escrow.","sido.ulsan":"Ulsan","sido.gyeongbuk":"Gyeongbuk","sido.jeonnam":"Jeonnam","sido.jeju":"Jeju"});
+Object.assign(I18N.ja,{"rq.today":"今日","ef.title":"設備・機材を出品","ef.cat":"種類","ef.cond":"状態","ef.c.used":"中古","ef.c.new":"新品","ef.name":"製品名(例:固定型VHF無線機)","ef.maker":"メーカー","ef.spec":"規格・説明(例:12V、使用2年)","ef.price":"販売価格(ウォン)","ef.region":"地域","ef.photos":"写真(0〜6枚・動作動画のキャプチャがあると確認が早くなります)","ef.agree":"実際の状態と異なる場合、取引が取り消されることがあると確認します。","ef.submit":"出品する(検査待ちで登録)","ef.e.name":"製品名を入力してください。","ef.e.price":"価格は1,000ウォン〜10億ウォンで入力してください。","ef.ok.server":"サーバーに登録しました。管理者の確認後に公開されます。","ef.ok.local":"この端末に登録しました(デモ)。","eq.mine":"自分の設備","eq.minePend":"自分の設備・公開前","rf.title":"オーダー依頼を登録","rf.target":"何を探していますか?","rf.types":"希望の船種(複数可)","rf.lenMin":"長さ最小(ft)","rf.lenMax":"長さ最大(ft)","rf.budMin":"予算最小(万ウォン)","rf.budMax":"予算最大(万ウォン)","rf.regions":"地域(5か所まで)","rf.note":"やりたいこと・条件(300字)","rf.any":"指定なし","rf.submit":"依頼を登録","rf.e.types":"船種を1つ以上選んでください。","rf.e.len":"長さは8〜150ftで、最小は最大より小さくしてください。","rf.e.bud":"金額は1〜9,999,999万ウォンで、最小は最大より小さくしてください。","rf.e.regions":"地域は5か所まで選べます。","rf.e.max":"公開中の依頼は5件までです。","rf.ok.server":"依頼を登録しました。提案が届くと件数が増えます。","rf.ok.local":"この端末に依頼を登録しました(デモ)。","rq.mine":"自分の依頼","rq.any":"指定なし","rq.none":"条件に合う依頼はありません。","of.title":"物件を提案","of.for":"提案する依頼:","of.pick":"提案する自分の物件","of.price":"提案価格(万ウォン・任意)","of.msg":"ひとこと(300字・任意)","of.warn":"電話番号・口座番号・メッセンジャーIDは書けません。連絡とお金はマリンディーラーの中だけでやり取りします。","of.submit":"提案を送る","of.noneV":"提案するには、まず自分の船を登録してください。","of.noneEq":"提案するには、まず自分の設備を登録してください。","of.e.pick":"提案する物件を選んでください。","of.e.contact":"連絡先・口座・メッセンジャーIDと思われる文があります。プラットフォーム外の取引は詐欺の危険が高いので消してください。","of.e.notLive":"サーバーの依頼には、管理者の検査を終えて公開された物件だけ提案できます。","of.e.login":"サーバーの依頼に提案するにはログインしてください。","of.e.dup":"この物件はすでにこの依頼に提案済みです。","of.ok":"提案を送りました。選ばれると検査・安心取引に進みます。","sido.ulsan":"蔚山","sido.gyeongbuk":"慶北","sido.jeonnam":"全南","sido.jeju":"済州"});
+Object.assign(I18N.zh,{"rq.today":"今天","ef.title":"登记设备·器材","ef.cat":"类别","ef.cond":"状态","ef.c.used":"二手","ef.c.new":"全新","ef.name":"产品名称(例:固定式VHF无线电)","ef.maker":"制造商","ef.spec":"规格·说明(例:12V,使用2年)","ef.price":"售价(韩元)","ef.region":"地区","ef.photos":"照片(0~6张·有运行视频截图会更快确认)","ef.agree":"我确认如描述与实际不符,交易可能被取消。","ef.submit":"登记(先进入待检验)","ef.e.name":"请填写产品名称。","ef.e.price":"售价请填写1,000韩元~10亿韩元。","ef.ok.server":"已保存到服务器。管理员确认后公开。","ef.ok.local":"已保存在本设备(演示)。","eq.mine":"我的设备","eq.minePend":"我的设备·未公开","rf.title":"发布定制求购","rf.target":"您在找什么?","rf.types":"想要的船型(可多选)","rf.lenMin":"最小长度(ft)","rf.lenMax":"最大长度(ft)","rf.budMin":"最低预算(万韩元)","rf.budMax":"最高预算(万韩元)","rf.regions":"地区(最多5个)","rf.note":"想做的事·条件(300字)","rf.any":"不限","rf.submit":"发布求购","rf.e.types":"请至少选择一种船型。","rf.e.len":"长度须为8~150ft,且最小值小于最大值。","rf.e.bud":"金额须为1~9,999,999万韩元,且最小值小于最大值。","rf.e.regions":"最多可选5个地区。","rf.e.max":"进行中的求购最多5条。","rf.ok.server":"求购已发布。收到推荐后数量会增加。","rf.ok.local":"已在本设备发布求购(演示)。","rq.mine":"我的求购","rq.any":"不限","rq.none":"没有符合条件的求购。","of.title":"推荐物件","of.for":"推荐给:","of.pick":"选择我的物件","of.price":"推荐价格(万韩元,可选)","of.msg":"留言(300字,可选)","of.warn":"不能填写电话号码、银行账号或聊天软件ID。联系和付款只在MarineDealer内进行。","of.submit":"发送推荐","of.noneV":"请先登记您的船再推荐。","of.noneEq":"请先登记您的设备再推荐。","of.e.pick":"请选择要推荐的物件。","of.e.contact":"内容中似乎有联系方式、账号或聊天ID。平台外交易诈骗风险高,请删除。","of.e.notLive":"服务器上的求购只能推荐经管理员检验并公开的物件。","of.e.login":"请登录后再向服务器上的求购推荐。","of.e.dup":"此物件已推荐给该求购。","of.ok":"推荐已发送。被选中后将进入检验和托管交易。","sido.ulsan":"蔚山","sido.gyeongbuk":"庆北","sido.jeonnam":"全南","sido.jeju":"济州"});
 Object.assign(I18N.ko,{'act.title':'바다에서 뭘 하고 싶으세요?','act.sub':'배 이름을 몰라도 괜찮아요. 하고 싶은 걸 고르면 맞는 배와 미리 볼 점을 알려 드려요.','act.fish':'낚시','act.fish.d':'가까운 바다에서 낚시','act.family':'가족 크루징','act.family.d':'주말에 가족과 한나절','act.party':'선상 모임','act.party.d':'친구·손님과 바다 위에서','act.types':'맞는 배 종류','act.check':'거래 전에 꼭 볼 점','act.go':'안전거래 순서 보기','act.note':'추천은 마린딜러가 정한 설계 가정이에요. 필요한 면허와 승선 정원은 배마다 달라서, 거래 전에 서류와 공식 기준으로 확인해요 [확인 필요].','act.fish.c1':'엔진 사용시간과 정비 기록','act.fish.c2':'어군탐지기·GPS가 실제로 켜지는지','act.fish.c3':'갑판 물빠짐과 물고기 보관함 상태','act.family.c1':'선실·화장실·주방 상태 (필수 사진의 선실 칸)','act.family.c2':'발전기·청수 탱크 작동','act.family.c3':'계류비 등 해마다 드는 돈','act.party.c1':'서류에 적힌 승선 정원','act.party.c2':'갑판 넓이와 그늘','act.party.c3':'계류지 주차와 타고 내리기 편한지'});
 Object.assign(I18N.en,{'act.title':'What do you want to do on the water?','act.sub':'No need to know boat models. Pick an activity and we will show matching boats and what to check.','act.fish':'Fishing','act.fish.d':'Sea fishing near the coast','act.family':'Family cruising','act.family.d':'Half a day out with family','act.party':'Gatherings on board','act.party.d':'Friends and guests on the water','act.types':'Matching boat types','act.check':'Check before you buy','act.go':'See the safe-deal steps','act.note':'These suggestions are MarineDealer design assumptions. Licences and passenger limits differ by boat, so confirm them with the papers and official rules before buying.','act.fish.c1':'Engine hours and service records','act.fish.c2':'Fish finder and GPS actually power on','act.fish.c3':'Deck drainage and fish-box condition','act.family.c1':'Cabin, head and galley condition (cabin photo)','act.family.c2':'Generator and fresh-water tank work','act.family.c3':'Yearly costs such as berth fees','act.party.c1':'Passenger limit stated in the papers','act.party.c2':'Deck space and shade','act.party.c3':'Marina parking and easy boarding'});
 Object.assign(I18N.ja,{'act.title':'海で何をしたいですか?','act.sub':'船の名前を知らなくても大丈夫。やりたいことを選ぶと、合う船と事前に見る点をご案内します。','act.fish':'釣り','act.fish.d':'沿岸での海釣り','act.family':'家族クルージング','act.family.d':'週末に家族と半日','act.party':'船上の集まり','act.party.d':'友人・お客様と海の上で','act.types':'合う船の種類','act.check':'取引前に必ず見る点','act.go':'安心取引の流れを見る','act.note':'おすすめはマリンディーラーの設計上の仮定です。必要な免許と定員は船ごとに違うため、取引前に書類と公式基準で確認します。','act.fish.c1':'エンジン使用時間と整備記録','act.fish.c2':'魚群探知機・GPSが実際に動くか','act.fish.c3':'甲板の排水と魚倉の状態','act.family.c1':'船室・トイレ・キッチンの状態(必須写真の船室)','act.family.c2':'発電機・清水タンクの作動','act.family.c3':'係留費など毎年かかる費用','act.party.c1':'書類に記載の定員','act.party.c2':'甲板の広さと日よけ','act.party.c3':'マリーナの駐車と乗り降りのしやすさ'});
@@ -2201,7 +2292,8 @@ const SB={url:'https://cjyeupxawxockywampnk.supabase.co',key:'sb_publishable_27r
   async upload(path,file){ const tk=await SB.token(); if(!tk) throw new Error('login');
     const r=await fetch(`${SB.url}/storage/v1/object/${SB.bucket}/${path}`,{method:'POST',headers:{apikey:SB.key,Authorization:'Bearer '+tk,'Content-Type':file.type,'x-upsert':'false'},body:file});
     if(!r.ok){ const j=await r.json().catch(()=>({})); throw new Error(j.message||('upload '+r.status)); } return path; },
-  pub(path){ return `${SB.url}/storage/v1/object/public/${SB.bucket}/${path.split('/').map(encodeURIComponent).join('/')}`; }
+  pub(path){ return `${SB.url}/storage/v1/object/public/${SB.bucket}/${path.split('/').map(encodeURIComponent).join('/')}`; },
+  rpc(fn,args={}){ return SB.rest('rpc/'+fn,{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify(args)}); }
 };
 const EXT={'image/jpeg':'jpg','image/png':'png','image/webp':'webp'};
 async function saveServer(r,files,v){
@@ -2209,19 +2301,141 @@ async function saveServer(r,files,v){
   for(let i=0;i<files.length;i++) paths.push(await SB.upload(`${base}/${i}.${EXT[files[i].type]}`,files[i]));
   const [row]=await SB.rest('listings',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({
     boat_type:r.type,name:r.nm,length_ft:r.ft,year:r.yr,port:r.port,price_man:r.man,d1:r.d1,d2:r.d2,d3:r.d3,d4:r.d4,
-    photo_paths:paths,photo_hashes:r.hashes,risk_client:r.risk,signals:r.signals})});
+    photo_paths:paths,photo_hashes:r.hashes,risk_client:r.risk,signals:r.signals,shots:r.shots||null})});
   await SB.rest('listing_private',{method:'POST',body:JSON.stringify({listing_id:row.id,reg_owner:String(v.owner).trim().slice(0,30),id_name:String(v.idName).trim().slice(0,30)})});
+  /* 상태와 점수는 서버가 다시 계산한다 (supabase/002-admin-server-score.sql). 화면 점수 대신 서버 값을 받아 쓴다. */
+  try{ const [s]=await SB.rest(`listings?select=status,risk_server,signals_server&id=eq.${encodeURIComponent(row.id)}`);
+    if(s){ row.status=s.status; if(s.risk_server!=null){ r.risk=s.risk_server; r.signals=s.signals_server; r.serverScored=true; } } }catch(_){}
   return row;
 }
-const fromRow=x=>({id:x.id,type:x.boat_type,nm:x.name,ft:+x.length_ft,yr:x.year,port:x.port,man:+x.price_man,risk:x.risk_client,signals:Array.isArray(x.signals)?x.signals:[],
+const fromRow=x=>({id:x.id,type:x.boat_type,nm:x.name,ft:+x.length_ft,yr:x.year,port:x.port,man:+x.price_man,
+  risk:x.risk_server!=null?x.risk_server:x.risk_client,signals:x.risk_server!=null&&Array.isArray(x.signals_server)?x.signals_server:Array.isArray(x.signals)?x.signals:[],
   hashes:x.photo_hashes||[],photoCount:(x.photo_paths||[]).length,photoUrl:x.photo_paths&&x.photo_paths[0]?SB.pub(x.photo_paths[0]):'',createdAt:Date.parse(x.created_at)||Date.now(),status:x.status,mine:!!(SB.s&&x.owner_id===SB.s.uid)});
 async function loadServerListings(){
   if(navigator.onLine===false) return;
-  try{ const rows=await SB.rest('listings?select=id,owner_id,boat_type,name,length_ft,year,port,price_man,photo_paths,photo_hashes,risk_client,signals,status,created_at&order=created_at.asc&limit=200');
+  try{ const rows=await SB.rest('listings?select=id,owner_id,boat_type,name,length_ft,year,port,price_man,photo_paths,photo_hashes,risk_client,signals,risk_server,signals_server,status,created_at&order=created_at.asc&limit=200');
     const have=new Set(LIST.map(l=>l.id).filter(Boolean)); let n=0;
     rows.forEach(x=>{ if(!have.has(x.id)){ addUserListing(fromRow(x),true); n++; } });
     if(n){ renderHome(); renderTx(); }
   }catch(_){ toast(t('toast.serverFail'),4500); }
+}
+/* ===== 2단계: 설비 등록 · 의뢰 올리기 · 매물 제안 (로그인 = 서버 003 표, 아니면 이 기기에만) ===== */
+const REGIONS=["busan","gyeongnam","ulsan","gyeongbuk","jeonnam","incheon","gyeonggi","jeju"];
+/* 플랫폼 밖 거래 유도 막기 (operations-standard.md 3절): 전화번호·계좌번호·메신저 아이디 */
+const CONTACT_RE=[/01[016789][-\s.]?\d{3,4}[-\s.]?\d{4}/,/0\d{1,2}[-\s.]\d{3,4}[-\s.]\d{4}/,/\d{2,6}-\d{2,6}-\d{2,8}/,/\d{11,16}/,/카톡|카카오|오픈\s*채팅|텔레그램|라인\s*아이디|kakao|telegram|open\.kakao|wechat|whatsapp/i];
+const hasContact=v=>CONTACT_RE.some(re=>re.test(String(v||'')));
+function modeHTML(){ const s=SB.s; return s?esc(t('sf.server').replace('{{e}}',s.email)):`${esc(t('sf.local'))} <button type="button" class="linkbtn" data-login>${esc(t('au.btn'))}</button>`; }
+function openForm(id){ const d=$('#'+id); d.querySelectorAll('[data-mode]').forEach(m=>m.innerHTML=modeHTML()); d.querySelector('.ferr').textContent=''; if(d.showModal) d.showModal(); else d.setAttribute('open',''); const f=d.querySelector('input:not([type=checkbox]):not([type=radio]),select,textarea'); if(f) f.focus(); }
+['eqDlg','rqDlg','ofDlg'].forEach(id=>$('#'+id).addEventListener('click',e=>{ if(e.target.closest('[data-close]')) $('#'+id).close(); if(e.target.closest('[data-login]')) openAuth(); }));
+const regionOpts=()=>`<option value="">${t('rf.any')}</option>`+REGIONS.map(k=>`<option value="${k}">${t('sido.'+k)}</option>`).join('');
+const daysAgo=ts=>Math.max(0,Math.floor((Date.now()-ts)/86400000));
+const shortId=id=>'R-'+String(id).replace(/-/g,'').slice(0,4).toUpperCase();
+const busy=(f,on)=>{ const b=f.querySelector('[type=submit]'); b.disabled=on; on?f.setAttribute('aria-busy','true'):f.removeAttribute('aria-busy'); };
+const saveLocal=(k,arr)=>store.set(k,JSON.stringify(arr.filter(x=>x.local)));
+
+/* 설비 등록 */
+function openEq(){ const f=$('#eqForm');
+  $('#efCat').innerHTML=EQC.filter(c=>c[0]!=='all').map(([k])=>`<option value="${k}">${t('eqc.'+k)}</option>`).join('');
+  $('#efCond').innerHTML=['used','new'].map(k=>`<option value="${k}">${t('ef.c.'+k)}</option>`).join('');
+  f.querySelector('.sel-region').innerHTML=regionOpts(); openForm('eqDlg'); }
+$('#eqForm').addEventListener('submit',async e=>{ e.preventDefault(); const f=e.target, v=Object.fromEntries(new FormData(f)), err=f.querySelector('.ferr');
+  const files=[...$('#efPhotos').files]; const name=String(v.name||'').trim(), price=+v.price;
+  if(!name) return err.textContent=t('ef.e.name');
+  if(!(price>=1000&&price<=1000000000)) return err.textContent=t('ef.e.price');
+  if(files.length>6||files.some(x=>!/^image\/(jpeg|png|webp)$/.test(x.type)||x.size>10*1024*1024)) return err.textContent=t('err.photo');
+  if(hasContact(name+' '+v.spec+' '+v.maker)) return err.textContent=t('of.e.contact');
+  if(!f.agree.checked) return err.textContent=t('err.agree');
+  busy(f,true); err.textContent=t('sf.busy');
+  const item={cat:v.category,maker:String(v.maker||'').trim(),nm:{ko:name,en:name},sp:{ko:String(v.spec||'').trim(),en:String(v.spec||'').trim()},won:price,ok:0,mine:true,status:'pending',region:v.region||null,createdAt:Date.now()};
+  try{
+    if(SB.s){ const hashes=[]; for(const x of files) hashes.push(await dhash(x));
+      const lid=Date.now().toString(36); const paths=[]; for(let i=0;i<files.length;i++) paths.push(await SB.upload(`${SB.s.uid}/eq-${lid}/${i}.${EXT[files[i].type]}`,files[i]));
+      const [row]=await SB.rest('equipment_listings',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({category:item.cat,name,spec:item.sp.ko,maker:item.maker,condition:v.condition,price_won:price,region_sido:item.region,photo_paths:paths,photo_hashes:hashes})});
+      Object.assign(item,{sid:row.id,status:row.status,photo:paths[0]?SB.pub(paths[0]):''}); }
+    else { item.local=true; item.id='E-'+Date.now().toString(36); EQ.unshift(item); saveLocal('md-eq',EQ); }
+    if(item.sid) EQ.unshift(item);
+    f.reset(); $('#eqDlg').close(); EQF='all'; renderEq(); show('t5',true); toast(t(item.sid?'ef.ok.server':'ef.ok.local'),3200);
+  }catch(ex){ err.textContent=t('err.server')+' ('+String(ex.message||ex).slice(0,80)+')'; }
+  finally{ busy(f,false); } });
+
+/* 의뢰 올리기 */
+function rfTarget(){ const tg=($('#rqForm [name=target]:checked')||{}).value||'vessel'; $$('#rqForm [data-for]').forEach(el=>el.hidden=el.dataset.for!==tg); }
+function openRq(pre){ const f=$('#rqForm'); const tg=pre||(RQF==='equipment'?'equipment':'vessel');
+  $('#rfTarget').innerHTML=['vessel','equipment'].map(k=>`<label><input type="radio" name="target" value="${k}"${k===tg?' checked':''}>${t('rqf.'+k)}</label>`).join('');
+  $('#rfTypes').innerHTML=TYPES.filter(k=>k!=='all').map(k=>`<label><input type="checkbox" name="types" value="${k}">${t('cat.'+k)}</label>`).join('');
+  $('#rfCat').innerHTML=EQC.filter(c=>c[0]!=='all').map(([k])=>`<option value="${k}">${t('eqc.'+k)}</option>`).join('');
+  $('#rfRegions').innerHTML=REGIONS.map(k=>`<label><input type="checkbox" name="regions" value="${k}">${t('sido.'+k)}</label>`).join('');
+  rfTarget(); openForm('rqDlg'); }
+$('#rqForm').addEventListener('change',e=>{ if(e.target.name==='target') rfTarget(); });
+$('#rqForm').addEventListener('submit',async e=>{ e.preventDefault(); const f=e.target, err=f.querySelector('.ferr'), fd=new FormData(f);
+  const tg=fd.get('target')||'vessel', types=fd.getAll('types'), regions=fd.getAll('regions'), note=String(fd.get('note')||'').trim();
+  const num=k=>{ const x=String(fd.get(k)||'').trim(); return x===''?null:+x; };
+  const lenMin=tg==='vessel'?num('lenMin'):null, lenMax=tg==='vessel'?num('lenMax'):null, bMin=num('budMin'), bMax=num('budMax');
+  if(tg==='vessel'&&!types.length) return err.textContent=t('rf.e.types');
+  if([lenMin,lenMax].some(x=>x!=null&&!(x>=8&&x<=150))||(lenMin!=null&&lenMax!=null&&lenMin>lenMax)) return err.textContent=t('rf.e.len');
+  if([bMin,bMax].some(x=>x!=null&&!(x>=1&&x<=9999999))||(bMin!=null&&bMax!=null&&bMin>bMax)) return err.textContent=t('rf.e.bud');
+  if(regions.length>5) return err.textContent=t('rf.e.regions');
+  if(hasContact(note)) return err.textContent=t('of.e.contact');
+  busy(f,true); err.textContent=t('sf.busy');
+  const r={tg,types,type:types[0]||'sail',len:[lenMin,lenMax],cat:tg==='equipment'?fd.get('cat'):null,bud:[bMin,bMax],reg:regions,noteText:note,offers:0,st:'open',ago:0,mine:true,createdAt:Date.now()};
+  try{
+    if(SB.s){ const [row]=await SB.rest('buy_requests',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({target:tg,boat_types:types,equip_category:r.cat,length_min_ft:lenMin,length_max_ft:lenMax,budget_min_man:bMin,budget_max_man:bMax,regions,note})});
+      Object.assign(r,{sid:row.id,id:shortId(row.id)}); }
+    else { r.local=true; r.id='R-'+Date.now().toString(36).slice(-4).toUpperCase(); }
+    RQ.unshift(r); if(r.local) saveLocal('md-rq',RQ);
+    f.reset(); $('#rqDlg').close(); RQF='all'; renderRq(); show('t6',true); toast(t(r.sid?'rf.ok.server':'rf.ok.local'),3200);
+  }catch(ex){ err.textContent=t(/5개|54000/.test(ex.message)?'rf.e.max':'err.server')+' ('+String(ex.message||ex).slice(0,80)+')'; }
+  finally{ busy(f,false); } });
+
+/* 매물 제안: 내가 올린 매물 하나를 골라 남의 열린 의뢰에 보낸다 */
+let ofTarget=null;
+function myOfferables(r){
+  if(r.tg==='equipment') return EQ.filter(e=>e.mine).map(e=>({key:'e:'+(e.sid||e.id),label:e.nm[LANG]||e.nm.en,price:fmtWon(e.won),sid:e.sid,live:e.status==='approved'}));
+  return LIST.filter(l=>l.user&&l.mine!==false&&!l.blocked).map(l=>({key:'l:'+l.id,label:l.nm+' · '+l.ft+'ft',price:fmtMan(l.man),sid:l.server?l.id:null,live:l.server&&!l.review}));
+}
+function openOffer(rid){ const r=RQ.find(x=>(x.sid||x.id)===rid); if(!r) return; ofTarget=r;
+  $('#ofFor').textContent=t('of.for')+' '+r.id+' · '+rqTitle(r);
+  const mine=myOfferables(r), f=$('#ofForm');
+  $('#ofPick').innerHTML=mine.length?mine.map((m,i)=>`<label><input type="radio" name="pick" value="${esc(m.key)}"${i?'':' checked'}>${esc(m.label)}<small>${m.price}</small></label>`).join('')
+    :`<div class="empty">${t(r.tg==='equipment'?'of.noneEq':'of.noneV')}<button class="btn" type="button" data-of-new="${r.tg}">${t(r.tg==='equipment'?'eq.sell':'sell.btn')}</button></div>`;
+  f.querySelector('[type=submit]').disabled=!mine.length; openForm('ofDlg'); }
+$('#ofPick').addEventListener('click',e=>{ const b=e.target.closest('[data-of-new]'); if(!b) return; $('#ofDlg').close(); b.dataset.ofNew==='equipment'?(show('t5',true),openEq()):(show('t0',true),openSell()); });
+$('#rqList').addEventListener('click',e=>{ const b=e.target.closest('[data-of]'); if(b) openOffer(b.dataset.of); });
+$('#ofForm').addEventListener('submit',async e=>{ e.preventDefault(); const f=e.target, err=f.querySelector('.ferr'), fd=new FormData(f), r=ofTarget;
+  const pick=String(fd.get('pick')||''), msg=String(fd.get('msg')||'').trim(), px=String(fd.get('price')||'').trim(), price=px===''?null:+px;
+  if(!pick) return err.textContent=t('of.e.pick');
+  if(price!=null&&!(price>=1&&price<=9999999)) return err.textContent=t('rf.e.bud');
+  if(hasContact(msg)) return err.textContent=t('of.e.contact');
+  const m=myOfferables(r).find(x=>x.key===pick);
+  busy(f,true); err.textContent=t('sf.busy');
+  try{
+    if(r.sid&&SB.s){ if(!m.sid||!m.live) throw Object.assign(new Error('not live'),{k:'of.e.notLive'});
+      await SB.rest('offers',{method:'POST',body:JSON.stringify({request_id:r.sid,[pick.startsWith('e:')?'equipment_id':'listing_id']:m.sid,price_man:price,message:msg})}); }
+    else if(r.sid&&!SB.s) throw Object.assign(new Error('login'),{k:'of.e.login'});
+    else { const sent=JSON.parse(store.get('md-of')||'[]'); if(sent.some(x=>x.r===r.id&&x.p===pick)) throw Object.assign(new Error('dup'),{k:'of.e.dup'}); sent.push({r:r.id,p:pick,price,msg,at:Date.now()}); store.set('md-of',JSON.stringify(sent)); }
+    r.offers++; f.reset(); $('#ofDlg').close(); renderRq(); toast(t('of.ok'),3000);
+  }catch(ex){ err.textContent=ex.k?t(ex.k):(/duplicate|unique/i.test(ex.message)?t('of.e.dup'):t('err.server')+' ('+String(ex.message||ex).slice(0,80)+')'); }
+  finally{ busy(f,false); } });
+
+/* 불러오기: 이 기기 것 + 서버 것 */
+function loadLocalMarket(){
+  try{ JSON.parse(store.get('md-eq')||'[]').reverse().forEach(x=>EQ.unshift(x)); }catch(_){}
+  try{ JSON.parse(store.get('md-rq')||'[]').reverse().forEach(x=>{ x.ago=daysAgo(x.createdAt||Date.now()); RQ.unshift(x); }); }catch(_){}
+  try{ const sent=JSON.parse(store.get('md-of')||'[]'); sent.forEach(o=>{ const r=RQ.find(x=>x.id===o.r&&!x.sid); if(r&&!r._counted){ r.offers++; } }); }catch(_){}
+  renderEq(); renderRq(); }
+async function loadServerMarket(){
+  if(navigator.onLine===false) return;
+  const uid=SB.s&&SB.s.uid;
+  try{ const rows=await SB.rest('equipment_listings?select=id,owner_id,category,name,spec,maker,condition,price_won,region_sido,photo_paths,checked,status,created_at&order=created_at.desc&limit=100');
+    const have=new Set(EQ.map(e=>e.sid).filter(Boolean));
+    rows.forEach(x=>{ if(have.has(x.id)) return; EQ.unshift({sid:x.id,cat:x.category,maker:x.maker,nm:{ko:x.name,en:x.name},sp:{ko:x.spec,en:x.spec},won:+x.price_won,ok:x.checked?1:0,mine:!!uid&&x.owner_id===uid,status:x.status,photo:x.photo_paths&&x.photo_paths[0]?SB.pub(x.photo_paths[0]):''}); });
+    const rq=await SB.rest('buy_requests?select=id,requester_id,target,boat_types,equip_category,length_min_ft,length_max_ft,budget_min_man,budget_max_man,regions,note,status,created_at&status=neq.closed&order=created_at.desc&limit=30');
+    const haveR=new Set(RQ.map(r=>r.sid).filter(Boolean));
+    for(const x of rq.reverse()){ if(haveR.has(x.id)) continue; let n=0; try{ n=+(await SB.rpc('offer_count',{p_request:x.id}))||0; }catch(_){}
+      RQ.unshift({sid:x.id,id:shortId(x.id),tg:x.target,types:x.boat_types||[],type:(x.boat_types||[])[0]||'sail',len:[x.length_min_ft==null?null:+x.length_min_ft,x.length_max_ft==null?null:+x.length_max_ft],cat:x.equip_category,
+        bud:[x.budget_min_man==null?null:+x.budget_min_man,x.budget_max_man==null?null:+x.budget_max_man],reg:x.regions||[],noteText:x.note||'',offers:n,st:x.status,ago:daysAgo(Date.parse(x.created_at)||Date.now()),mine:!!uid&&x.requester_id===uid}); }
+    renderEq(); renderRq();
+  }catch(_){ /* 003을 아직 안 돌린 서버면 조용히 넘어간다 */ }
 }
 function renderAcct(){
   const s=SB.s, b=$('#acctBtn'); if(!b) return;
@@ -2238,7 +2452,7 @@ async function doAuth(kind){
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) return err.textContent=t('au.e.email');
   if(p.length<8) return err.textContent=t('au.e.weak');
   const bs=[$('#auIn'),$('#auUp')]; bs.forEach(b=>b.disabled=true); f.setAttribute('aria-busy','true'); err.textContent=t('au.busy');
-  try{ await (kind==='up'?SB.signUp(e,p):SB.signIn(e,p)); f.reset(); $('#authDlg').close(); renderAcct(); toast(t(kind==='up'?'au.ok.up':'au.ok.in')); loadServerListings(); }
+  try{ await (kind==='up'?SB.signUp(e,p):SB.signIn(e,p)); f.reset(); $('#authDlg').close(); renderAcct(); toast(t(kind==='up'?'au.ok.up':'au.ok.in')); loadServerListings(); loadServerMarket(); }
   catch(ex){ err.textContent=t(AUTH_ERR[ex.code]||'au.e.other'); }
   finally{ bs.forEach(b=>b.disabled=false); f.removeAttribute('aria-busy'); }
 }
@@ -2287,14 +2501,58 @@ Object.assign(I18N.en,{'au.btn':'Log in','au.me':'Logged in','au.title':'Log in 
 Object.assign(I18N.ja,{'au.btn':'ログイン','au.me':'ログイン中','au.title':'ログイン・会員登録','au.email':'メール','au.pw':'パスワード(8文字以上)','au.note':'登録すると物件がサーバーに保存され、他の端末でも見られます。パスワードは認証サーバー(Supabase)に暗号化して保存されます。','au.in':'ログイン','au.up':'会員登録','au.out':'ログアウト','au.busy':'確認中…','au.ok.in':'ログインしました。','au.ok.up':'登録してログインしました。','au.ok.out':'ログアウトしました。','au.e.bad':'メールまたはパスワードが違います。','au.e.exists':'登録済みのメールです。ログインしてください。','au.e.weak':'パスワードは8文字以上にしてください。','au.e.email':'メールアドレスを確認してください。','au.e.rate':'リクエストが多すぎます。少し待ってから試してください。','au.e.confirm':'確認メールのリンクを押してからログインしてください。','au.e.other':'今はログインできません。接続を確認してもう一度試してください。','sf.server':'サーバーに保存されます({{e}})。他の端末でも見られ、管理者の検査後に公開されます。','sf.local':'ログインしないとこの端末にのみ保存されます(デモ)。','err.server':'サーバーに保存できませんでした。少し待ってからもう一度押してください。','toast.server':'サーバーに保存しました。管理者の検査後に公開されます。','toast.serverFail':'サーバーの物件を読み込めませんでした。'});
 Object.assign(I18N.zh,{'au.btn':'登录','au.me':'已登录','au.title':'登录·注册','au.email':'邮箱','au.pw':'密码(8位以上)','au.note':'注册后,登记的船只保存在服务器上,其他设备也能看到。密码由认证服务器(Supabase)加密保存。','au.in':'登录','au.up':'注册','au.out':'退出登录','au.busy':'确认中…','au.ok.in':'已登录。','au.ok.up':'已注册并登录。','au.ok.out':'已退出登录。','au.e.bad':'邮箱或密码不正确。','au.e.exists':'该邮箱已注册,请直接登录。','au.e.weak':'密码请至少8位。','au.e.email':'请检查邮箱地址。','au.e.rate':'请求过多,请稍后再试。','au.e.confirm':'请点击确认邮件中的链接后再登录。','au.e.other':'暂时无法登录。请检查网络后重试。','sf.server':'将保存到服务器({{e}})。其他设备也能看到,管理员检验后公开。','sf.local':'未登录时只保存在本设备(演示)。','err.server':'未能保存到服务器。请稍后再试。','toast.server':'已保存到服务器。管理员检验后公开。','toast.serverFail':'无法加载服务器上的船只。'});
 
+/* ================= 관리자 검수 (서버 · 2026-11-25) =================
+   관리자 명단(public.admins)에 든 계정만 버튼이 보인다. 버튼을 숨기는 것은 편의일 뿐이고,
+   실제로 막는 것은 서버 함수(admin_queue · admin_set_status)가 관리자인지 다시 확인하는 일이다. */
+async function checkAdmin(){ const b=$('#admBtn'); if(!b) return; b.hidden=true; if(!SB.s) return;
+  try{ b.hidden=(await SB.rpc('is_admin'))!==true; }catch(_){} b.textContent=t('ad.btn'); }
+function openAdmin(){ $('#admTitle').textContent=t('ad.title'); $('#admNote').textContent=t('ad.note');
+  const d=$('#admDlg'); if(d.showModal) d.showModal(); else d.setAttribute('open',''); paintAdmin(); }
+const AD_ST={pending:'warn',approved:'ok',blocked:'bad'};
+async function paintAdmin(){
+  const body=$('#admBody'); body.innerHTML=`<p class="muted">${esc(t('au.busy'))}</p>`;
+  let rows; try{ rows=await SB.rpc('admin_queue'); }catch(_){ body.innerHTML=`<p class="ferr">${esc(t('ad.e.load'))}</p>`; return; }
+  if(!rows.length){ body.innerHTML=`<p class="muted">${esc(t('ad.empty'))}</p>`; return; }
+  body.innerHTML=rows.map(x=>{ const sig=Array.isArray(x.signals_server)?x.signals_server:[];
+    const nameDiff=x.reg_owner!=null&&norm(x.reg_owner)!==norm(x.id_name);
+    const btn=(st,cls)=>`<button class="btn ${cls}" type="button" data-adm="${st}" data-id="${esc(x.id)}" ${x.status===st?'disabled':''}>${esc(t('ad.to.'+st))}</button>`;
+    return `<article class="adm-row">
+      ${x.photo_paths&&x.photo_paths[0]?`<img src="${esc(SB.pub(x.photo_paths[0]))}" alt="${esc(x.name)}" loading="lazy">`:'<div class="adm-noimg"></div>'}
+      <div class="adm-main">
+        <h3>${esc(x.name)} <span class="tag t-${AD_ST[x.status]||'warn'}">${esc(t('ad.st.'+x.status))}</span></h3>
+        <p class="muted">${esc(t('cat.'+x.boat_type))} · ${esc(x.year)} · ${esc(x.length_ft)}ft · ${esc(fmtMan(+x.price_man))} · ${esc(t('ad.bids',{n:x.bid_count}))}</p>
+        <p><b>${esc(t('ad.score'))} ${esc(x.risk_server??'-')}</b> <span class="muted">(${esc(t('ad.client'))} ${esc(x.risk_client)})</span></p>
+        ${sig.length?`<ul class="adm-sig">${sig.map(s=>`<li>${esc(LANG==='ko'?s.ko:s.en)} <b>+${esc(s.p)}</b></li>`).join('')}</ul>`:''}
+        <p class="${nameDiff?'ferr':'muted'}">${esc(t('ad.owner'))}: ${esc(x.reg_owner??'-')} · ${esc(t('ad.idname'))}: ${esc(x.id_name??'-')}${nameDiff?' · '+esc(t('ad.diff')):''}</p>
+        <div class="row">${btn('approved','primary')}${btn('blocked','danger')}${btn('pending','')}</div>
+      </div></article>`; }).join('');
+}
+$('#admBody').addEventListener('click',async e=>{ const b=e.target.closest('[data-adm]'); if(!b) return;
+  const st=b.dataset.adm, id=b.dataset.id; $$('#admBody [data-adm]').forEach(x=>x.disabled=true);
+  try{ await SB.rpc('admin_set_status',{p_id:id,p_status:st,p_note:''}); toast(t('ad.ok.'+st));
+    const l=LIST.find(x=>x.id===id); if(l){ l.review=st==='pending'; l.blocked=st==='blocked'; renderHome(); } }
+  catch(_){ toast(t('ad.e.set'),4500); }
+  paintAdmin(); });
+$('#admBtn').addEventListener('click',openAdmin);
+$('#admClose').addEventListener('click',()=>$('#admDlg').close());
+$('#authDlg').addEventListener('close',checkAdmin);
+Object.assign(I18N.ko,{'pn.text':'마린딜러는 거래를 연결하는 중개 플랫폼이며 매매의 당사자(판매자)가 아닙니다. 매물 정보와 배의 상태는 판매자가 제공합니다.','pn.escrow':'안전거래 대금은 마린딜러가 아니라 등록된 결제대금예치업자 또는 은행이 보관합니다 (제휴 전 · 시연).','pn.link':'약관 제2조 보기'});
+Object.assign(I18N.en,{'pn.text':'MarineDealer is a marketplace that connects buyers and sellers; it is not a party to the sale. Listing details and boat condition are provided by the seller.','pn.escrow':'Safe-payment funds are held by a registered escrow provider or bank, not by MarineDealer (no partner yet · demo).','pn.link':'See Terms, Article 2'});
+Object.assign(I18N.ja,{'pn.text':'マリンディーラーは取引をつなぐ仲介プラットフォームで、売買の当事者(売主)ではありません。物件情報と船の状態は売主が提供します。','pn.escrow':'安全取引の代金はマリンディーラーではなく、登録された決済代金預託業者または銀行が保管します(提携前・デモ)。','pn.link':'規約第2条を見る'});
+Object.assign(I18N.zh,{'pn.text':'MarineDealer是连接买卖双方的中介平台,并非买卖当事人(卖家)。船只信息和状况由卖家提供。','pn.escrow':'安全交易款项不由MarineDealer保管,而由已登记的托管机构或银行保管(尚未合作·演示)。','pn.link':'查看条款第2条'});
+Object.assign(I18N.ko,{'ad.btn':'관리자','ad.title':'관리자 검수','ad.note':'공개·노출 중단·검수 대기로 바꿀 때마다 서버에 기록이 남아요. 점수는 서버가 다시 계산한 값이에요 (가중치는 설계 가정).','ad.empty':'검수할 매물이 없어요.','ad.e.load':'목록을 불러오지 못했어요. 관리자 계정인지 확인해 주세요.','ad.e.set':'바꾸지 못했어요. 잠시 뒤 다시 해 주세요.','ad.st.pending':'검수 대기','ad.st.approved':'공개','ad.st.blocked':'노출 중단','ad.to.approved':'공개하기','ad.to.blocked':'노출 중단','ad.to.pending':'검수 대기로','ad.ok.approved':'공개했어요. 이제 다른 사람이 보고 입찰할 수 있어요.','ad.ok.blocked':'노출을 중단했어요.','ad.ok.pending':'검수 대기로 돌렸어요.','ad.score':'서버 점수','ad.client':'화면 점수','ad.owner':'등록 명의','ad.idname':'본인인증 이름','ad.diff':'이름이 달라요','ad.bids':'입찰 {{n}}건'});
+Object.assign(I18N.en,{'ad.btn':'Admin','ad.title':'Admin review','ad.note':'Every change to published / hidden / pending is logged on the server. Scores are recalculated by the server (weights are design assumptions).','ad.empty':'No listings to review.','ad.e.load':'Could not load the list. Check that this is an admin account.','ad.e.set':'Could not change it. Please try again shortly.','ad.st.pending':'Pending','ad.st.approved':'Published','ad.st.blocked':'Hidden','ad.to.approved':'Publish','ad.to.blocked':'Hide','ad.to.pending':'Back to pending','ad.ok.approved':'Published. Others can now see and bid on it.','ad.ok.blocked':'Hidden.','ad.ok.pending':'Moved back to pending.','ad.score':'Server score','ad.client':'screen score','ad.owner':'Registered owner','ad.idname':'Verified name','ad.diff':'names differ','ad.bids':'{{n}} bid(s)'});
+Object.assign(I18N.ja,{'ad.btn':'管理者','ad.title':'管理者の検査','ad.note':'公開・非表示・検査待ちへの変更はすべてサーバーに記録されます。点数はサーバーが計算し直した値です(重みは設計上の仮定)。','ad.empty':'検査する物件はありません。','ad.e.load':'一覧を読み込めませんでした。管理者アカウントか確認してください。','ad.e.set':'変更できませんでした。','ad.st.pending':'検査待ち','ad.st.approved':'公開','ad.st.blocked':'非表示','ad.to.approved':'公開する','ad.to.blocked':'非表示にする','ad.to.pending':'検査待ちに戻す','ad.ok.approved':'公開しました。','ad.ok.blocked':'非表示にしました。','ad.ok.pending':'検査待ちに戻しました。','ad.score':'サーバー点数','ad.client':'画面の点数','ad.owner':'登録名義','ad.idname':'本人確認の名前','ad.diff':'名前が違います','ad.bids':'入札 {{n}}件'});
+Object.assign(I18N.zh,{'ad.btn':'管理员','ad.title':'管理员审核','ad.note':'每次改为公开、停止展示或待检验都会记录在服务器上。分数由服务器重新计算(权重为设计假设)。','ad.empty':'没有待审核的船。','ad.e.load':'无法加载列表。请确认是管理员账号。','ad.e.set':'未能更改,请稍后再试。','ad.st.pending':'待检验','ad.st.approved':'已公开','ad.st.blocked':'停止展示','ad.to.approved':'公开','ad.to.blocked':'停止展示','ad.to.pending':'退回待检验','ad.ok.approved':'已公开。','ad.ok.blocked':'已停止展示。','ad.ok.pending':'已退回待检验。','ad.score':'服务器分数','ad.client':'页面分数','ad.owner':'登记名义','ad.idname':'实名','ad.diff':'名字不一致','ad.bids':'出价 {{n}}条'});
+
 let saved='ko'; try{saved=localStorage.getItem('md-lang')||'ko';}catch(_){}
 const qLang=new URLSearchParams(location.search).get('lang'); if(qLang) saved=qLang;
 window.addEventListener('load',()=>{ if(location.hash) window.scrollTo(0,0); });
 restoreState();
 if(store.get('md-greeted')) $('#guide').classList.add('min'); // 이미 인사한 방문자는 캐릭터만 보이게 시작
 applyLang(I18N[saved]?saved:'ko');
-renderAcct();
-loadUserListings().then(loadServerListings);
+renderAcct(); checkAdmin();
+loadUserListings().then(loadServerListings); loadLocalMarket(); loadServerMarket();
 bindAll(document);
 const h=location.hash.match(/^#(t[0-4])$/); show(h?h[1]:'t0',true); setTimeout(()=>window.scrollTo(0,0),0);
 })();

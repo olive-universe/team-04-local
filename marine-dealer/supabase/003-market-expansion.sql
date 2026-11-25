@@ -350,6 +350,10 @@ revoke all on function public.admin_set_badge(uuid,text,text,text), public.admin
                        public.admin_set_equipment(uuid,text,boolean), public.accept_offer(uuid) from public, anon;
 grant execute on function public.admin_set_badge(uuid,text,text,text), public.admin_set_stage(uuid,text,text),
                           public.admin_set_equipment(uuid,text,boolean), public.accept_offer(uuid) to authenticated;
+-- 새 표의 보기 규칙이 is_admin()을 부른다. 002는 로그인 안 한 사람(anon)에게 이 함수를 막아 두어서,
+-- 그대로면 로그인 없이 설비·배지를 볼 때 "permission denied for function is_admin"이 난다 (2026-11-25 실행 뒤 발견).
+-- is_admin()은 로그인 안 한 사람에게 항상 false만 돌려주므로 열어도 새는 정보가 없다.
+grant execute on function public.is_admin() to anon;
 revoke all on function public.offer_count(uuid), public.listing_seller_mask(uuid) from public;
 grant execute on function public.offer_count(uuid), public.listing_seller_mask(uuid) to anon, authenticated;
 
