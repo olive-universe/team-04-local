@@ -55,12 +55,12 @@ try {
   console.log('\n[새로 고침 뒤 목록]', after);
 
   // 에스크로 진행 저장
-  await ev(`document.getElementById('tab-t2').click(); document.getElementById('nextBtn').click(); document.getElementById('nextBtn').click(); 1`); await sleep(300);
+  await ev(`document.querySelector('.gd-card[data-tab=t2]').click(); document.getElementById('nextBtn').click(); document.getElementById('nextBtn').click(); 1`); await sleep(300);
   await send('Page.reload'); await sleep(2500);
   console.log('\n[새로 고침 뒤 에스크로]', await ev(`document.getElementById('mHeld').textContent+' | '+document.getElementById('navStep').textContent`));
 
   // 사기 탐지 화면 캡처
-  await ev(`document.getElementById('tab-t3').click(); 1`); await sleep(800);
+  await ev(`document.querySelector('.gd-card[data-tab=t3]').click(); 1`); await sleep(800);
   const shot = await send('Page.captureScreenshot', { format: 'png' });
   (await import('node:fs')).writeFileSync(SHOT, Buffer.from(shot.data, 'base64'));
   console.log('\n[에러]', errors.length ? errors.join('\n') : '없음');

@@ -65,8 +65,10 @@ try {
 
   // 2) 화면별 대비
   let bad = 0;
-  for (const t of ['t0', 't1', 't2', 't3', 't4']) {
-    await ev(`document.getElementById('tab-${t}').click(); 1`); await sleep(500);
+  // 2026-11-25 메뉴 4개 축 개편: t1은 매물 카드, t2~t4는 거래 가이드 카드로 들어간다
+  const OPEN = { t0: "document.getElementById('tab-t0').click()", t1: "document.querySelector('#cards .lcard[data-go=t1]').click()", t2: "document.querySelector('.gd-card[data-tab=t2]').click()", t3: "document.querySelector('.gd-card[data-tab=t3]').click()", t4: "document.querySelector('.gd-card[data-tab=t4]').click()", t5: "document.getElementById('tab-t5').click()", t6: "document.getElementById('tab-t6').click()", t7: "document.getElementById('tab-t7').click()" };
+  for (const t of ['t0', 't5', 't6', 't7', 't1', 't2', 't3', 't4']) {
+    await ev(`${OPEN[t]}; 1`); await sleep(500);
     const f = await ev(CONTRAST); bad += f.length;
     console.log(`\n[2. 대비 · ${t}] 기준 미달 ${f.length}곳`); f.slice(0, 5).forEach(x => console.log(`   ${x.ratio} < ${x.need}  "${x.text}"  ${x.color} ${x.size}px`));
   }
