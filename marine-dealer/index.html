@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MuHS8z4aI66XaeSQDInJqbqwLZZpWRXckbmtjlm8OIc='; style-src 'unsafe-inline'; img-src 'self' data: blob: file: https://cjyeupxawxockywampnk.supabase.co; font-src 'self'; manifest-src 'self' file:; worker-src 'self'; connect-src https://cjyeupxawxockywampnk.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MqQG6y/TwcuKUyt56Bjq3sdFHDyyAjiPlQvD/cZD5dw='; style-src 'unsafe-inline'; img-src 'self' data: blob: file: https://cjyeupxawxockywampnk.supabase.co; font-src 'self'; manifest-src 'self' file:; worker-src 'self'; connect-src https://cjyeupxawxockywampnk.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>마린딜러 MarineDealer · 시연용 프로토타입</title>
 <link rel="icon" href="./assets/logo-64.png">
@@ -412,6 +412,15 @@ dialog.dlg::backdrop{background:rgba(18,29,63,.55)}
 .fgrid input:focus,.fgrid select:focus,.disc4 select:focus{border-color:var(--navy);outline:2px solid var(--sea-3)}
 .fgrid input[type=file]{padding:9px}
 .prev{display:flex;gap:6px;flex-wrap:wrap}
+/* 필수 사진 목록 (research/2026-11-25-해외-요트플랫폼-기능-검증.md) */
+fieldset.shots{border:1px solid var(--g-4);border-radius:8px;padding:10px 14px;margin:0}
+fieldset.shots legend{font-weight:800;font-size:13px;color:var(--navy);padding:0 6px}
+#sfShots{display:flex;flex-wrap:wrap;gap:6px 14px}
+#sfShots label{display:flex;gap:6px;align-items:center;font-size:13px;font-weight:600;color:var(--g-12)}
+.shot-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px}
+.shot-head b{font-size:20px;font-variant-numeric:tabular-nums}
+.shot-list{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+@media(max-width:560px){.shot-list{grid-template-columns:1fr}}
 .prev img{width:72px;height:54px;object-fit:cover;border-radius:8px;border:1px solid var(--g-4)}
 fieldset.disc4{border:1px solid var(--g-4);border-radius:8px;padding:12px 14px;margin:14px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
 fieldset.disc4 legend{font-weight:800;font-size:14px;color:var(--navy);padding:0 6px}
@@ -632,6 +641,10 @@ h1,h2,h3,.hero h1,.pd-model,.price,.pd-price .price,.lcard .pr,.lcard .nm,.sell 
   </div>
 
   <div class="pd-sec">
+    <h2 data-i18n="ps.title"></h2><p class="pd-secsub" data-i18n="ps.sub"></p>
+    <div class="card" id="shotCard"></div>
+  </div>
+  <div class="pd-sec">
     <h2 data-i18n="pd.ai"></h2>
     <div class="grid g3">
       <div class="card" id="riskCard">
@@ -786,6 +799,7 @@ h1,h2,h3,.hero h1,.pd-model,.price,.pd-price .price,.lcard .pr,.lcard .nm,.sell 
       <label><span data-i18n="sf.man"></span><input name="man" type="number" inputmode="numeric" min="100" max="9999999" required></label>
       <label class="full"><span data-i18n="sf.photos"></span><input name="photos" id="sfPhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple required></label>
       <div class="full prev" id="sfPrev"></div>
+      <fieldset class="full shots"><legend data-i18n="sf.shots"></legend><div id="sfShots"></div></fieldset>
       <label><span data-i18n="sf.owner"></span><input name="owner" maxlength="30" autocomplete="off" required></label>
       <label><span data-i18n="sf.idName"></span><input name="idName" maxlength="30" autocomplete="off" required></label>
     </div>
@@ -1302,6 +1316,17 @@ function go(i){
   $$('#thumbs button').forEach((b,j)=>b.setAttribute('aria-current',j===gi));
 }
 const AREAS=[{a:'a.hull',photo:2,score:88,gr:{A:12,B:3,C:2},pt:'warn'},{a:'a.eng',photo:3,score:82,gr:{A:10,B:2,C:1},pt:'warn'},{a:'a.elec',photo:4,score:76,gr:{A:9,B:2,N:1},pt:'na'},{a:'a.cabin',photo:5,score:92,gr:{A:10,B:2},pt:'ok'}];
+/* 필수 사진 7부위 [설계 가정]. 근거: 해외 매물 사이트도 부위별 사진을 요구함 (research/2026-11-25-해외-요트플랫폼-기능-검증.md). 사진은 거르는 용도, 상태 판정은 현장 검수. */
+const SHOTS=['full','hull','deck','eng','nav','cabin','doc'];
+const DEMO_SHOTS={full:'ok',hull:'ok',deck:'miss',eng:'ok',nav:'ok',cabin:'ok',doc:'orig'}; // 시연 매물(Sun Odyssey 349)의 갤러리 사진 기준
+function renderShots(){
+  const n=SHOTS.filter(k=>DEMO_SHOTS[k]==='ok').length;
+  const ic={ok:`<span class="ic ok">${IC.check}</span>`,miss:'<span class="ic warn">!</span>',orig:`<span class="ic ok">${IC.check}</span>`};
+  $('#shotCard').innerHTML=`<div class="shot-head"><span class="muted">${t('ps.count')}</span><b>${n} / ${SHOTS.length}</b></div>
+   <ul class="chk shot-list">${SHOTS.map(k=>`<li>${ic[DEMO_SHOTS[k]]}<div><b>${t('sh.'+k)}</b><br><span class="muted">${t('ps.'+DEMO_SHOTS[k])}</span></div></li>`).join('')}</ul>`;
+}
+function fillShots(){ const box=$('#sfShots'), on=new Set($$('#sfShots input:checked').map(i=>i.value));
+  box.innerHTML=SHOTS.map(k=>`<label><input type="checkbox" name="sh_${k}" value="${k}"${on.has(k)?' checked':''}>${t('sh.'+k)}</label>`).join(''); }
 function renderInfo(){
   const lo=19400,hi=25400,me=22500, // 미국 호가 최저~최고 환산 (research 노트)
   pct=Math.round((me-lo)/(hi-lo)*100);
@@ -1317,7 +1342,7 @@ function renderInfo(){
 const BEST_BID=22650;
 function pdMeta(){ $('#t1Meta').textContent=bidsDone?t('pd.meta',{n:3,p:fmtMan(BEST_BID)}):t('pd.meta0'); }
 function renderT1(){
-  renderInfo(); renderSum();
+  renderInfo(); renderShots(); renderSum();
   $('#t1Price').textContent=fmtMan(22500);
   pdMeta();
   /* 영역별 등급 개수는 검수 기록(inspRecord)에서 계산한다: 선체 H · 기관 E · 전장 L-01~09 · 선실 L-10~11 */
@@ -1801,6 +1826,7 @@ function assess(r, userHashes){
   if(norm(r.owner)!==norm(r.idName)) add(30,'선박 등록 명의 ≠ 본인인증 이름','Registered owner ≠ verified ID name');
   const unk=['d1','d2','d3','d4'].filter(k=>r[k]==='unk').length; if(unk) add(5*unk,`고지 항목 '모름' ${unk}개`,`${unk} disclosure item(s) answered "unknown"`);
   if(r.photoCount<3) add(5,'사진 3장 미만','Fewer than 3 photos');
+  if(r.shots){ const miss=SHOTS.filter(k=>!r.shots.includes(k)); if(miss.length) add(2*miss.length,`필수 사진 ${miss.length}개 빠짐 (${miss.map(k=>I18N.ko['sh.'+k]).join(', ')})`,`${miss.length} required photo(s) missing (${miss.map(k=>I18N.en['sh.'+k]).join(', ')})`); }
   let best=null; const known=[...KNOWN_PHOTOS,...userHashes];
   for(const h of r.hashes) for(const k of known){ const d=hamming(h,k.h); if(!best||d<best.d) best={d,k}; }
   if(best&&best.d<=10){ const pct=Math.round((64-best.d)/64*100); add(40,`다른 매물 사진과 ${pct}% 일치 (「${best.k.label}」)`,`Photo ${pct}% identical to another listing ("${best.k.label}")`); r.dup={pct,f:best.k.f,label:best.k.label}; }
@@ -1821,6 +1847,7 @@ function addUserListing(r,front){
 }
 function fillSellForm(){
   $('#sfType').innerHTML=TYPES.filter(k=>k!=='all').map(k=>`<option value="${k}">${t('cat.'+k)}</option>`).join('');
+  fillShots();
   $('#sfPort').innerHTML=PORTS.map(k=>`<option value="${k}">${t('port.'+k)}</option>`).join('');
   $$('#sellForm fieldset select').forEach(sel=>{ const v=sel.value||'no'; sel.innerHTML=['no','yes','unk'].map(o=>`<option value="${o}">${t('o.'+o)}</option>`).join(''); sel.value=v; });
 }
@@ -1838,7 +1865,7 @@ $('#sellForm').addEventListener('submit',async e=>{
   err.textContent=t('sf.busy'); const sb=$('#sfSubmit'); sb.disabled=true; sb.textContent=t('sf.busyBtn'); fm.setAttribute('aria-busy','true'); let stored=true;
   try{
     const hashes=[]; for(const f of files) hashes.push(await dhash(f));
-    const r=assess({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),type:v.type,nm:String(v.nm).trim().slice(0,20),ft:nums.ft,yr:nums.yr,port:v.port,man:nums.man,owner:v.owner,idName:v.idName,d1:v.d1,d2:v.d2,d3:v.d3,d4:v.d4,photos:files,photoCount:files.length,hashes,createdAt:Date.now()},userHashes);
+    const r=assess({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),type:v.type,nm:String(v.nm).trim().slice(0,20),ft:nums.ft,yr:nums.yr,port:v.port,man:nums.man,owner:v.owner,idName:v.idName,d1:v.d1,d2:v.d2,d3:v.d3,d4:v.d4,photos:files,photoCount:files.length,shots:SHOTS.filter(k=>v['sh_'+k]),hashes,createdAt:Date.now()},userHashes);
     if(SB.s){ const row=await saveServer(r,files,v); r.id=row.id; r.status=row.status; r.mine=true; }   /* 로그인: 서버에 저장 */
     else { try{ await DB.put(r); }catch(_){ stored=false; } }                               /* 로그인 안 함: 이 기기에만 (시연) */
     addUserListing(r,true); renderHome(); renderTx(); showResult(r); fm.reset(); $('#sfPrev').innerHTML=''; err.textContent='';
@@ -1867,6 +1894,10 @@ async function loadUserListings(){ try{ const rows=await DB.all(); rows.sort((a,
 function netState(){ const b=$('#offline'); if(b) b.hidden=navigator.onLine!==false; }
 addEventListener('online',()=>{ netState(); toast(t('net.back')); }); addEventListener('offline',netState); netState();
 
+Object.assign(I18N.ko,{'ps.title':'필수 사진 체크','ps.sub':'정해진 7부위 사진이 다 있는지 봅니다. 사진은 미리 거르는 용도이고, 배 상태는 현장 검수로 확인합니다.','ps.count':'올라온 필수 사진','ps.ok':'사진 있음','ps.miss':'사진 없음 · 검수 보고서로 확인','ps.orig':'사진 대신 원본 서류를 검수원이 대조','sf.shots':'올린 사진에 들어 있는 부위 (필수 7곳 · 빠지면 사전 점검 점수에 반영)','sh.full':'전경 (옆모습)','sh.hull':'선체 바닥·수면 아래','sh.deck':'갑판','sh.eng':'엔진룸','sh.nav':'계기판','sh.cabin':'선실','sh.doc':'선박 등록 서류'});
+Object.assign(I18N.en,{'ps.title':'Required photo check','ps.sub':"We check that all 7 required areas are photographed. Photos are for pre-screening; the boat's condition is confirmed by on-site inspection.",'ps.count':'Required photos uploaded','ps.ok':'Photo provided','ps.miss':'No photo · see inspection report','ps.orig':'Inspector checked the original instead','sf.shots':'Areas shown in your photos (7 required · missing ones count in the pre-check score)','sh.full':'Full profile','sh.hull':'Hull bottom / below waterline','sh.deck':'Deck','sh.eng':'Engine room','sh.nav':'Helm & instruments','sh.cabin':'Cabin','sh.doc':'Registration papers'});
+Object.assign(I18N.ja,{'ps.title':'必須写真チェック','ps.sub':'決められた7か所の写真がそろっているか確認します。写真は事前の絞り込み用で、船の状態は現地検査で確認します。','ps.count':'掲載された必須写真','ps.ok':'写真あり','ps.miss':'写真なし・検査報告で確認','ps.orig':'写真の代わりに原本書類を検査員が照合','sf.shots':'写真に写っている部位 (必須7か所・不足は事前チェック点数に反映)','sh.full':'全景 (側面)','sh.hull':'船底・喫水線下','sh.deck':'甲板','sh.eng':'エンジンルーム','sh.nav':'計器盤','sh.cabin':'船室','sh.doc':'船舶登録書類'});
+Object.assign(I18N.zh,{'ps.title':'必备照片检查','ps.sub':'检查规定的7个部位是否都有照片。照片用于初步筛选,船况以现场检验为准。','ps.count':'已上传必备照片','ps.ok':'有照片','ps.miss':'无照片·以检验报告为准','ps.orig':'检验员核对了原件,代替照片','sf.shots':'照片中包含的部位 (必备7处·缺少会计入预检分数)','sh.full':'全景 (侧面)','sh.hull':'船底·水线以下','sh.deck':'甲板','sh.eng':'机舱','sh.nav':'仪表盘','sh.cabin':'船舱','sh.doc':'船舶登记文件'});
 Object.assign(I18N.ko,{'sell.btn':'내 배 등록하기','demo.reset':'시연 데이터 초기화','sf.title':'내 배 등록하기','sf.type':'선종','sf.nm':'배 이름','sf.ft':'길이 (ft)','sf.yr':'연식','sf.port':'계류지','sf.man':'희망가 (만 원)','sf.photos':'사진 (1~6장 · JPG·PNG·WEBP · 장당 10MB 이하)','sf.owner':'선박 등록 명의','sf.idName':'본인인증 이름 (시연에서는 직접 입력)','sf.disc':'판매자 고지 확약','sf.d1':'침수·좌초·화재 이력','sf.d2':'구조부(선체·킬·마스트) 수리 이력','sf.d3':'저당·압류','sf.d4':'알고 있는 고장·누수','o.no':'없음','o.yes':'있음','o.unk':'모름','sf.agree':'사실과 다르게 고지하면 계약 해제·대금 차감이 될 수 있음을 확인합니다.','sf.submit':'등록하고 AI 사전 점검 받기','sf.busy':'사진 지문을 비교하는 중…','err.req':'배 이름, 등록 명의, 본인인증 이름을 채워 주세요.','err.num':'길이(8~150ft), 연식(1970~2026), 희망가(100만 원 이상)를 확인해 주세요.','err.photo':'사진을 1~6장 올려 주세요. JPG·PNG·WEBP, 장당 10MB 이하만 됩니다.','err.agree':'고지 확약에 동의해야 등록할 수 있어요.','res.title':'AI 사전 점검 결과','res.ok':'검수 대기 · 검수원이 현장 일정을 잡습니다','res.mid':'사람 검토 · 운영자가 확인한 뒤 공개됩니다','res.bad':'노출 중단 · 사기 의심 신호가 많아 공개하지 않습니다','res.view':'목록에서 보기','res.fraud':'사기 탐지 화면에서 보기','res.again':'하나 더 등록','card.review':'검수 대기','toast.saved':'등록했어요. 새로 고쳐도 남아 있어요.','toast.review':'검수원이 현장 검수 일정을 잡는 중이에요 (시연)','toast.detail':'상세 화면은 Jeanneau Sun Odyssey 349로 시연합니다','toast.reset':'시연 데이터를 지웠어요','ev.dup':'이미 올라온 매물 「{{n}}」 사진'});
 Object.assign(I18N.en,{'sell.btn':'List my boat','demo.reset':'Reset demo data','sf.title':'List my boat','sf.type':'Type','sf.nm':'Boat name','sf.ft':'Length (ft)','sf.yr':'Year','sf.port':'Marina','sf.man':'Asking price (₩10k units)','sf.photos':'Photos (1–6 · JPG·PNG·WEBP · up to 10MB each)','sf.owner':'Registered owner','sf.idName':'Verified ID name (typed in for the demo)','sf.disc':'Seller disclosure','sf.d1':'Flooding, grounding or fire','sf.d2':'Structural repairs (hull, keel, mast)','sf.d3':'Liens or seizures','sf.d4':'Known faults or leaks','o.no':'None','o.yes':'Yes','o.unk':'Unknown','sf.agree':'I understand that false disclosure can cancel the deal or reduce the payment.','sf.submit':'List and run AI pre-check','sf.busy':'Comparing photo fingerprints…','err.req':'Fill in the boat name, registered owner and verified ID name.','err.num':'Check length (8–150ft), year (1970–2026) and price (at least ₩1M).','err.photo':'Upload 1–6 photos. JPG, PNG or WEBP, up to 10MB each.','err.agree':'You need to agree to the disclosure terms to list.','res.title':'AI pre-check result','res.ok':'Awaiting inspection · an inspector will schedule a visit','res.mid':'Human review · published after an operator checks it','res.bad':'Hidden · too many fraud signals to publish','res.view':'See it in the list','res.fraud':'Open the fraud screen','res.again':'List another','card.review':'Awaiting inspection','toast.saved':'Listed. It stays after a refresh.','toast.review':'An inspector is scheduling the on-site check (demo)','toast.detail':'The detail screen is demonstrated with the Jeanneau Sun Odyssey 349','toast.reset':'Demo data cleared','ev.dup':'Photo of existing listing "{{n}}"'});
 
