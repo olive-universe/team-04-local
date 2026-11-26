@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-n2xZ6AzqNB8iOWeezmu4KKxOKlXpTGDyJ41WFXWwmkg='; style-src 'unsafe-inline'; img-src 'self' data: blob: file: https://cjyeupxawxockywampnk.supabase.co; font-src 'self'; manifest-src 'self' file:; worker-src 'self'; connect-src https://cjyeupxawxockywampnk.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-EgEzGlhRPsNVFBV+DqpUqKJBZ/BkEmZLi0dytmq+Fc4='; style-src 'unsafe-inline'; img-src 'self' data: blob: file: https://cjyeupxawxockywampnk.supabase.co; font-src 'self'; manifest-src 'self' file:; worker-src 'self'; connect-src https://cjyeupxawxockywampnk.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>마린딜러 MarineDealer · 시연용 프로토타입</title>
 <link rel="icon" href="./assets/logo-64.png">
@@ -173,6 +173,58 @@ button.gd-card:hover{border-color:var(--hover)}
 .gd-tbl a{color:var(--sea-10)}
 .gd-links{list-style:none;padding:0;margin:0;display:grid;gap:8px}.gd-links a{color:var(--sea-10);font-weight:700}
 .gd-note{font-size:12.5px;color:var(--g-11);margin:8px 0 0}
+.gd-tabs{display:inline-flex;gap:4px;background:var(--g-2);border:1px solid var(--g-4);border-radius:var(--r-sm);padding:3px;margin-bottom:12px}
+.gd-tabs button{border:0;background:transparent;padding:7px 14px;border-radius:4px;font:inherit;font-size:13.5px;font-weight:700;color:var(--g-11);cursor:pointer}
+.gd-tabs button[aria-selected=true]{background:var(--navy);color:#fff}
+.gd-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+@media(max-width:960px){.gd-steps{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.gd-steps{grid-template-columns:1fr}}
+.gd-step{background:#fff;border:1px solid var(--g-4);border-radius:8px;padding:14px;display:grid;gap:6px;align-content:start}
+.gd-step .num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:6px;background:var(--g-2);border:1px solid var(--g-4);font-size:12px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums}
+.gd-step b{font-size:14.5px;line-height:1.35}
+.gd-step p{margin:0;font-size:13px;color:var(--g-11);line-height:1.55}
+.gd-cl{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:720px){.gd-cl{grid-template-columns:1fr}}
+.gd-cl-box{background:#fff;border:1px solid var(--g-4);border-radius:8px;padding:16px}
+.gd-cl-box h3{margin:0 0 10px;font-size:15px}
+.gd-cl-box label{display:flex;gap:8px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--g-3);font-size:13.5px;cursor:pointer}
+.gd-cl-box label:last-child{border-bottom:0}
+.gd-cl-box input{margin-top:3px;accent-color:var(--navy)}
+.gd-cl-box input:checked+span{color:var(--g-9);text-decoration:line-through}
+.gd-warn{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.gd-witem{background:#fff;border:1px solid var(--g-4);border-radius:8px;padding:14px}
+.gd-witem b{display:block;font-size:14px;margin-bottom:4px;color:var(--bad)}
+.gd-witem p{margin:0;font-size:13px;color:var(--g-11);line-height:1.55}
+/* 어르신 눈높이: 큰 글자·넓은 카드·그림 설명 */
+#t7 .sec-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+#t7 .sec-head h1{font-size:26px}
+#t7 .sec-head p{font-size:16px}
+#t7 .gd-sec h2{font-size:20px;margin:0 0 12px}
+#t7 .gd-steps{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+#t7 .gd-step{padding:16px;gap:8px}
+#t7 .gd-step b{font-size:16.5px}
+#t7 .gd-step p{font-size:15px;line-height:1.7}
+#t7 .gd-cl-box h3{font-size:17px}
+#t7 .gd-cl-box label{font-size:15.5px;padding:10px 0;gap:10px}
+#t7 .gd-cl-box input{width:18px;height:18px;flex:none}
+#t7 .gd-witem{padding:16px}
+#t7 .gd-witem b{font-size:16px;margin-bottom:6px}
+#t7 .gd-witem p{font-size:15px;line-height:1.7}
+#t7 .gd-note,#t7 .gd-tbl,#t7 .gd-links{font-size:15px}
+.gd-illus{height:76px;background:var(--g-2);border:1px solid var(--g-4);border-radius:6px;display:flex;align-items:center;justify-content:center;color:var(--navy)}
+.gd-illus svg{width:100%;height:64px;max-width:180px}
+.gd-whead{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.gd-wico{width:38px;height:38px;border-radius:6px;background:#fef2f2;border:1px solid #fecaca;color:var(--bad);display:flex;align-items:center;justify-content:center;flex:none}
+.gd-wico svg{width:22px;height:22px}
+.gd-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:8px}
+@media(max-width:860px){.gd-flow{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.gd-flow{grid-template-columns:1fr}}
+.gd-fbox{background:#fff;border:1px solid var(--g-4);border-radius:8px;padding:14px;display:grid;gap:8px;align-content:start}
+.gd-fbox .gd-illus{height:68px;background:#f0f9ff;border-color:#bae6fd}
+.gd-fbox b{font-size:15.5px;color:var(--navy)}
+.gd-fbox p{margin:0;font-size:14.5px;color:var(--g-11);line-height:1.65}
+#t7.gd-big .gd-step b,#t7.gd-big .gd-fbox b,#t7.gd-big .gd-witem b{font-size:19px}
+#t7.gd-big .gd-step p,#t7.gd-big .gd-fbox p,#t7.gd-big .gd-witem p,#t7.gd-big .gd-cl-box label,#t7.gd-big .gd-tbl,#t7.gd-big .gd-links,#t7.gd-big .gd-note{font-size:17.5px}
 /* 2단계: 등록·의뢰·제안 창 */
 fieldset.ckset{border:1px solid var(--g-4);border-radius:8px;padding:10px 14px;margin:0 0 12px}
 fieldset.ckset legend{font-weight:800;font-size:13px;color:var(--navy);padding:0 6px}
@@ -592,6 +644,13 @@ fieldset.disc4 legend{font-weight:800;font-size:14px;color:var(--navy);padding:0
 .gal-arrow .ico{width:22px;height:22px}.tx .th .lock .ico{width:24px;height:24px}
 footer .credit{margin:8px 0 0;font-size:12px;color:var(--g-9)}
 kbd{background:#fff;border:1px solid var(--g-4);border-radius:4px;padding:0 5px;font-size:11px}
+.insp-bar{background:var(--g-2);border:1px solid var(--g-4);border-radius:var(--r-sm);padding:10px 12px;margin:10px 0 12px;font-size:13px;font-variant-numeric:tabular-nums}
+.insp-sec{margin:14px 0 6px;font-size:13px;font-weight:800;color:var(--g-12);border-bottom:1px solid var(--g-4);padding-bottom:4px}
+.insp-row{display:grid;grid-template-columns:minmax(0,1.4fr) 74px 90px minmax(0,1fr);gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--g-3);font-size:13px}
+.insp-row b{font-variant-numeric:tabular-nums;margin-right:4px}
+.insp-row select,.insp-row input{padding:5px 7px;border:1px solid var(--g-4);border-radius:6px;font:inherit;font-size:12.5px;background:#fff;color:var(--g-12);min-width:0}
+.insp-row input[type=number]{font-variant-numeric:tabular-nums;text-align:right}
+@media(max-width:640px){.insp-row{grid-template-columns:1fr 74px 90px}.insp-row input[data-note]{grid-column:1/-1}}
 /* 글자 리듬 (맨 끝에 둬서 위의 개별 값보다 이김): 본문 행간 1.65·자간 -0.02em / 제목 행간 1.25·자간 -0.03em */
 h1,h2,h3,.hero h1,.pd-model,.price,.pd-price .price,.lcard .pr,.lcard .nm,.sell h2,.r-head h2,.sec-title h2,.pd-sec>h2,.member b,.center h3,.dlg-h h2{line-height:1.25;letter-spacing:-0.03em}
 </style>
@@ -782,7 +841,7 @@ h1,h2,h3,.hero h1,.pd-model,.price,.pd-price .price,.lcard .pr,.lcard .nm,.sell 
       <div class="card">
         <h2 data-i18n="t1.sum"></h2>
         <div id="aiSum" aria-live="polite"></div>
-        <button class="btn" type="button" id="sumDemo" style="margin-top:10px"></button>
+        <div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap"><button class="btn" type="button" id="sumDemo"></button><button class="btn" type="button" id="inspOpenBtn" data-i18n="in.open"></button></div>
       </div>
       <div class="card" id="noAcc">
         <h2 data-i18n="t1.noacc"></h2>
@@ -887,12 +946,33 @@ h1,h2,h3,.hero h1,.pd-model,.price,.pd-price .price,.lcard .pr,.lcard .nm,.sell 
 </section>
 
 <section id="t7" role="tabpanel" aria-labelledby="tab-t7" tabindex="-1" hidden>
-  <div class="sec-head"><h1 data-i18n="gd.title"></h1><p class="muted" data-i18n="gd.sub"></p></div>
+  <div class="sec-head"><div><h1 data-i18n="gd.title"></h1><p class="muted" data-i18n="gd.sub"></p></div><button class="btn" type="button" id="gdBigBtn" aria-pressed="false" data-i18n="gd.big"></button></div>
   <div class="gd-grid">
     <button class="gd-card" type="button" data-tab="t2"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><b data-i18n="gd.c1t"></b><small data-i18n="gd.c1d"></small></button>
     <button class="gd-card" type="button" data-tab="t4"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><b data-i18n="gd.c2t"></b><small data-i18n="gd.c2d"></small></button>
     <button class="gd-card" type="button" data-tab="t3"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><b data-i18n="gd.c3t"></b><small data-i18n="gd.c3d"></small></button>
-    <div class="gd-card off" id="gContract"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><b data-i18n="gd.c4t"></b><small data-i18n="gd.c4d"></small></div>
+    <button class="gd-card" type="button" data-dlg="contract" id="gContract"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><b data-i18n="gd.c4t"></b><small data-i18n="gd.c4d"></small></button>
+  </div>
+  <div class="gd-sec">
+    <h2 data-i18n="gd.diagT"></h2>
+    <div class="gd-flow" id="gdDiagram"></div>
+  </div>
+  <div class="gd-sec">
+    <h2 data-i18n="gd.flowT"></h2>
+    <div class="gd-tabs" id="gdRoleTabs" role="tablist">
+      <button type="button" role="tab" data-gdrole="buy" aria-selected="true" data-i18n="gd.roleBuy"></button>
+      <button type="button" role="tab" data-gdrole="sell" aria-selected="false" data-i18n="gd.roleSell"></button>
+    </div>
+    <div class="gd-steps" id="gdSteps"></div>
+  </div>
+  <div class="gd-sec">
+    <h2 data-i18n="gd.chkT"></h2>
+    <p class="gd-note" style="margin:0 0 10px" data-i18n="gd.chkSub"></p>
+    <div class="gd-cl" id="gdCheck"></div>
+  </div>
+  <div class="gd-sec">
+    <h2 data-i18n="gd.warnT"></h2>
+    <div class="gd-warn" id="gdWarn"></div>
   </div>
   <div class="gd-sec"><h2 data-i18n="gd.regT"></h2><div data-i18n-html="gd.reg"></div><p class="gd-note" data-i18n="gd.regNote"></p></div>
   <div class="gd-sec"><h2 data-i18n="gd.linksT"></h2>
@@ -1057,6 +1137,19 @@ h1,h2,h3,.hero h1,.pd-model,.price,.pd-price .price,.lcard .pr,.lcard .nm,.sell 
   <p class="muted" id="admNote"></p>
   <div id="admBody" aria-live="polite"></div>
 </div></dialog>
+<dialog class="dlg" id="inspDlg" aria-labelledby="inspTitle"><div class="dlg-in">
+  <div class="dlg-h"><h2 id="inspTitle"></h2><button class="btn ghost" id="inspClose" type="button" data-i18n="lg.close"></button></div>
+  <p class="muted" id="inspSub"></p>
+  <div class="insp-bar" id="inspLive" aria-live="polite"></div>
+  <form id="inspForm">
+    <div id="inspList"></div>
+    <p class="ferr" id="inspErr" role="alert"></p>
+    <div class="row" style="margin-top:14px">
+      <button class="btn primary" type="submit" id="inspSave" data-i18n="in.save"></button>
+      <button class="btn" type="button" id="inspReset" data-i18n="in.reset"></button>
+    </div>
+  </form>
+</div></dialog>
 <dialog class="dlg" id="bidDlg" aria-labelledby="bidTitle"><div class="dlg-in">
   <div class="dlg-h"><h2 id="bidTitle"></h2><button class="btn ghost" id="bidClose" type="button" data-i18n="lg.close"></button></div>
   <p class="muted" id="bidMeta"></p>
@@ -1064,6 +1157,15 @@ h1,h2,h3,.hero h1,.pd-model,.price,.pd-price .price,.lcard .pr,.lcard .nm,.sell 
   <div id="bidBody" aria-live="polite"></div>
 </div></dialog>
 
+<template id="tpl-contract">
+  <h3>선박(요트·레저보트) 표준 매매계약서 초안</h3>
+  <p><b>[초안 · 법률 검토 전]</b> 실제 계약 시에는 당사자 합의와 법령 요건을 확인해 사용하세요.</p>
+  <p><b>제1조 (목적물 표시)</b> 선종 / 모델명 / 선박번호(HIN) / 전장(ft) / 건조연도 / 계류지 / 엔진 사용시간</p>
+  <p><b>제2조 (매매대금 및 안전거래 지급)</b><br>① 총 매매대금: ₩ ________ 원<br>② 계약금(10%): 계약 체결 후 3영업일 이내 에스크로 계좌 예치<br>③ 잔금(90%): 서류 검증 완료 후 에스크로 예치 · 명의이전 및 72시간 시운전 확인 후 정산 [설계 가정]</p>
+  <p><b>제3조 (판매자 고지 및 하자 담보)</b> 판매자는 침수·좌초·화재·구조 수리·저당·누수 여부를 사실대로 고지하며, 시운전 중 확인된 중대 결함(D등급)은 약관 제7조에 따라 수리·감액·계약 해제로 처리합니다.</p>
+  <p><b>제4조 (명의이전 및 인도)</b> 판매자는 잔금 예치 후 14일 이내에 등록 변경 서류를 인도하며, 법정 기한(20톤 미만 30일 이내 변경등록)을 준수합니다.</p>
+  <p><b>제5조 (분쟁 및 관여 범위)</b> 마린딜러는 안전거래 절차와 검수 기록을 지원하며, 안전거래 밖의 직거래에 대해서는 책임지지 않습니다.</p>
+</template>
 <template id="tpl-terms">
   <h3>제1조 (목적)</h3><p>이 약관은 마린딜러(가칭)가 제공하는 요트·선박 중개, 현장 검수, 안전거래(에스크로) 서비스의 이용 조건을 정합니다.</p>
   <h3>제2조 (회사의 지위)</h3><p>① 회사는 거래를 연결하는 통신판매중개자이며 매매의 당사자가 아닙니다 (「전자상거래 등에서의 소비자보호에 관한 법률」 제20조에 따른 고지). ② 매물 정보와 배의 상태는 판매자가 제공하고, 회사는 확인 절차와 안전거래 연결을 돕습니다. ③ 안전거래(에스크로) 대금은 회사가 아니라 금융위원회에 등록한 결제대금예치업자 또는 은행이 보관합니다 [제휴 전 · 시연]. ④ 회사의 고의 또는 과실로 생긴 손해는 회사가 책임집니다. ⑤ 안전거래 밖에서 한 직거래에는 회사가 관여하지 않습니다. [법률 검토 전]</p>
@@ -1503,7 +1605,7 @@ function renderCards(){
       <div class="tags">${ACTS.filter(a=>a.types.includes(l.type)).map(a=>`<span>${t('act.'+a.k)}</span>`).join('')}</div>
       <div class="meta">${esc(l.yr)} · ${esc(l.ft)}ft${l.hrs!=null?' · '+Number(l.hrs).toLocaleString('en-US')+'h':''}</div>
       <div class="meta port">${PIN}${t('port.'+l.port)}</div>
-      <div class="meta">${t('card.seller')} ${l.user?t('card.me'):esc(l.seller||'-')} (${t('sido.'+SIDO[l.port])})</div>
+      <div class="meta">${t('card.seller')} ${l.mine?t('card.me'):esc(l.seller||(l.server?t('card.member'):'-'))} (${t('sido.'+SIDO[l.port])})</div>
       ${l.blocked?'':`<div class="trust3">${['docs','site','eng'].map((k,i)=>`<span class="${(l.tr||[])[i]?'on':''}">${(l.tr||[])[i]?IC.check:IC.hour}${t('tb.'+k)}</span>`).join('')}</div>`}
       <div class="pr">${fmtMan(l.man)}</div>
       <div class="risk"><i style="background:var(--${l.risk>=70?'bad':l.risk>=40?'warn':'ok'})"></i>${t('card.risk')} ${l.risk}</div></div></button>`).join('')
@@ -1715,8 +1817,14 @@ const INSP_DEMO={ 'H-06':['B','데크 논슬립 패드 일부 마모'], 'H-09':[
   'E-02':['A','냉간 시동 정상'], 'E-04':['C','임펠러 마모 · 냉각 성능 저하 전 교체 권장',12], 'E-08':['B','연료 필터 교체 주기 도래'],
   'E-10':['A','저속·순항·최고 rpm 도달 · 전후진 전환 정상'], 'L-03':['N','계류장 육상전원이 연결되지 않아 확인 못 함'], 'L-11':['B','청수 펌프 작동 소음'] };
 let sumDemoD=false;   /* 시연 단추: "중대 결함이 있었다면?" */
+function loadDemoInsp(){ try{ const s=store.get('md-insp-custom'); return s?JSON.parse(s):null; }catch(_){ return null; } }
 function inspRecord(){
-  const items=KB.filter(k=>/^1절 1-[1-4] /.test(k.ref)).map(k=>{ const no=k.title.split(' ')[0]; const v=INSP_DEMO[no]||['A','']; return {no,name:k.title.slice(no.length+1),g:v[0],note:v[1],cost:v[2]||0}; });
+  const custom=loadDemoInsp();
+  const items=KB.filter(k=>/^1절 1-[1-4] /.test(k.ref)).map(k=>{
+    const no=k.title.split(' ')[0];
+    if(custom&&custom[no]) return {no,name:k.title.slice(no.length+1),g:custom[no].g||'A',note:custom[no].note||'',cost:+custom[no].cost||0};
+    const v=INSP_DEMO[no]||['A','']; return {no,name:k.title.slice(no.length+1),g:v[0],note:v[1],cost:v[2]||0};
+  });
   if(sumDemoD){ const e=items.find(x=>x.no==='E-02'); if(e) Object.assign(e,{g:'D',note:'냉간 시동 불가 (시연용 가정)',cost:0}); }
   return items;
 }
@@ -2122,7 +2230,7 @@ function applyLang(l){
   $('#bidBtn').textContent=bidsDone?t('bid3'):t('b.bid');
   $$('#bids .bid').forEach(b=>{b.firstElementChild.textContent=t(b.dataset.w); b.lastElementChild.textContent=fmtMan(+b.dataset.a);});
   logEmpty();
-  renderHome(); renderEq(); renderRq(); renderT1(); render(); renderTx(); renderCL(); renderNav(); endTour(); say(); paintPoses();
+  renderHome(); renderEq(); renderRq(); renderT1(); render(); renderTx(); renderCL(); renderNav(); renderGuide(); endTour(); say(); paintPoses();
   if(typeof renderAcct==='function') renderAcct();
   try{localStorage.setItem('md-lang',l);}catch(_){}
 }
@@ -2130,7 +2238,7 @@ $$('.lang button').forEach(b=>b.addEventListener('click',()=>applyLang(b.dataset
 
 /* ================= 약관 · 개인정보 · 문의 ================= */
 function openDlg(kind){
-  const d=$('#dlg'); $('#dlgTitle').textContent=t(kind==='terms'?'lg.terms':'lg.privacy');
+  const d=$('#dlg'); $('#dlgTitle').textContent=t('lg.'+kind);
   $('#dlgBody').replaceChildren($('#tpl-'+kind).content.cloneNode(true));
   if(typeof d.showModal==='function') d.showModal(); else d.setAttribute('open','');
   $('#dlgClose').focus();
@@ -2190,7 +2298,7 @@ function addUserListing(r,front){
   front?LIST.unshift(l):LIST.push(l);
   (r.hashes||[]).forEach(h=>userHashes.push({f:'user-'+r.id,label:r.nm,h}));
   if(bad){ const ts=new Date(r.createdAt); const hm=ts.toTimeString().slice(0,5);
-    TX.unshift({id:txid,user:1,nm:r.nm,type:r.type,ft:r.ft,yr:r.yr,man:r.man,score:r.risk,lvl:'bad',photo:{...l.photo},seller:r.status?'내 계정':'내 계정 (시연 등록)',buyer:'-',
+    TX.unshift({id:txid,user:1,nm:r.nm,type:r.type,ft:r.ft,yr:r.yr,man:r.man,score:r.risk,lvl:'bad',photo:{...l.photo},seller:r.status?(r.mine?'내 계정':'회원 매물'):'내 계정 (시연 등록)',buyer:'-',
       sig:r.signals.map(s=>[s.ko,'+'+s.p]),sigEn:r.signals.map(s=>s.en),ev:r.dup?'match':'user',pct:r.dup&&r.dup.pct,dupOf:r.dup?{f:r.dup.f,label:r.dup.label}:null,
       timeline:[`${hm} 매물 등록 (사진 ${r.photoCount}장)`,`${hm} AI 사전 점검 ${r.risk}점 · 노출 자동 중단`]}); }
 }
@@ -2243,10 +2351,10 @@ async function loadUserListings(){ try{ const rows=await DB.all(); rows.sort((a,
 function netState(){ const b=$('#offline'); if(b) b.hidden=navigator.onLine!==false; }
 addEventListener('online',()=>{ netState(); toast(t('net.back')); }); addEventListener('offline',netState); netState();
 
-Object.assign(I18N.ko,{"nav.v":"선박 매물","nav.eq":"설비·기자재","nav.req":"맞춤 의뢰","nav.guide":"거래 가이드","qa.title":"팔고, 구하고","qa.sub":"배도 설비도, 파는 쪽과 구하는 쪽을 똑같이 돕습니다.","qa.vSell":"선박 매도 의뢰","qa.vSellD":"내 배 팔기 · 검수 후 공개","qa.vBuy":"선박 매수 의뢰","qa.vBuyD":"원하는 배 조건 올리기","qa.eSell":"설비·기자재 등록","qa.eSellD":"엔진·무선기·구명설비 팔기","qa.eBuy":"설비·기자재 구하기","qa.eBuyD":"필요한 설비 조건 올리기","vc.label":"선종","vc.all":"전체","vc.leisure":"레저보트·요트","vc.fishing":"어선","vc.charter":"낚시어선","vc.soon":"확장 예정","vc.lockT":"어선·낚시어선은 아직 열지 않았어요","vc.lockB":"어선 매매를 중개하려면 어선중개업 등록(교육 이수, 보증보험, 사무소)이 필요해요. 마린딜러는 등록 요건과 어업허가 이전 절차를 확인한 뒤에 열 계획이에요 [확인 필요]. 지금은 레저보트·요트만 다룹니다.","vc.lockTon":"열리면 이렇게 톤수로 찾을 수 있게 할 거예요.","vc.lockL":"어선 매매는 지금 공공 어선거래시스템에서 할 수 있어요 (새 창)","ton.t1":"2톤 이하","ton.t2":"2~3톤","ton.t3":"3~5톤","ton.t4":"5~10톤","ton.t5":"10~20톤","ton.t6":"20~40톤","ton.t7":"40~80톤","ton.t8":"80톤 이상","f.gMaker":"제조사","tb.docs":"서류·원부","tb.site":"현장 실사","tb.eng":"엔진·선체","card.seller":"판매자","card.me":"내 매물","sido.busan":"부산","sido.incheon":"인천","sido.gyeonggi":"경기","sido.gyeongnam":"경남","stg.listed":"판매 중","stg.inspecting":"검수 중","stg.bidding":"입찰 중","stg.escrow":"안전거래 중","stg.done":"거래 완료","eq.title":"설비·기자재 장터","eq.sub":"배에 다는 장비도 사고팔 수 있어요. 작동 영상이나 사진으로 상태를 확인한 것에만 초록 표시가 붙어요.","eq.sell":"설비 등록하기","eq.buy":"설비 구하기","eq.catLbl":"설비 종류","eq.count":"{{n}}개","eq.virtual":"모든 설비·가격은 시연용 가상입니다","eq.ok":"상태 확인","eq.pending":"확인 대기","eq.domestic":"국산","eqc.all":"전체","eqc.radio":"무선·통신설비","eqc.fishing_gear":"어로·하역설비","eqc.deck_mooring":"조타·계선·양묘설비","eqc.lifesaving":"구명설비","eqc.electrical":"전기설비","eqc.engine_etc":"엔진·기타설비","rq.title":"맞춤 매물 의뢰","rq.sub":"원하는 배나 설비의 조건을 올리면, 딜러와 선주가 맞는 매물을 먼저 제안해요.","rq.new":"의뢰 올리기","rq.s1":"조건 올리기: 선종·길이·예산·지역","rq.s2":"딜러·선주가 매물 제안","rq.s3":"고른 매물은 검수 → 안전거래","rq.tabLbl":"의뢰 종류","rqf.all":"전체","rqf.vessel":"선박","rqf.equipment":"설비","rq.virtual":"아래 의뢰는 시연용 가상 예시입니다","rq.budget":"예산","rq.region":"지역","rq.ago":"{{n}}일 전","rq.offers":"제안 {{n}}건","rq.offer":"매물 제안하기","rqs.open":"제안 받는 중","rqs.matched":"매칭됨","rq.n1":"가족 크루징용으로 처음 사요. 검수 끝난 배만 보고 싶어요.","rq.n2":"주말 낚시용. 엔진 사용시간이 짧은 배를 찾아요.","rq.n3":"구명뗏목 6~8인승, 점검 기한이 남은 것.","gd.title":"거래 가이드","gd.sub":"처음 배를 사고파는 사람이 길을 잃지 않게, 순서와 서류와 공식 창구를 한곳에 모았어요.","gd.back":"거래 가이드로","gd.c1t":"안전거래 4단계","gd.c1d":"돈은 배를 받을 때까지 단계별로 보관해요","gd.c2t":"거래 내비에게 묻기","gd.c2d":"지금 단계에서 뭘 해야 하는지 기준서로 답해요","gd.c3t":"사기 의심 거래 대응","gd.c3d":"AI가 고른 의심 신호와 신고 자료 묶음","gd.c4t":"표준 매매계약서","gd.c4d":"미리보기·인쇄는 다음 단계에서 열어요","gd.regT":"명의 이전 · 등록 (법정 기한)","gd.regNote":"법에 정해진 기한이에요. 출처: 국가법령정보센터 수상레저기구등록법·시행령 제7조, 선박법 제8조 (아래 링크). 마린딜러 안전거래의 명의이전 기한은 우리가 정한 설계 가정이라 이 표와 따로 봐 주세요.","gd.linksT":"공식 창구 바로가기","gd.l1":"국가법령정보센터 · 수상레저기구의 등록 및 검사에 관한 법률","gd.l2":"국가법령정보센터 · 선박법","gd.l3":"경찰청 사이버범죄 신고시스템 (사기 피해는 본인이 신고)","gd.l4":"어선거래시스템 (어선 매매)","gd.noPartner":"마린딜러는 위 기관과 제휴하지 않았어요. 공식 사이트로 이동만 합니다.","qb.label":"빠른 메뉴","qb.search":"매물 검색","qb.contract":"계약서","qb.req":"의뢰하기","soon.form":"등록 양식은 다음 단계(2단계)에서 열어요.","gd.reg":"<table class=\"gd-tbl\"><thead><tr><th>배</th><th>근거 법</th><th>어디에</th><th>기한</th></tr></thead><tbody>\n<tr><td>20톤 미만 요트·모터보트 (동력수상레저기구)</td><td>수상레저기구등록법</td><td>주소지 시장·군수·구청장</td><td>산 날부터 1개월 안에 등록 · 매매 등으로 바뀌면 30일 안에 변경등록 · 개인용은 5년마다 정기검사</td></tr>\n<tr><td>20톤 이상 선박</td><td>선박법</td><td>선적항 관할 지방해양수산청장</td><td>산 날부터 60일 안에 등록</td></tr></tbody></table>"});
-Object.assign(I18N.en,{"nav.v":"Boats","nav.eq":"Equipment","nav.req":"Requests","nav.guide":"Deal guide","qa.title":"Sell or find","qa.sub":"Boats and gear alike: we help sellers and seekers equally.","qa.vSell":"Sell a boat","qa.vSellD":"Listed after inspection","qa.vBuy":"Request a boat","qa.vBuyD":"Post what you are looking for","qa.eSell":"List equipment","qa.eSellD":"Engines, radios, safety gear","qa.eBuy":"Request equipment","qa.eBuyD":"Post the gear you need","vc.label":"Boat class","vc.all":"All","vc.leisure":"Leisure boats & yachts","vc.fishing":"Fishing vessels","vc.charter":"Fishing charter","vc.soon":"Coming later","vc.lockT":"Fishing vessels are not open yet","vc.lockB":"Brokering fishing vessels requires registration as a fishing-vessel broker (training, a surety bond and an office). We will open this only after checking those rules and how fishing licences transfer. For now we handle leisure boats and yachts only.","vc.lockTon":"When it opens, you will be able to search by tonnage like this.","vc.lockL":"Fishing vessels can be traded on the public Fishing Vessel Trading System (new window)","ton.t1":"2 t or less","ton.t2":"2–3 t","ton.t3":"3–5 t","ton.t4":"5–10 t","ton.t5":"10–20 t","ton.t6":"20–40 t","ton.t7":"40–80 t","ton.t8":"80 t or more","f.gMaker":"Builder","tb.docs":"Papers","tb.site":"On-site check","tb.eng":"Engine & hull","card.seller":"Seller","card.me":"My listing","sido.busan":"Busan","sido.incheon":"Incheon","sido.gyeonggi":"Gyeonggi","sido.gyeongnam":"Gyeongnam","stg.listed":"For sale","stg.inspecting":"Inspecting","stg.bidding":"Bidding","stg.escrow":"In escrow","stg.done":"Sold","eq.title":"Equipment market","eq.sub":"Buy and sell gear for your boat. Green tags mean we checked the condition with a working video or photos.","eq.sell":"List equipment","eq.buy":"Request equipment","eq.catLbl":"Equipment type","eq.count":"{{n}} items","eq.virtual":"All items and prices are demo data","eq.ok":"Checked","eq.pending":"Pending","eq.domestic":"Made in Korea","eqc.all":"All","eqc.radio":"Radio & comms","eqc.fishing_gear":"Fishing & handling","eqc.deck_mooring":"Steering, mooring & anchoring","eqc.lifesaving":"Life-saving","eqc.electrical":"Electrical","eqc.engine_etc":"Engines & other","rq.title":"Custom requests","rq.sub":"Post what you need and dealers and owners will offer matching listings first.","rq.new":"Post a request","rq.s1":"Post your terms: type, length, budget, area","rq.s2":"Dealers and owners send offers","rq.s3":"Your pick goes through inspection → escrow","rq.tabLbl":"Request type","rqf.all":"All","rqf.vessel":"Boats","rqf.equipment":"Equipment","rq.virtual":"The requests below are demo examples","rq.budget":"Budget","rq.region":"Area","rq.ago":"{{n}} days ago","rq.offers":"{{n}} offers","rq.offer":"Offer a listing","rqs.open":"Taking offers","rqs.matched":"Matched","rq.n1":"First boat, for family cruising. Inspected boats only, please.","rq.n2":"Weekend fishing. Looking for low engine hours.","rq.n3":"Liferaft for 6–8 people with service time left.","gd.title":"Deal guide","gd.sub":"Steps, papers and official contacts in one place, so first-time buyers and sellers do not get lost.","gd.back":"Back to deal guide","gd.c1t":"4-step escrow","gd.c1d":"Money is held step by step until you get the boat","gd.c2t":"Ask the navigator","gd.c2d":"Answers from our rulebook for your current step","gd.c3t":"Suspicious deals","gd.c3d":"AI warning signs and a ready report kit","gd.c4t":"Standard sales contract","gd.c4d":"Preview and print open in the next stage","gd.regT":"Ownership transfer & registration (legal deadlines)","gd.regNote":"These are legal deadlines. Source: Korean law via the National Law Information Center (links below). The transfer deadline in our escrow is our own design assumption, so read it separately.","gd.linksT":"Official links","gd.l1":"National Law Information Center · Water Leisure Craft Registration and Inspection Act","gd.l2":"National Law Information Center · Ship Act","gd.l3":"Korean National Police cybercrime report site (victims file themselves)","gd.l4":"Fishing Vessel Trading System (fishing vessels)","gd.noPartner":"MarineDealer has no partnership with these organisations. These are links only.","qb.label":"Quick menu","qb.search":"Search","qb.contract":"Contract","qb.req":"Request","soon.form":"The form opens in the next stage (stage 2).","gd.reg":"<table class=\"gd-tbl\"><thead><tr><th>Boat</th><th>Law</th><th>Where</th><th>Deadline</th></tr></thead><tbody>\n<tr><td>Yachts and motorboats under 20 GT (powered water-leisure craft)</td><td>Water Leisure Craft Registration and Inspection Act</td><td>Mayor / county head / district head of your address</td><td>Register within 1 month of purchase · change registration within 30 days after a sale · private craft: periodic inspection every 5 years</td></tr>\n<tr><td>Vessels of 20 GT or more</td><td>Ship Act</td><td>Regional Oceans and Fisheries Office of the port of registry</td><td>Register within 60 days of purchase</td></tr></tbody></table>"});
-Object.assign(I18N.ja,{"nav.v":"船舶物件","nav.eq":"設備・機材","nav.req":"オーダー依頼","nav.guide":"取引ガイド","qa.title":"売る・探す","qa.sub":"船も設備も、売る人と探す人を同じように支えます。","qa.vSell":"船を売る","qa.vSellD":"検査後に公開","qa.vBuy":"船を探す依頼","qa.vBuyD":"希望条件を登録","qa.eSell":"設備を出品","qa.eSellD":"エンジン・無線機・救命設備","qa.eBuy":"設備を探す依頼","qa.eBuyD":"必要な設備の条件を登録","vc.label":"船種","vc.all":"すべて","vc.leisure":"レジャーボート・ヨット","vc.fishing":"漁船","vc.charter":"遊漁船","vc.soon":"今後対応","vc.lockT":"漁船・遊漁船はまだ公開していません","vc.lockB":"漁船の仲介には漁船仲介業の登録(教育修了・保証保険・事務所)が必要です。登録要件と漁業許可の移転手続きを確認してから公開する予定です。現在はレジャーボート・ヨットのみ扱います。","vc.lockTon":"公開後はこのようにトン数で探せるようにします。","vc.lockL":"漁船の売買は公共の漁船取引システムで行えます(新しいウィンドウ)","ton.t1":"2トン以下","ton.t2":"2〜3トン","ton.t3":"3〜5トン","ton.t4":"5〜10トン","ton.t5":"10〜20トン","ton.t6":"20〜40トン","ton.t7":"40〜80トン","ton.t8":"80トン以上","f.gMaker":"メーカー","tb.docs":"書類・原簿","tb.site":"現地確認","tb.eng":"エンジン・船体","card.seller":"売主","card.me":"自分の物件","sido.busan":"釜山","sido.incheon":"仁川","sido.gyeonggi":"京畿","sido.gyeongnam":"慶南","stg.listed":"販売中","stg.inspecting":"検査中","stg.bidding":"入札中","stg.escrow":"安心取引中","stg.done":"取引完了","eq.title":"設備・機材マーケット","eq.sub":"船に付ける機器も売買できます。動作動画や写真で状態を確認したものだけ緑の表示が付きます。","eq.sell":"設備を出品","eq.buy":"設備を探す","eq.catLbl":"設備の種類","eq.count":"{{n}}件","eq.virtual":"設備・価格はすべてデモ用の架空データです","eq.ok":"状態確認済み","eq.pending":"確認待ち","eq.domestic":"韓国製","eqc.all":"すべて","eqc.radio":"無線・通信設備","eqc.fishing_gear":"漁労・荷役設備","eqc.deck_mooring":"操舵・係船・揚錨設備","eqc.lifesaving":"救命設備","eqc.electrical":"電気設備","eqc.engine_etc":"エンジン・その他","rq.title":"オーダー依頼","rq.sub":"欲しい船や設備の条件を登録すると、ディーラーや船主が合う物件を提案します。","rq.new":"依頼を登録","rq.s1":"条件を登録:船種・長さ・予算・地域","rq.s2":"ディーラー・船主が提案","rq.s3":"選んだ物件は検査 → 安心取引","rq.tabLbl":"依頼の種類","rqf.all":"すべて","rqf.vessel":"船舶","rqf.equipment":"設備","rq.virtual":"以下の依頼はデモ用の架空例です","rq.budget":"予算","rq.region":"地域","rq.ago":"{{n}}日前","rq.offers":"提案{{n}}件","rq.offer":"物件を提案","rqs.open":"提案受付中","rqs.matched":"マッチ済み","rq.n1":"家族クルージング用に初めて買います。検査済みの船だけ見たいです。","rq.n2":"週末の釣り用。エンジン使用時間の短い船を探しています。","rq.n3":"救命いかだ6〜8人乗り、点検期限が残っているもの。","gd.title":"取引ガイド","gd.sub":"初めて船を売買する人が迷わないよう、手順・書類・公式窓口を一か所にまとめました。","gd.back":"取引ガイドへ","gd.c1t":"安心取引4段階","gd.c1d":"船を受け取るまで代金を段階的に預かります","gd.c2t":"取引ナビに質問","gd.c2d":"今の段階で何をすべきか基準書で答えます","gd.c3t":"詐欺が疑われる取引","gd.c3d":"AIが選んだ疑わしい兆候と通報資料","gd.c4t":"標準売買契約書","gd.c4d":"プレビュー・印刷は次の段階で公開します","gd.regT":"名義変更・登録(法定期限)","gd.regNote":"法律で定められた期限です。出典:国家法令情報センター(下のリンク)。マリンディーラー安心取引の名義変更期限は私たちの設計上の仮定なので、別に見てください。","gd.linksT":"公式窓口","gd.l1":"国家法令情報センター・水上レジャー機器登録法","gd.l2":"国家法令情報センター・船舶法","gd.l3":"警察庁サイバー犯罪通報システム(被害者本人が通報)","gd.l4":"漁船取引システム(漁船の売買)","gd.noPartner":"マリンディーラーは上記機関と提携していません。公式サイトへのリンクのみです。","qb.label":"クイックメニュー","qb.search":"物件検索","qb.contract":"契約書","qb.req":"依頼する","soon.form":"登録フォームは次の段階(第2段階)で公開します。","gd.reg":"<table class=\"gd-tbl\"><thead><tr><th>船</th><th>根拠法</th><th>届出先</th><th>期限</th></tr></thead><tbody>\n<tr><td>20トン未満のヨット・モーターボート(動力水上レジャー機器)</td><td>水上レジャー機器登録法</td><td>住所地の市長・郡守・区庁長</td><td>購入日から1か月以内に登録・売買などで変わったら30日以内に変更登録・個人用は5年ごとに定期検査</td></tr>\n<tr><td>20トン以上の船舶</td><td>船舶法</td><td>船籍港を管轄する地方海洋水産庁長</td><td>購入日から60日以内に登録</td></tr></tbody></table>"});
-Object.assign(I18N.zh,{"nav.v":"船只","nav.eq":"设备·器材","nav.req":"定制求购","nav.guide":"交易指南","qa.title":"出售与求购","qa.sub":"无论船只还是设备,卖方和买方我们同样支持。","qa.vSell":"出售船只","qa.vSellD":"检验后上架","qa.vBuy":"求购船只","qa.vBuyD":"发布想要的条件","qa.eSell":"出售设备","qa.eSellD":"发动机·无线电·救生设备","qa.eBuy":"求购设备","qa.eBuyD":"发布需要的设备条件","vc.label":"船型","vc.all":"全部","vc.leisure":"休闲船·游艇","vc.fishing":"渔船","vc.charter":"游钓船","vc.soon":"即将开放","vc.lockT":"渔船·游钓船尚未开放","vc.lockB":"中介渔船买卖需要登记为渔船中介业(完成培训、保证保险、办公室)。我们将在确认登记要件和渔业许可转让程序后开放。目前只处理休闲船和游艇。","vc.lockTon":"开放后可以像这样按吨位查找。","vc.lockL":"渔船买卖可在公共渔船交易系统进行(新窗口)","ton.t1":"2吨以下","ton.t2":"2~3吨","ton.t3":"3~5吨","ton.t4":"5~10吨","ton.t5":"10~20吨","ton.t6":"20~40吨","ton.t7":"40~80吨","ton.t8":"80吨以上","f.gMaker":"制造商","tb.docs":"文件·登记簿","tb.site":"现场核查","tb.eng":"发动机·船体","card.seller":"卖家","card.me":"我的船","sido.busan":"釜山","sido.incheon":"仁川","sido.gyeonggi":"京畿","sido.gyeongnam":"庆南","stg.listed":"在售","stg.inspecting":"检验中","stg.bidding":"竞价中","stg.escrow":"托管交易中","stg.done":"已成交","eq.title":"设备·器材市场","eq.sub":"船上设备也可以买卖。只有通过运行视频或照片确认状态的设备才有绿色标记。","eq.sell":"出售设备","eq.buy":"求购设备","eq.catLbl":"设备类别","eq.count":"{{n}}件","eq.virtual":"所有设备和价格均为演示用虚拟数据","eq.ok":"已确认状态","eq.pending":"待确认","eq.domestic":"韩国产","eqc.all":"全部","eqc.radio":"无线·通信设备","eqc.fishing_gear":"捕捞·装卸设备","eqc.deck_mooring":"操舵·系泊·锚设备","eqc.lifesaving":"救生设备","eqc.electrical":"电气设备","eqc.engine_etc":"发动机·其他","rq.title":"定制求购","rq.sub":"发布想要的船或设备条件,经销商和船东会先推荐合适的物件。","rq.new":"发布求购","rq.s1":"发布条件:船型·长度·预算·地区","rq.s2":"经销商·船东推荐物件","rq.s3":"选中的物件 → 检验 → 托管交易","rq.tabLbl":"求购类别","rqf.all":"全部","rqf.vessel":"船只","rqf.equipment":"设备","rq.virtual":"以下求购为演示用虚拟示例","rq.budget":"预算","rq.region":"地区","rq.ago":"{{n}}天前","rq.offers":"推荐{{n}}件","rq.offer":"推荐物件","rqs.open":"接受推荐中","rqs.matched":"已匹配","rq.n1":"第一次买船,用于家庭巡航。只看检验完成的船。","rq.n2":"周末钓鱼用。找发动机时数少的船。","rq.n3":"6~8人救生筏,检验期限未到期。","gd.title":"交易指南","gd.sub":"把流程、文件和官方窗口集中在一处,让第一次买卖船只的人不迷路。","gd.back":"返回交易指南","gd.c1t":"托管交易4步","gd.c1d":"在您收到船之前分阶段保管款项","gd.c2t":"问交易导航","gd.c2d":"根据标准书回答当前阶段该做什么","gd.c3t":"可疑交易应对","gd.c3d":"AI筛选的可疑信号和举报材料","gd.c4t":"标准买卖合同","gd.c4d":"预览·打印将在下一阶段开放","gd.regT":"过户·登记(法定期限)","gd.regNote":"以上为法定期限。出处:国家法令信息中心(下方链接)。MarineDealer托管交易中的过户期限是我们的设计假设,请分开看待。","gd.linksT":"官方窗口","gd.l1":"国家法令信息中心·水上休闲器具登记及检验法","gd.l2":"国家法令信息中心·船舶法","gd.l3":"韩国警察厅网络犯罪举报系统(由受害人本人举报)","gd.l4":"渔船交易系统(渔船买卖)","gd.noPartner":"MarineDealer与上述机构没有合作关系,仅提供官方网站链接。","qb.label":"快捷菜单","qb.search":"搜索","qb.contract":"合同","qb.req":"求购","soon.form":"登记表将在下一阶段(第2阶段)开放。","gd.reg":"<table class=\"gd-tbl\"><thead><tr><th>船</th><th>依据法律</th><th>办理机关</th><th>期限</th></tr></thead><tbody>\n<tr><td>20吨以下游艇·摩托艇(动力水上休闲器具)</td><td>水上休闲器具登记法</td><td>住所地市长·郡守·区厅长</td><td>购买之日起1个月内登记·因买卖等变更时30日内变更登记·个人用每5年定期检验</td></tr>\n<tr><td>20吨以上船舶</td><td>船舶法</td><td>船籍港管辖地方海洋水产厅长</td><td>购买之日起60日内登记</td></tr></tbody></table>"});
+Object.assign(I18N.ko,{"nav.v":"선박 매물","nav.eq":"설비·기자재","nav.req":"맞춤 의뢰","nav.guide":"거래 가이드","qa.title":"팔고, 구하고","qa.sub":"배도 설비도, 파는 쪽과 구하는 쪽을 똑같이 돕습니다.","qa.vSell":"선박 매도 의뢰","qa.vSellD":"내 배 팔기 · 검수 후 공개","qa.vBuy":"선박 매수 의뢰","qa.vBuyD":"원하는 배 조건 올리기","qa.eSell":"설비·기자재 등록","qa.eSellD":"엔진·무선기·구명설비 팔기","qa.eBuy":"설비·기자재 구하기","qa.eBuyD":"필요한 설비 조건 올리기","vc.label":"선종","vc.all":"전체","vc.leisure":"레저보트·요트","vc.fishing":"어선","vc.charter":"낚시어선","vc.soon":"확장 예정","vc.lockT":"어선·낚시어선은 아직 열지 않았어요","vc.lockB":"어선 매매를 중개하려면 어선중개업 등록(교육 이수, 보증보험, 사무소)이 필요해요. 마린딜러는 등록 요건과 어업허가 이전 절차를 확인한 뒤에 열 계획이에요 [확인 필요]. 지금은 레저보트·요트만 다룹니다.","vc.lockTon":"열리면 이렇게 톤수로 찾을 수 있게 할 거예요.","vc.lockL":"어선 매매는 지금 공공 어선거래시스템에서 할 수 있어요 (새 창)","ton.t1":"2톤 이하","ton.t2":"2~3톤","ton.t3":"3~5톤","ton.t4":"5~10톤","ton.t5":"10~20톤","ton.t6":"20~40톤","ton.t7":"40~80톤","ton.t8":"80톤 이상","f.gMaker":"제조사","tb.docs":"서류·원부","tb.site":"현장 실사","tb.eng":"엔진·선체","card.seller":"판매자","card.me":"내 매물","card.member":"회원","sido.busan":"부산","sido.incheon":"인천","sido.gyeonggi":"경기","sido.gyeongnam":"경남","stg.listed":"판매 중","stg.inspecting":"검수 중","stg.bidding":"입찰 중","stg.escrow":"안전거래 중","stg.done":"거래 완료","eq.title":"설비·기자재 장터","eq.sub":"배에 다는 장비도 사고팔 수 있어요. 작동 영상이나 사진으로 상태를 확인한 것에만 초록 표시가 붙어요.","eq.sell":"설비 등록하기","eq.buy":"설비 구하기","eq.catLbl":"설비 종류","eq.count":"{{n}}개","eq.virtual":"모든 설비·가격은 시연용 가상입니다","eq.ok":"상태 확인","eq.pending":"확인 대기","eq.domestic":"국산","eqc.all":"전체","eqc.radio":"무선·통신설비","eqc.fishing_gear":"어로·하역설비","eqc.deck_mooring":"조타·계선·양묘설비","eqc.lifesaving":"구명설비","eqc.electrical":"전기설비","eqc.engine_etc":"엔진·기타설비","rq.title":"맞춤 매물 의뢰","rq.sub":"원하는 배나 설비의 조건을 올리면, 딜러와 선주가 맞는 매물을 먼저 제안해요.","rq.new":"의뢰 올리기","rq.s1":"조건 올리기: 선종·길이·예산·지역","rq.s2":"딜러·선주가 매물 제안","rq.s3":"고른 매물은 검수 → 안전거래","rq.tabLbl":"의뢰 종류","rqf.all":"전체","rqf.vessel":"선박","rqf.equipment":"설비","rq.virtual":"아래 의뢰는 시연용 가상 예시입니다","rq.budget":"예산","rq.region":"지역","rq.ago":"{{n}}일 전","rq.offers":"제안 {{n}}건","rq.offer":"매물 제안하기","rqs.open":"제안 받는 중","rqs.matched":"매칭됨","rq.n1":"가족 크루징용으로 처음 사요. 검수 끝난 배만 보고 싶어요.","rq.n2":"주말 낚시용. 엔진 사용시간이 짧은 배를 찾아요.","rq.n3":"구명뗏목 6~8인승, 점검 기한이 남은 것.","gd.title":"거래 가이드","gd.sub":"처음 배를 사고파는 사람이 길을 잃지 않게, 순서와 서류와 공식 창구를 한곳에 모았어요.","gd.back":"거래 가이드로","gd.c1t":"안전거래 4단계","gd.c1d":"돈은 배를 받을 때까지 단계별로 보관해요","gd.c2t":"거래 내비에게 묻기","gd.c2d":"지금 단계에서 뭘 해야 하는지 기준서로 답해요","gd.c3t":"사기 의심 거래 대응","gd.c3d":"AI가 고른 의심 신호와 신고 자료 묶음","gd.c4t":"표준 매매계약서","gd.c4d":"미리보기·인쇄는 다음 단계에서 열어요","gd.regT":"명의 이전 · 등록 (법정 기한)","gd.regNote":"법에 정해진 기한이에요. 출처: 국가법령정보센터 수상레저기구등록법·시행령 제7조, 선박법 제8조 (아래 링크). 마린딜러 안전거래의 명의이전 기한은 우리가 정한 설계 가정이라 이 표와 따로 봐 주세요.","gd.linksT":"공식 창구 바로가기","gd.l1":"국가법령정보센터 · 수상레저기구의 등록 및 검사에 관한 법률","gd.l2":"국가법령정보센터 · 선박법","gd.l3":"경찰청 사이버범죄 신고시스템 (사기 피해는 본인이 신고)","gd.l4":"어선거래시스템 (어선 매매)","gd.noPartner":"마린딜러는 위 기관과 제휴하지 않았어요. 공식 사이트로 이동만 합니다.","qb.label":"빠른 메뉴","qb.search":"매물 검색","qb.contract":"계약서","qb.req":"의뢰하기","soon.form":"등록 양식은 다음 단계(2단계)에서 열어요.","gd.reg":"<table class=\"gd-tbl\"><thead><tr><th>배</th><th>근거 법</th><th>어디에</th><th>기한</th></tr></thead><tbody>\n<tr><td>20톤 미만 요트·모터보트 (동력수상레저기구)</td><td>수상레저기구등록법</td><td>주소지 시장·군수·구청장</td><td>산 날부터 1개월 안에 등록 · 매매 등으로 바뀌면 30일 안에 변경등록 · 개인용은 5년마다 정기검사</td></tr>\n<tr><td>20톤 이상 선박</td><td>선박법</td><td>선적항 관할 지방해양수산청장</td><td>산 날부터 60일 안에 등록</td></tr></tbody></table>"});
+Object.assign(I18N.en,{"nav.v":"Boats","nav.eq":"Equipment","nav.req":"Requests","nav.guide":"Deal guide","qa.title":"Sell or find","qa.sub":"Boats and gear alike: we help sellers and seekers equally.","qa.vSell":"Sell a boat","qa.vSellD":"Listed after inspection","qa.vBuy":"Request a boat","qa.vBuyD":"Post what you are looking for","qa.eSell":"List equipment","qa.eSellD":"Engines, radios, safety gear","qa.eBuy":"Request equipment","qa.eBuyD":"Post the gear you need","vc.label":"Boat class","vc.all":"All","vc.leisure":"Leisure boats & yachts","vc.fishing":"Fishing vessels","vc.charter":"Fishing charter","vc.soon":"Coming later","vc.lockT":"Fishing vessels are not open yet","vc.lockB":"Brokering fishing vessels requires registration as a fishing-vessel broker (training, a surety bond and an office). We will open this only after checking those rules and how fishing licences transfer. For now we handle leisure boats and yachts only.","vc.lockTon":"When it opens, you will be able to search by tonnage like this.","vc.lockL":"Fishing vessels can be traded on the public Fishing Vessel Trading System (new window)","ton.t1":"2 t or less","ton.t2":"2–3 t","ton.t3":"3–5 t","ton.t4":"5–10 t","ton.t5":"10–20 t","ton.t6":"20–40 t","ton.t7":"40–80 t","ton.t8":"80 t or more","f.gMaker":"Builder","tb.docs":"Papers","tb.site":"On-site check","tb.eng":"Engine & hull","card.seller":"Seller","card.me":"My listing","card.member":"Member","sido.busan":"Busan","sido.incheon":"Incheon","sido.gyeonggi":"Gyeonggi","sido.gyeongnam":"Gyeongnam","stg.listed":"For sale","stg.inspecting":"Inspecting","stg.bidding":"Bidding","stg.escrow":"In escrow","stg.done":"Sold","eq.title":"Equipment market","eq.sub":"Buy and sell gear for your boat. Green tags mean we checked the condition with a working video or photos.","eq.sell":"List equipment","eq.buy":"Request equipment","eq.catLbl":"Equipment type","eq.count":"{{n}} items","eq.virtual":"All items and prices are demo data","eq.ok":"Checked","eq.pending":"Pending","eq.domestic":"Made in Korea","eqc.all":"All","eqc.radio":"Radio & comms","eqc.fishing_gear":"Fishing & handling","eqc.deck_mooring":"Steering, mooring & anchoring","eqc.lifesaving":"Life-saving","eqc.electrical":"Electrical","eqc.engine_etc":"Engines & other","rq.title":"Custom requests","rq.sub":"Post what you need and dealers and owners will offer matching listings first.","rq.new":"Post a request","rq.s1":"Post your terms: type, length, budget, area","rq.s2":"Dealers and owners send offers","rq.s3":"Your pick goes through inspection → escrow","rq.tabLbl":"Request type","rqf.all":"All","rqf.vessel":"Boats","rqf.equipment":"Equipment","rq.virtual":"The requests below are demo examples","rq.budget":"Budget","rq.region":"Area","rq.ago":"{{n}} days ago","rq.offers":"{{n}} offers","rq.offer":"Offer a listing","rqs.open":"Taking offers","rqs.matched":"Matched","rq.n1":"First boat, for family cruising. Inspected boats only, please.","rq.n2":"Weekend fishing. Looking for low engine hours.","rq.n3":"Liferaft for 6–8 people with service time left.","gd.title":"Deal guide","gd.sub":"Steps, papers and official contacts in one place, so first-time buyers and sellers do not get lost.","gd.back":"Back to deal guide","gd.c1t":"4-step escrow","gd.c1d":"Money is held step by step until you get the boat","gd.c2t":"Ask the navigator","gd.c2d":"Answers from our rulebook for your current step","gd.c3t":"Suspicious deals","gd.c3d":"AI warning signs and a ready report kit","gd.c4t":"Standard sales contract","gd.c4d":"Preview and print open in the next stage","gd.regT":"Ownership transfer & registration (legal deadlines)","gd.regNote":"These are legal deadlines. Source: Korean law via the National Law Information Center (links below). The transfer deadline in our escrow is our own design assumption, so read it separately.","gd.linksT":"Official links","gd.l1":"National Law Information Center · Water Leisure Craft Registration and Inspection Act","gd.l2":"National Law Information Center · Ship Act","gd.l3":"Korean National Police cybercrime report site (victims file themselves)","gd.l4":"Fishing Vessel Trading System (fishing vessels)","gd.noPartner":"MarineDealer has no partnership with these organisations. These are links only.","qb.label":"Quick menu","qb.search":"Search","qb.contract":"Contract","qb.req":"Request","soon.form":"The form opens in the next stage (stage 2).","gd.reg":"<table class=\"gd-tbl\"><thead><tr><th>Boat</th><th>Law</th><th>Where</th><th>Deadline</th></tr></thead><tbody>\n<tr><td>Yachts and motorboats under 20 GT (powered water-leisure craft)</td><td>Water Leisure Craft Registration and Inspection Act</td><td>Mayor / county head / district head of your address</td><td>Register within 1 month of purchase · change registration within 30 days after a sale · private craft: periodic inspection every 5 years</td></tr>\n<tr><td>Vessels of 20 GT or more</td><td>Ship Act</td><td>Regional Oceans and Fisheries Office of the port of registry</td><td>Register within 60 days of purchase</td></tr></tbody></table>"});
+Object.assign(I18N.ja,{"nav.v":"船舶物件","nav.eq":"設備・機材","nav.req":"オーダー依頼","nav.guide":"取引ガイド","qa.title":"売る・探す","qa.sub":"船も設備も、売る人と探す人を同じように支えます。","qa.vSell":"船を売る","qa.vSellD":"検査後に公開","qa.vBuy":"船を探す依頼","qa.vBuyD":"希望条件を登録","qa.eSell":"設備を出品","qa.eSellD":"エンジン・無線機・救命設備","qa.eBuy":"設備を探す依頼","qa.eBuyD":"必要な設備の条件を登録","vc.label":"船種","vc.all":"すべて","vc.leisure":"レジャーボート・ヨット","vc.fishing":"漁船","vc.charter":"遊漁船","vc.soon":"今後対応","vc.lockT":"漁船・遊漁船はまだ公開していません","vc.lockB":"漁船の仲介には漁船仲介業の登録(教育修了・保証保険・事務所)が必要です。登録要件と漁業許可の移転手続きを確認してから公開する予定です。現在はレジャーボート・ヨットのみ扱います。","vc.lockTon":"公開後はこのようにトン数で探せるようにします。","vc.lockL":"漁船の売買は公共の漁船取引システムで行えます(新しいウィンドウ)","ton.t1":"2トン以下","ton.t2":"2〜3トン","ton.t3":"3〜5トン","ton.t4":"5〜10トン","ton.t5":"10〜20トン","ton.t6":"20〜40トン","ton.t7":"40〜80トン","ton.t8":"80トン以上","f.gMaker":"メーカー","tb.docs":"書類・原簿","tb.site":"現地確認","tb.eng":"エンジン・船体","card.seller":"売主","card.me":"自分の物件","card.member":"会員","sido.busan":"釜山","sido.incheon":"仁川","sido.gyeonggi":"京畿","sido.gyeongnam":"慶南","stg.listed":"販売中","stg.inspecting":"検査中","stg.bidding":"入札中","stg.escrow":"安心取引中","stg.done":"取引完了","eq.title":"設備・機材マーケット","eq.sub":"船に付ける機器も売買できます。動作動画や写真で状態を確認したものだけ緑の表示が付きます。","eq.sell":"設備を出品","eq.buy":"設備を探す","eq.catLbl":"設備の種類","eq.count":"{{n}}件","eq.virtual":"設備・価格はすべてデモ用の架空データです","eq.ok":"状態確認済み","eq.pending":"確認待ち","eq.domestic":"韓国製","eqc.all":"すべて","eqc.radio":"無線・通信設備","eqc.fishing_gear":"漁労・荷役設備","eqc.deck_mooring":"操舵・係船・揚錨設備","eqc.lifesaving":"救命設備","eqc.electrical":"電気設備","eqc.engine_etc":"エンジン・その他","rq.title":"オーダー依頼","rq.sub":"欲しい船や設備の条件を登録すると、ディーラーや船主が合う物件を提案します。","rq.new":"依頼を登録","rq.s1":"条件を登録:船種・長さ・予算・地域","rq.s2":"ディーラー・船主が提案","rq.s3":"選んだ物件は検査 → 安心取引","rq.tabLbl":"依頼の種類","rqf.all":"すべて","rqf.vessel":"船舶","rqf.equipment":"設備","rq.virtual":"以下の依頼はデモ用の架空例です","rq.budget":"予算","rq.region":"地域","rq.ago":"{{n}}日前","rq.offers":"提案{{n}}件","rq.offer":"物件を提案","rqs.open":"提案受付中","rqs.matched":"マッチ済み","rq.n1":"家族クルージング用に初めて買います。検査済みの船だけ見たいです。","rq.n2":"週末の釣り用。エンジン使用時間の短い船を探しています。","rq.n3":"救命いかだ6〜8人乗り、点検期限が残っているもの。","gd.title":"取引ガイド","gd.sub":"初めて船を売買する人が迷わないよう、手順・書類・公式窓口を一か所にまとめました。","gd.back":"取引ガイドへ","gd.c1t":"安心取引4段階","gd.c1d":"船を受け取るまで代金を段階的に預かります","gd.c2t":"取引ナビに質問","gd.c2d":"今の段階で何をすべきか基準書で答えます","gd.c3t":"詐欺が疑われる取引","gd.c3d":"AIが選んだ疑わしい兆候と通報資料","gd.c4t":"標準売買契約書","gd.c4d":"プレビュー・印刷は次の段階で公開します","gd.regT":"名義変更・登録(法定期限)","gd.regNote":"法律で定められた期限です。出典:国家法令情報センター(下のリンク)。マリンディーラー安心取引の名義変更期限は私たちの設計上の仮定なので、別に見てください。","gd.linksT":"公式窓口","gd.l1":"国家法令情報センター・水上レジャー機器登録法","gd.l2":"国家法令情報センター・船舶法","gd.l3":"警察庁サイバー犯罪通報システム(被害者本人が通報)","gd.l4":"漁船取引システム(漁船の売買)","gd.noPartner":"マリンディーラーは上記機関と提携していません。公式サイトへのリンクのみです。","qb.label":"クイックメニュー","qb.search":"物件検索","qb.contract":"契約書","qb.req":"依頼する","soon.form":"登録フォームは次の段階(第2段階)で公開します。","gd.reg":"<table class=\"gd-tbl\"><thead><tr><th>船</th><th>根拠法</th><th>届出先</th><th>期限</th></tr></thead><tbody>\n<tr><td>20トン未満のヨット・モーターボート(動力水上レジャー機器)</td><td>水上レジャー機器登録法</td><td>住所地の市長・郡守・区庁長</td><td>購入日から1か月以内に登録・売買などで変わったら30日以内に変更登録・個人用は5年ごとに定期検査</td></tr>\n<tr><td>20トン以上の船舶</td><td>船舶法</td><td>船籍港を管轄する地方海洋水産庁長</td><td>購入日から60日以内に登録</td></tr></tbody></table>"});
+Object.assign(I18N.zh,{"nav.v":"船只","nav.eq":"设备·器材","nav.req":"定制求购","nav.guide":"交易指南","qa.title":"出售与求购","qa.sub":"无论船只还是设备,卖方和买方我们同样支持。","qa.vSell":"出售船只","qa.vSellD":"检验后上架","qa.vBuy":"求购船只","qa.vBuyD":"发布想要的条件","qa.eSell":"出售设备","qa.eSellD":"发动机·无线电·救生设备","qa.eBuy":"求购设备","qa.eBuyD":"发布需要的设备条件","vc.label":"船型","vc.all":"全部","vc.leisure":"休闲船·游艇","vc.fishing":"渔船","vc.charter":"游钓船","vc.soon":"即将开放","vc.lockT":"渔船·游钓船尚未开放","vc.lockB":"中介渔船买卖需要登记为渔船中介业(完成培训、保证保险、办公室)。我们将在确认登记要件和渔业许可转让程序后开放。目前只处理休闲船和游艇。","vc.lockTon":"开放后可以像这样按吨位查找。","vc.lockL":"渔船买卖可在公共渔船交易系统进行(新窗口)","ton.t1":"2吨以下","ton.t2":"2~3吨","ton.t3":"3~5吨","ton.t4":"5~10吨","ton.t5":"10~20吨","ton.t6":"20~40吨","ton.t7":"40~80吨","ton.t8":"80吨以上","f.gMaker":"制造商","tb.docs":"文件·登记簿","tb.site":"现场核查","tb.eng":"发动机·船体","card.seller":"卖家","card.me":"我的船","card.member":"会员","sido.busan":"釜山","sido.incheon":"仁川","sido.gyeonggi":"京畿","sido.gyeongnam":"庆南","stg.listed":"在售","stg.inspecting":"检验中","stg.bidding":"竞价中","stg.escrow":"托管交易中","stg.done":"已成交","eq.title":"设备·器材市场","eq.sub":"船上设备也可以买卖。只有通过运行视频或照片确认状态的设备才有绿色标记。","eq.sell":"出售设备","eq.buy":"求购设备","eq.catLbl":"设备类别","eq.count":"{{n}}件","eq.virtual":"所有设备和价格均为演示用虚拟数据","eq.ok":"已确认状态","eq.pending":"待确认","eq.domestic":"韩国产","eqc.all":"全部","eqc.radio":"无线·通信设备","eqc.fishing_gear":"捕捞·装卸设备","eqc.deck_mooring":"操舵·系泊·锚设备","eqc.lifesaving":"救生设备","eqc.electrical":"电气设备","eqc.engine_etc":"发动机·其他","rq.title":"定制求购","rq.sub":"发布想要的船或设备条件,经销商和船东会先推荐合适的物件。","rq.new":"发布求购","rq.s1":"发布条件:船型·长度·预算·地区","rq.s2":"经销商·船东推荐物件","rq.s3":"选中的物件 → 检验 → 托管交易","rq.tabLbl":"求购类别","rqf.all":"全部","rqf.vessel":"船只","rqf.equipment":"设备","rq.virtual":"以下求购为演示用虚拟示例","rq.budget":"预算","rq.region":"地区","rq.ago":"{{n}}天前","rq.offers":"推荐{{n}}件","rq.offer":"推荐物件","rqs.open":"接受推荐中","rqs.matched":"已匹配","rq.n1":"第一次买船,用于家庭巡航。只看检验完成的船。","rq.n2":"周末钓鱼用。找发动机时数少的船。","rq.n3":"6~8人救生筏,检验期限未到期。","gd.title":"交易指南","gd.sub":"把流程、文件和官方窗口集中在一处,让第一次买卖船只的人不迷路。","gd.back":"返回交易指南","gd.c1t":"托管交易4步","gd.c1d":"在您收到船之前分阶段保管款项","gd.c2t":"问交易导航","gd.c2d":"根据标准书回答当前阶段该做什么","gd.c3t":"可疑交易应对","gd.c3d":"AI筛选的可疑信号和举报材料","gd.c4t":"标准买卖合同","gd.c4d":"预览·打印将在下一阶段开放","gd.regT":"过户·登记(法定期限)","gd.regNote":"以上为法定期限。出处:国家法令信息中心(下方链接)。MarineDealer托管交易中的过户期限是我们的设计假设,请分开看待。","gd.linksT":"官方窗口","gd.l1":"国家法令信息中心·水上休闲器具登记及检验法","gd.l2":"国家法令信息中心·船舶法","gd.l3":"韩国警察厅网络犯罪举报系统(由受害人本人举报)","gd.l4":"渔船交易系统(渔船买卖)","gd.noPartner":"MarineDealer与上述机构没有合作关系,仅提供官方网站链接。","qb.label":"快捷菜单","qb.search":"搜索","qb.contract":"合同","qb.req":"求购","soon.form":"登记表将在下一阶段(第2阶段)开放。","gd.reg":"<table class=\"gd-tbl\"><thead><tr><th>船</th><th>依据法律</th><th>办理机关</th><th>期限</th></tr></thead><tbody>\n<tr><td>20吨以下游艇·摩托艇(动力水上休闲器具)</td><td>水上休闲器具登记法</td><td>住所地市长·郡守·区厅长</td><td>购买之日起1个月内登记·因买卖等变更时30日内变更登记·个人用每5年定期检验</td></tr>\n<tr><td>20吨以上船舶</td><td>船舶法</td><td>船籍港管辖地方海洋水产厅长</td><td>购买之日起60日内登记</td></tr></tbody></table>"});
 Object.assign(I18N.ko,{"rq.today":"오늘","ef.title":"설비·기자재 등록","ef.cat":"종류","ef.cond":"상태","ef.c.used":"중고","ef.c.new":"신품","ef.name":"제품 이름 (예: 고정형 VHF 무선전화기)","ef.maker":"제조사","ef.spec":"규격·설명 (예: 12V, 사용 2년)","ef.price":"판매가 (원)","ef.region":"지역","ef.photos":"사진 (0~6장 · 작동 영상 캡처가 있으면 확인이 빨라요)","ef.agree":"실제 상태와 다르게 적으면 거래가 취소될 수 있음을 확인합니다.","ef.submit":"등록하기 (검수 대기로 올라가요)","ef.e.name":"제품 이름을 적어 주세요.","ef.e.price":"판매가는 1,000원 ~ 10억 원 사이로 적어 주세요.","ef.ok.server":"서버에 등록했어요. 관리자 확인 뒤 공개돼요.","ef.ok.local":"이 기기에 등록했어요 (시연).","eq.mine":"내 설비","eq.minePend":"내 설비 · 공개 전","rf.title":"맞춤 매물 의뢰 올리기","rf.target":"무엇을 구하세요?","rf.types":"원하는 선종 (여러 개 가능)","rf.lenMin":"길이 최소 (ft)","rf.lenMax":"길이 최대 (ft)","rf.budMin":"예산 최소 (만 원)","rf.budMax":"예산 최대 (만 원)","rf.regions":"지역 (5곳까지)","rf.note":"하고 싶은 일·조건 (300자)","rf.any":"상관없음","rf.submit":"의뢰 올리기","rf.e.types":"선종을 하나 이상 골라 주세요.","rf.e.len":"길이는 8~150ft, 최소가 최대보다 작게 적어 주세요.","rf.e.bud":"금액은 1 ~ 9,999,999만 원, 최소가 최대보다 작게 적어 주세요.","rf.e.regions":"지역은 5곳까지 고를 수 있어요.","rf.e.max":"열린 의뢰는 5개까지 올릴 수 있어요.","rf.ok.server":"의뢰를 올렸어요. 제안이 오면 여기서 개수가 늘어나요.","rf.ok.local":"이 기기에 의뢰를 올렸어요 (시연).","rq.mine":"내 의뢰","rq.any":"상관없음","rq.none":"조건에 맞는 의뢰가 없어요.","of.title":"매물 제안하기","of.for":"제안할 의뢰:","of.pick":"제안할 내 매물","of.price":"제안 가격 (만 원, 선택)","of.msg":"한마디 (300자, 선택)","of.warn":"전화번호·계좌번호·메신저 아이디는 적을 수 없어요. 연락과 돈은 마린딜러 안에서만 오가요.","of.submit":"제안 보내기","of.noneV":"제안하려면 먼저 내 배를 등록해야 해요.","of.noneEq":"제안하려면 먼저 내 설비를 등록해야 해요.","of.e.pick":"제안할 매물을 골라 주세요.","of.e.contact":"연락처·계좌·메신저 아이디로 보이는 글이 있어요. 플랫폼 밖 거래로 이어지면 사기 위험이 커서 지워 주세요.","of.e.notLive":"서버 의뢰에는 관리자 검수를 마치고 공개된 매물만 제안할 수 있어요.","of.e.login":"서버에 올라온 의뢰에 제안하려면 로그인해 주세요.","of.e.dup":"이 매물은 이미 이 의뢰에 제안했어요.","of.ok":"제안을 보냈어요. 의뢰한 분이 고르면 검수·안전거래로 이어져요.","sido.ulsan":"울산","sido.gyeongbuk":"경북","sido.jeonnam":"전남","sido.jeju":"제주"});
 Object.assign(I18N.en,{"rq.today":"today","ef.title":"List equipment","ef.cat":"Type","ef.cond":"Condition","ef.c.used":"Used","ef.c.new":"New","ef.name":"Product name (e.g. fixed-mount VHF radio)","ef.maker":"Maker","ef.spec":"Spec / notes (e.g. 12V, 2 years used)","ef.price":"Price (KRW)","ef.region":"Area","ef.photos":"Photos (0–6 · a frame from a working video speeds up checks)","ef.agree":"I understand the deal can be cancelled if the description is not accurate.","ef.submit":"List it (goes to review first)","ef.e.name":"Please enter a product name.","ef.e.price":"Price must be between ₩1,000 and ₩1 billion.","ef.ok.server":"Saved to the server. It goes public after admin review.","ef.ok.local":"Saved on this device (demo).","eq.mine":"My item","eq.minePend":"My item · not public yet","rf.title":"Post a custom request","rf.target":"What are you looking for?","rf.types":"Boat types (pick any)","rf.lenMin":"Min length (ft)","rf.lenMax":"Max length (ft)","rf.budMin":"Min budget (₩10k)","rf.budMax":"Max budget (₩10k)","rf.regions":"Areas (up to 5)","rf.note":"What you want to do / conditions (300 chars)","rf.any":"Any","rf.submit":"Post request","rf.e.types":"Pick at least one boat type.","rf.e.len":"Length must be 8–150 ft, with min below max.","rf.e.bud":"Amount must be 1–9,999,999 (₩10k), with min below max.","rf.e.regions":"You can pick up to 5 areas.","rf.e.max":"You can have up to 5 open requests.","rf.ok.server":"Request posted. The offer count goes up here as offers arrive.","rf.ok.local":"Request saved on this device (demo).","rq.mine":"My request","rq.any":"Any","rq.none":"No requests match.","of.title":"Offer a listing","of.for":"Request:","of.pick":"Which of my listings","of.price":"Offer price (₩10k, optional)","of.msg":"Message (300 chars, optional)","of.warn":"Phone numbers, bank accounts and messenger IDs are not allowed. Contact and money stay inside MarineDealer.","of.submit":"Send offer","of.noneV":"List your boat first to make an offer.","of.noneEq":"List your equipment first to make an offer.","of.e.pick":"Pick a listing to offer.","of.e.contact":"This looks like a phone number, bank account or messenger ID. Off-platform deals carry high fraud risk, so please remove it.","of.e.notLive":"Only listings that passed admin review can be offered on server requests.","of.e.login":"Please log in to offer on a server request.","of.e.dup":"You already offered this listing on this request.","of.ok":"Offer sent. If chosen, it continues to inspection and escrow.","sido.ulsan":"Ulsan","sido.gyeongbuk":"Gyeongbuk","sido.jeonnam":"Jeonnam","sido.jeju":"Jeju"});
 Object.assign(I18N.ja,{"rq.today":"今日","ef.title":"設備・機材を出品","ef.cat":"種類","ef.cond":"状態","ef.c.used":"中古","ef.c.new":"新品","ef.name":"製品名(例:固定型VHF無線機)","ef.maker":"メーカー","ef.spec":"規格・説明(例:12V、使用2年)","ef.price":"販売価格(ウォン)","ef.region":"地域","ef.photos":"写真(0〜6枚・動作動画のキャプチャがあると確認が早くなります)","ef.agree":"実際の状態と異なる場合、取引が取り消されることがあると確認します。","ef.submit":"出品する(検査待ちで登録)","ef.e.name":"製品名を入力してください。","ef.e.price":"価格は1,000ウォン〜10億ウォンで入力してください。","ef.ok.server":"サーバーに登録しました。管理者の確認後に公開されます。","ef.ok.local":"この端末に登録しました(デモ)。","eq.mine":"自分の設備","eq.minePend":"自分の設備・公開前","rf.title":"オーダー依頼を登録","rf.target":"何を探していますか?","rf.types":"希望の船種(複数可)","rf.lenMin":"長さ最小(ft)","rf.lenMax":"長さ最大(ft)","rf.budMin":"予算最小(万ウォン)","rf.budMax":"予算最大(万ウォン)","rf.regions":"地域(5か所まで)","rf.note":"やりたいこと・条件(300字)","rf.any":"指定なし","rf.submit":"依頼を登録","rf.e.types":"船種を1つ以上選んでください。","rf.e.len":"長さは8〜150ftで、最小は最大より小さくしてください。","rf.e.bud":"金額は1〜9,999,999万ウォンで、最小は最大より小さくしてください。","rf.e.regions":"地域は5か所まで選べます。","rf.e.max":"公開中の依頼は5件までです。","rf.ok.server":"依頼を登録しました。提案が届くと件数が増えます。","rf.ok.local":"この端末に依頼を登録しました(デモ)。","rq.mine":"自分の依頼","rq.any":"指定なし","rq.none":"条件に合う依頼はありません。","of.title":"物件を提案","of.for":"提案する依頼:","of.pick":"提案する自分の物件","of.price":"提案価格(万ウォン・任意)","of.msg":"ひとこと(300字・任意)","of.warn":"電話番号・口座番号・メッセンジャーIDは書けません。連絡とお金はマリンディーラーの中だけでやり取りします。","of.submit":"提案を送る","of.noneV":"提案するには、まず自分の船を登録してください。","of.noneEq":"提案するには、まず自分の設備を登録してください。","of.e.pick":"提案する物件を選んでください。","of.e.contact":"連絡先・口座・メッセンジャーIDと思われる文があります。プラットフォーム外の取引は詐欺の危険が高いので消してください。","of.e.notLive":"サーバーの依頼には、管理者の検査を終えて公開された物件だけ提案できます。","of.e.login":"サーバーの依頼に提案するにはログインしてください。","of.e.dup":"この物件はすでにこの依頼に提案済みです。","of.ok":"提案を送りました。選ばれると検査・安心取引に進みます。","sido.ulsan":"蔚山","sido.gyeongbuk":"慶北","sido.jeonnam":"全南","sido.jeju":"済州"});
@@ -2524,10 +2632,12 @@ async function paintAdmin(){
         <p><b>${esc(t('ad.score'))} ${esc(x.risk_server??'-')}</b> <span class="muted">(${esc(t('ad.client'))} ${esc(x.risk_client)})</span></p>
         ${sig.length?`<ul class="adm-sig">${sig.map(s=>`<li>${esc(LANG==='ko'?s.ko:s.en)} <b>+${esc(s.p)}</b></li>`).join('')}</ul>`:''}
         <p class="${nameDiff?'ferr':'muted'}">${esc(t('ad.owner'))}: ${esc(x.reg_owner??'-')} · ${esc(t('ad.idname'))}: ${esc(x.id_name??'-')}${nameDiff?' · '+esc(t('ad.diff')):''}</p>
-        <div class="row">${btn('approved','primary')}${btn('blocked','danger')}${btn('pending','')}</div>
+        <div class="row">${btn('approved','primary')}${btn('blocked','danger')}${btn('pending','')}<button class="btn" type="button" data-insp="${esc(x.id)}" data-nm="${esc(x.name)}">${esc(t('in.open'))}</button></div>
       </div></article>`; }).join('');
 }
-$('#admBody').addEventListener('click',async e=>{ const b=e.target.closest('[data-adm]'); if(!b) return;
+$('#admBody').addEventListener('click',async e=>{
+  const ib=e.target.closest('[data-insp]'); if(ib){ openInspector(ib.dataset.insp,ib.dataset.nm); return; }
+  const b=e.target.closest('[data-adm]'); if(!b) return;
   const st=b.dataset.adm, id=b.dataset.id; $$('#admBody [data-adm]').forEach(x=>x.disabled=true);
   try{ await SB.rpc('admin_set_status',{p_id:id,p_status:st,p_note:''}); toast(t('ad.ok.'+st));
     const l=LIST.find(x=>x.id===id); if(l){ l.review=st==='pending'; l.blocked=st==='blocked'; renderHome(); } }
@@ -2544,6 +2654,143 @@ Object.assign(I18N.ko,{'ad.btn':'관리자','ad.title':'관리자 검수','ad.no
 Object.assign(I18N.en,{'ad.btn':'Admin','ad.title':'Admin review','ad.note':'Every change to published / hidden / pending is logged on the server. Scores are recalculated by the server (weights are design assumptions).','ad.empty':'No listings to review.','ad.e.load':'Could not load the list. Check that this is an admin account.','ad.e.set':'Could not change it. Please try again shortly.','ad.st.pending':'Pending','ad.st.approved':'Published','ad.st.blocked':'Hidden','ad.to.approved':'Publish','ad.to.blocked':'Hide','ad.to.pending':'Back to pending','ad.ok.approved':'Published. Others can now see and bid on it.','ad.ok.blocked':'Hidden.','ad.ok.pending':'Moved back to pending.','ad.score':'Server score','ad.client':'screen score','ad.owner':'Registered owner','ad.idname':'Verified name','ad.diff':'names differ','ad.bids':'{{n}} bid(s)'});
 Object.assign(I18N.ja,{'ad.btn':'管理者','ad.title':'管理者の検査','ad.note':'公開・非表示・検査待ちへの変更はすべてサーバーに記録されます。点数はサーバーが計算し直した値です(重みは設計上の仮定)。','ad.empty':'検査する物件はありません。','ad.e.load':'一覧を読み込めませんでした。管理者アカウントか確認してください。','ad.e.set':'変更できませんでした。','ad.st.pending':'検査待ち','ad.st.approved':'公開','ad.st.blocked':'非表示','ad.to.approved':'公開する','ad.to.blocked':'非表示にする','ad.to.pending':'検査待ちに戻す','ad.ok.approved':'公開しました。','ad.ok.blocked':'非表示にしました。','ad.ok.pending':'検査待ちに戻しました。','ad.score':'サーバー点数','ad.client':'画面の点数','ad.owner':'登録名義','ad.idname':'本人確認の名前','ad.diff':'名前が違います','ad.bids':'入札 {{n}}件'});
 Object.assign(I18N.zh,{'ad.btn':'管理员','ad.title':'管理员审核','ad.note':'每次改为公开、停止展示或待检验都会记录在服务器上。分数由服务器重新计算(权重为设计假设)。','ad.empty':'没有待审核的船。','ad.e.load':'无法加载列表。请确认是管理员账号。','ad.e.set':'未能更改,请稍后再试。','ad.st.pending':'待检验','ad.st.approved':'已公开','ad.st.blocked':'停止展示','ad.to.approved':'公开','ad.to.blocked':'停止展示','ad.to.pending':'退回待检验','ad.ok.approved':'已公开。','ad.ok.blocked':'已停止展示。','ad.ok.pending':'已退回待检验。','ad.score':'服务器分数','ad.client':'页面分数','ad.owner':'登记名义','ad.idname':'实名','ad.diff':'名字不一致','ad.bids':'出价 {{n}}条'});
+
+/* ===== 3순위: 검수원 41항목 입력 화면 (시연 매물 로컬 저장 + 관리자 서버 저장) ===== */
+let inspTarget=null;
+function inspItemsFromMap(map){
+  return KB.filter(k=>/^1절 1-[1-4] /.test(k.ref)).map(k=>{
+    const no=k.title.split(' ')[0], sec=(k.ref.match(/1-([1-4])/)||[])[1]||'1', cur=map&&map[no];
+    return {no,sec,name:k.title.slice(no.length+1),g:(cur&&(cur.g||cur[0]))||'A',note:(cur&&(cur.note!=null?cur.note:cur[1]))||'',cost:+(cur&&(cur.cost!=null?cur.cost:cur[2]))||0};
+  });
+}
+function readInspForm(){
+  const out={};
+  $$('#inspList .insp-row').forEach(r=>{
+    const no=r.dataset.no, g=r.querySelector('select').value, cost=Math.max(0,parseInt(r.querySelector('input[type=number]').value||'0',10)||0), note=r.querySelector('input[data-note]').value.trim().slice(0,200);
+    if(g!=='A'||note||cost) out[no]={g,note,cost};
+  });
+  return out;
+}
+function paintInspLive(){
+  const s=summarizeInsp(inspItemsFromMap(readInspForm()));
+  $('#inspLive').innerHTML=`<b>${esc(t('gs.one'))}:</b> ${esc(s.line)}<br><span class="muted">A ${s.cnt.A} · B ${s.cnt.B} · C ${s.cnt.C} · D ${s.cnt.D} · ${esc(t('n.na'))} ${s.cnt.N}</span>`;
+}
+function renderInspRows(items){
+  let lastSec='';
+  $('#inspList').innerHTML=items.map(x=>{
+    const hdr=x.sec!==lastSec?(lastSec=x.sec,`<div class="insp-sec">${esc(t('in.s'+x.sec))}</div>`):'';
+    const opts=['A','B','C','D','N'].map(g=>`<option value="${g}" ${x.g===g?'selected':''}>${g==='N'?esc(t('n.na')):g}</option>`).join('');
+    return `${hdr}<div class="insp-row" data-no="${esc(x.no)}">
+      <span><b>${esc(x.no)}</b>${esc(x.name)}</span>
+      <select aria-label="${esc(x.no)} ${esc(t('in.grade'))}">${opts}</select>
+      <input type="number" min="0" max="99999" value="${x.cost||''}" placeholder="${esc(t('in.cost'))}" aria-label="${esc(x.no)} ${esc(t('in.cost'))}">
+      <input type="text" data-note maxlength="200" value="${esc(x.note)}" placeholder="${esc(t('in.note'))}" aria-label="${esc(x.no)} ${esc(t('in.note'))}">
+    </div>`;
+  }).join('');
+  paintInspLive();
+}
+async function openInspector(sid,name){
+  inspTarget=sid?{id:sid,name}:null;
+  $('#inspTitle').textContent=t('in.title')+(name?' · '+name:'');
+  $('#inspSub').textContent=t(sid?'in.subSrv':'in.subDemo');
+  $('#inspErr').textContent='';
+  $('#inspReset').hidden=!!sid;
+  const d=$('#inspDlg'); if(d.showModal) d.showModal(); else d.setAttribute('open','');
+  if(sid){
+    $('#inspList').innerHTML=`<p class="muted">${esc(t('au.busy'))}</p>`;
+    try{ const rep=await SB.rpc('admin_get_inspection',{p_listing:sid}); renderInspRows(inspItemsFromMap(rep)); }
+    catch(_){ renderInspRows(inspItemsFromMap({})); $('#inspErr').textContent=t('in.err'); }
+  }else{
+    renderInspRows(inspItemsFromMap(loadDemoInsp()||INSP_DEMO));
+  }
+}
+$('#inspList').addEventListener('input',paintInspLive);
+$('#inspList').addEventListener('change',paintInspLive);
+$('#inspOpenBtn').addEventListener('click',()=>openInspector(null,'Jeanneau Sun Odyssey 349'));
+$('#inspClose').addEventListener('click',()=>$('#inspDlg').close());
+$('#inspReset').addEventListener('click',()=>{ store.del('md-insp-custom'); sumDemoD=false; renderInspRows(inspItemsFromMap(INSP_DEMO)); renderT1(); toast(t('toast.reset')); });
+$('#inspForm').addEventListener('submit',async e=>{
+  e.preventDefault(); $('#inspErr').textContent='';
+  const rep=readInspForm(), btn=$('#inspSave');
+  if(inspTarget&&inspTarget.id){
+    btn.disabled=true;
+    try{ await SB.rpc('admin_save_inspection',{p_listing:inspTarget.id,p_report:rep,p_note:''}); toast(t('in.ok')); $('#inspDlg').close(); paintAdmin(); }
+    catch(ex){ $('#inspErr').textContent=t('in.err')+' ('+String(ex.message||ex).slice(0,60)+')'; }
+    finally{ btn.disabled=false; }
+  }else{
+    store.set('md-insp-custom',JSON.stringify(rep));
+    sumDemoD=false; renderT1(); toast(t('in.ok')); $('#inspDlg').close();
+  }
+});
+Object.assign(I18N.ko,{'in.open':'41항목 검수 입력','in.title':'현장 검수 41항목 입력','in.subDemo':'항목별 등급(A~D·확인 불가)·예상 수리비(만 원)·메모를 바꾸면 AI 검수 요약이 바로 다시 만들어져요 (이 기기에 저장).','in.subSrv':'서버에 저장하면 서류·현장·기관 배지 상태가 자동 갱신되고 감사 기록에 남아요.','in.save':'검수 결과 저장','in.reset':'기본 시연 값으로','in.grade':'등급','in.cost':'수리비(만)','in.note':'특이사항 메모','in.ok':'검수 결과를 저장했어요.','in.err':'검수 결과를 불러오거나 저장하지 못했어요.','in.s1':'1-1. 선체 · 갑판','in.s2':'1-2. 기관 · 추진','in.s3':'1-3. 전기 · 항해 · 안전','in.s4':'1-4. 서류 · 법정장비'});
+Object.assign(I18N.en,{'in.open':'41-point input','in.title':'41-point inspection input','in.subDemo':'Edit grades (A–D or unchecked), repair estimates (₩10k) and notes to rebuild the AI summary (saved on this device).','in.subSrv':'Saving updates docs, on-site and engine badges on the server and logs an audit entry.','in.save':'Save inspection','in.reset':'Reset to demo','in.grade':'Grade','in.cost':'Est.(₩10k)','in.note':'Inspector note','in.ok':'Inspection saved.','in.err':'Could not load or save the inspection.','in.s1':'1-1. Hull & deck','in.s2':'1-2. Engine & propulsion','in.s3':'1-3. Electrical, nav & safety','in.s4':'1-4. Papers & statutory gear'});
+Object.assign(I18N.ja,{'in.open':'41項目検査入力','in.title':'現地検査41項目入力','in.subDemo':'等級(A〜D・未確認)・見積(万ウォン)・メモを変えるとAI要約が再生成されます(この端末に保存)。','in.subSrv':'サーバーに保存すると書類・現地・機関バッジが更新され履歴に残ります。','in.save':'検査結果を保存','in.reset':'デモ値に戻す','in.grade':'等級','in.cost':'見積(万)','in.note':'特記事項メモ','in.ok':'検査結果を保存しました。','in.err':'検査結果の読込・保存ができませんでした。','in.s1':'1-1. 船体・甲板','in.s2':'1-2. 機関・推進','in.s3':'1-3. 電気・航海・安全','in.s4':'1-4. 書類・法定備品'});
+Object.assign(I18N.zh,{'in.open':'41项检验录入','in.title':'现场检验41项录入','in.subDemo':'修改等级(A~D·未检)、预估费用(万韩元)和备注即可重新生成AI摘要(保存在本机)。','in.subSrv':'保存到服务器后将自动更新文件·现场·机械徽章并写入审计记录。','in.save':'保存检验结果','in.reset':'恢复演示值','in.grade':'等级','in.cost':'估价(万)','in.note':'检验备注','in.ok':'已保存检验结果。','in.err':'无法加载或保存检验结果。','in.s1':'1-1. 船体·甲板','in.s2':'1-2. 机械·推进','in.s3':'1-3. 电气·导航·安全','in.s4':'1-4. 文件·法定装备'});
+
+/* ===== 거래 가이드 강화 (초보자용 역할별 로드맵 · 준비 체크리스트 · 자주 놓치는 5가지) ===== */
+let gdRole='buy';
+const GD_STEPS={
+  buy:[
+    {ko:['예산·계류지 먼저 확인','배 가격 외에 마리나 계류비·정기검사·보험비를 계산하고, 정박할 계류지(선석) 자리가 있는지 먼저 확인하세요.'],en:['Budget & berth first','Check marina berth availability plus mooring, inspection and insurance costs before choosing a boat.'],ja:['予算・係留地を先に確認','船代以外にマリーナ係留費・検査・保険を計算し、空きバースがあるか先に確認します。'],zh:['先确认预算与泊位','除了船价外,请先算好泊位费、年检和保险,并确认是否有空余泊位。']},
+    {ko:['3종 배지·리스크 확인','서류·원부 / 현장 실사 / 엔진·선체 3종 배지와 AI 사전 점검 점수(70점 미만 정상)를 확인하세요.'],en:['Check 3 badges & risk','Look for Papers, On-site and Engine/Hull badges plus a risk score below 70.'],ja:['3種バッジ・リスク確認','書類・現地・機関の3バッジとリスク点数(70未満)を確認します。'],zh:['查看3项徽章与风险分','确认文件、现场、机械三项徽章及低于70分的风险评分。']},
+    {ko:['41항목 검수·시운전','냉간 시동, 선저 물집·충돌 흔적, 아워미터 조작 여부를 확인하세요. 확인 못 한 항목은 정상이 아닙니다.'],en:['41-point check & trial','Verify cold start, hull bottom and engine hours. Unchecked items are never marked OK.'],ja:['41項目検査・試運転','冷間始動・船底・アワーメーターを確認。未確認項目は正常扱いにしません。'],zh:['41项检验与试航','检查冷启动、船底及小时表。无法确认的项目绝不标为正常。']},
+    {ko:['4단계 안전거래 진행','계약금 10% → 잔금 90%·서류 검증 → 14일 내 명의이전·72시간 시운전 순서로 에스크로를 진행하세요.'],en:['4-step safe escrow','Use escrow: 10% deposit → 90% balance & paper check → 14-day title & 72h trial → settlement.'],ja:['4段階安心取引','手付10%→残金90%・書類確認→14日以内名義変更・72時間試運転の順で進めます。'],zh:['分4步走托管交易','按10%定金→90%尾款与核验→14天过户与72小时试航→结算流程进行。']},
+    {ko:['법정 등록·면허 챙기기','20톤 미만은 산 날부터 1개월 내 등록(변경등록 30일), 5마력 초과 시 조종면허가 필요합니다.'],en:['Register & license','Register craft under 20 GT within 1 month (30 days for transfer) and check your operator license.'],ja:['法定登録・免許確認','20トン未満は購入から1か月以内に登録(変更30日)、操縦免許も確認してください。'],zh:['办理登记与驾照','20吨以下需在1个月内登记(变更30天),并确认驾驶执照要求。']}
+  ],
+  sell:[
+    {ko:['원본 서류 먼저 준비','수상레저기구 등록증(선박국적증서), 안전검사증서, 본인 신분증(등록 명의와 일치 필수)을 준비하세요.'],en:['Prepare papers first','Gather registration, inspection certificate and ID (must match the registered owner name).'],ja:['書類を先に準備','登録証・検査証書・本人確認書類(登録名義と一致必須)を用意します。'],zh:['先备齐证件','准备好登记证、检验证书和本人身份证件(须与登记名义一致)。']},
+    {ko:['필수 사진 7부위 촬영','전경·선저·갑판·엔진룸·계기판·선실·등록 서류를 직접 찍어 올리세요. 타 사이트 사진 재사용 시 자동 차단됩니다.'],en:['Shoot 7 required areas','Upload your own photos of hull, deck, engine, helm, cabin & papers. Reused photos are blocked.'],ja:['必須写真7か所撮影','外観・船底・甲板・機関室・計器・船室・書類を撮影。他サイト写真の流用は遮断されます。'],zh:['拍摄7个必拍部位','亲自拍摄外观、船底、甲板、机舱、仪表、船舱和证件,盗用网图将被拦截。']},
+    {ko:['고지 확약 4항목 작성','침수·좌초·화재·구조수리·저당·누수 여부를 사실대로 적으세요. 허위 고지 시 거래가 해제될 수 있습니다.'],en:['Honest 4-item disclosure','Report flooding, grounding, fire, structural repairs or liens truthfully to avoid cancellation.'],ja:['告知4項目を正直に','浸水・座礁・火災・構造修理・抵当の有無を正確に入力してください。'],zh:['如实填写4项告知','如实申报浸水、搁浅、火灾、结构维修或抵押情况,虚假告知可致解约。']},
+    {ko:['현장 검수·역경매 입찰','검수원의 41항목 실사 후 인증 딜러와 매수인의 입찰 조건을 비교해 가장 좋은 조건을 고르세요.'],en:['Inspection & bidding','After the 41-point on-site check, compare dealer and buyer bids and pick the best offer.'],ja:['現地検査・逆競売','41項目検査の後、認定ディーラーと買主の入札を比較して最適な条件を選びます。'],zh:['现场检验与竞价','完成41项现场检验后,对比认证经销商与买家的出价并择优成交。']},
+    {ko:['인도·명의이전·정산','인도 체크리스트 서명과 30일 내 변경등록 서류 인계가 끝나면 수수료를 제외하고 정산됩니다.'],en:['Handover & settlement','After signing the handover checklist and transfer papers, funds settle minus platform fee.'],ja:['引渡・名義変更・精算','引渡チェックリスト署名と名義変更書類の引渡後、手数料を除いて精算されます。'],zh:['交付、过户与结算','签署交付清单并完成变更登记后,扣除手续费即可结算收款。']}
+  ]
+};
+const GD_CHECK={
+  buy:{
+    t:{ko:'구매자 준비 체크리스트',en:'Buyer checklist',ja:'買主チェックリスト',zh:'买家准备清单'},
+    items:[
+      {k:'b1',ko:'계류지(마리나 선석) 확보 또는 육상 보관 장소 확인',en:'Confirmed marina berth or dry-storage spot',ja:'マリーナ係留場所・陸上保管先の確保',zh:'确认码头泊位或陆地存放位置'},
+      {k:'b2',ko:'동력수상레저기구 조종면허(5마력 초과 등) 보유 확인',en:'Checked powered water-leisure operator license',ja:'動力水上レジャー操縦免許の確認',zh:'确认持有水上休闲动力艇驾驶执照'},
+      {k:'b3',ko:'취득세·등록비·보험료·연간 정비비(아연·임펠러 등) 예산 반영',en:'Budgeted tax, registration, insurance & annual upkeep',ja:'登録税・保険・年間整備費を予算に反映',zh:'预算包含税费、登记、保险及年度保养'},
+      {k:'b4',ko:'등록원부상 저당·압류·미납 과태료 없음 확인',en:'Verified no liens, seizures or unpaid fines on register',ja:'登録原簿の抵当・差押えなしを確認',zh:'确认登记簿无抵押、查封或欠缴罚款'}
+    ]
+  },
+  sell:{
+    t:{ko:'판매자 준비 체크리스트',en:'Seller checklist',ja:'売主チェックリスト',zh:'卖家准备清单'},
+    items:[
+      {k:'s1',ko:'선박 등록증·안전검사증서 원본 준비 (유효기간 확인)',en:'Original registration & valid safety inspection certificate',ja:'登録証・有効な安全検査証書の原本準備',zh:'准备登记证与有效安全检验证书原件'},
+      {k:'s2',ko:'등록 명의와 본인인증 이름 일치 확인 (공동명의 시 위임장)',en:'Verified ID matches registered owner (power of attorney if co-owned)',ja:'登録名義と本人確認氏名の一致確認',zh:'确认实名信息与登记船主一致'},
+      {k:'s3',ko:'엔진 정비 이력·부품 교체 영수증 및 아워미터 사진 준비',en:'Engine service records, receipts & hour-meter photo',ja:'エンジン整備履歴・領収書・アワーメーター写真',zh:'准备发动机保养记录、单据及小时表照片'},
+      {k:'s4',ko:'필수 사진 7부위(선저·엔진룸·서류 포함) 직접 촬영',en:'Took all 7 required photos directly (hull, engine, papers)',ja:'必須7か所の写真を直接撮影',zh:'亲自拍摄7个必拍部位照片'}
+    ]
+  }
+};
+const GD_WARN=[
+  {ko:['계류지 없이 배부터 계약','마리나 선석은 대기가 긴 경우가 많습니다. 정박할 곳을 먼저 알아보지 않으면 배를 사고도 띄울 곳이 없습니다.'],en:['Buying before finding a berth','Marina slips often have long waitlists. Always secure mooring before buying.'],ja:['係留場所なしで契約','マリーナは空き待ちが多いです。係留先を先に確保してください。'],zh:['未找好泊位先买船','码头泊位常需排队,买船前务必先落实停泊地点。']},
+  {ko:['메신저로 계약금 먼저 송금 유도','"오늘만 싸게 준다"며 플랫폼 밖 계좌이체를 요구하는 것은 대표적인 사기 신호입니다. 반드시 에스크로로만 결제하세요.'],en:['Off-platform deposit requests','Urgent requests to wire a deposit via messenger are a classic fraud sign. Use escrow only.'],ja:['外部送金の誘導','「今日だけ安い」と外部振込を促すのは詐欺の典型です。必ず安心取引を利用してください。'],zh:['诱导站外先付定金','以"仅限今天"为由要求站外转账是典型诈骗信号,务必走平台托管。']},
+  {ko:['시운전 없이 서류만 보고 계약','사진이 깨끗해도 냉간 시동 불량·열교환기 막힘·선저 삼투압 물집은 직접 타보고 검수해야만 드러납니다.'],en:['Skipping the sea trial','Cold-start faults, clogged heat exchangers and hull blisters only show during an on-site trial.'],ja:['試運転なしの契約','冷間始動不良や船底のブリスターは試運転・現地検査でしか分かりません。'],zh:['不试航直接签约','冷启动故障、热交换器堵塞与船底起泡只有现场检验和试航才能发现。']},
+  {ko:['배 값만 계산하고 유지비 누락','방식 아연, 임펠러, 선저 방오도료, 정기검사, 계류비를 합치면 연간 유지비가 예상보다 큽니다.'],en:['Ignoring annual upkeep','Zinc anodes, impellers, antifouling, periodic inspections and berth fees add up quickly.'],ja:['維持費の見落とし','亜鉛・インペラ・船底塗装・定期検査・係留費を必ず見込んでください。'],zh:['漏算年度保养费','牺牲阳极、叶轮、防污漆、定期检验和泊位费是一笔不小的固定支出。']},
+  {ko:['명의이전 기한(30일/60일) 초과','매매 후 법정 기한 내 변경등록을 하지 않으면 과태료 대상이 됩니다. 안전거래 3단계에서 서류를 바로 챙기세요.'],en:['Missing transfer deadlines','Late ownership registration triggers fines. Complete paperwork promptly in Escrow Step 3.'],ja:['名義変更期限の超過','売買後の法定期間内に変更登録しないと過料の対象になります。'],zh:['错过法定过户期限','买卖后未在法定期限内办理变更登记可能面临罚款,请在托管第3步及时办理。']}
+];
+function renderGuide(){
+  const L=LANG in {ko:1,en:1,ja:1,zh:1}?LANG:'en';
+  $$('#gdRoleTabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.gdrole===gdRole));
+  $('#gdSteps').innerHTML=GD_STEPS[gdRole].map((s,i)=>{ const [t1,d1]=s[L]||s.en;
+    return `<article class="gd-step"><span class="num">${i+1}</span><b>${esc(t1)}</b><p>${esc(d1)}</p></article>`; }).join('');
+  let chk={}; try{ chk=JSON.parse(store.get('md-gd-chk')||'{}'); }catch(_){}
+  $('#gdCheck').innerHTML=['buy','sell'].map(role=>{ const g=GD_CHECK[role];
+    return `<div class="gd-cl-box"><h3>${esc(g.t[L]||g.t.en)}</h3>${g.items.map(it=>`<label><input type="checkbox" data-gdchk="${esc(it.k)}" ${chk[it.k]?'checked':''}><span>${esc(it[L]||it.en)}</span></label>`).join('')}</div>`; }).join('');
+  $('#gdWarn').innerHTML=GD_WARN.map(w=>{ const [t1,d1]=w[L]||w.en;
+    return `<article class="gd-witem"><b>${esc(t1)}</b><p>${esc(d1)}</p></article>`; }).join('');
+}
+$('#gdRoleTabs').addEventListener('click',e=>{ const b=e.target.closest('[data-gdrole]'); if(!b) return; gdRole=b.dataset.gdrole; renderGuide(); });
+$('#gdCheck').addEventListener('change',e=>{ const i=e.target.closest('[data-gdchk]'); if(!i) return;
+  let chk={}; try{ chk=JSON.parse(store.get('md-gd-chk')||'{}'); }catch(_){}
+  chk[i.dataset.gdchk]=i.checked; store.set('md-gd-chk',JSON.stringify(chk)); });
+Object.assign(I18N.ko,{'lg.contract':'표준 매매계약서 초안','gd.c4d':'표준 매매계약서 초안 미리보기','gd.flowT':'처음 거래 순서 (역할별 5단계)','gd.roleBuy':'배를 살 때 (구매자)','gd.roleSell':'배를 팔 때 (판매자)','gd.chkT':'거래 전 준비 체크리스트','gd.chkSub':'체크한 내용은 이 브라우저에 저장돼요.','gd.warnT':'초보자가 자주 놓치는 5가지'});
+Object.assign(I18N.en,{'lg.contract':'Standard sales contract (draft)','gd.c4d':'Preview standard contract draft','gd.flowT':'First-time deal flow (5 steps by role)','gd.roleBuy':'Buying a boat','gd.roleSell':'Selling a boat','gd.chkT':'Pre-deal preparation checklist','gd.chkSub':'Your checks are saved in this browser.','gd.warnT':'5 common first-timer mistakes'});
+Object.assign(I18N.ja,{'lg.contract':'標準売買契約書(案)','gd.c4d':'標準契約書案をプレビュー','gd.flowT':'初めての取引手順(役割別5段階)','gd.roleBuy':'船を買うとき(買主)','gd.roleSell':'船を売るとき(売主)','gd.chkT':'取引前の準備チェックリスト','gd.chkSub':'チェックはこのブラウザに保存されます。','gd.warnT':'初心者がよく見落とす5つの点'});
+Object.assign(I18N.zh,{'lg.contract':'标准买卖合同(草案)','gd.c4d':'预览标准合同草案','gd.flowT':'首次交易流程(按角色5步)','gd.roleBuy':'买船时(买家)','gd.roleSell':'卖船时(卖家)','gd.chkT':'交易前准备清单','gd.chkSub':'勾选状态保存在本浏览器中。','gd.warnT':'新手常忽视的5个问题'});
 
 let saved='ko'; try{saved=localStorage.getItem('md-lang')||'ko';}catch(_){}
 const qLang=new URLSearchParams(location.search).get('lang'); if(qLang) saved=qLang;

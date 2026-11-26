@@ -91,3 +91,27 @@
 - source-map.md (맨 위) → old/source-map-맨위판-2026-11-16.md (`research/source-map.md`와 이름이 같고 내용이 다름. 부전동·어방축제 줄이 있는 쪽. `fieldwork-plan.md`가 읽은 파일)
 - specs/·transcripts/ 폴더는 비어서 없어짐
 - 같은 날 지운 것 (git에 없던 것): 글자가 깨진 빈 폴더 `걄/`(파일 0개), main에 합쳐진 작업 공간 3개와 브랜치(final-notes-a1-b1, worldview-bible, roblox-move-log). worldview-bible·roblox-move-log 폴더는 권한 문제로 다 지워지지 않아 `.claude/worktrees/`에 남음
+
+## 2026-11-23 · 보도자료 교체 (wellness/industry/files/)
+
+파일 내용은 고치지 않고 자리와 이름만 바꿨다 (mv, git에 없던 파일).
+
+- wellness/industry/files/press-1.md → old/industry-press-2026-11-23/press-1-올리브베러-성수점.md (…/press/335, `wellness/industry/summary.md`가 읽은 파일)
+- wellness/industry/files/press-2.md → old/industry-press-2026-11-23/press-2-테크-콘퍼런스.md (…/press/366, `wellness/industry/summary.md`가 읽은 파일)
+- 새 press-1.md = 美 5개점 추가 출점 (…/press/349), 새 press-2.md = 컬러 그라운드 홍대 (…/press/359)
+
+## 2026-11-24 · 주제 전환: 모모스커피 단계 표를 old/로
+
+파일 내용은 고치지 않고 자리와 이름만 바꿨다.
+
+- valuechain/steps.md (모모스커피 단계 표) → old/valuechain-steps-momos-2026-11-24.md
+- 새 valuechain/steps.md = 부산 식당 다국어 메뉴판 AI 단계 표
+
+## 2026-11-24 · 주제 전환: 6~8일차 옛 산출물을 old/로 (태환 요청 "다 다시")
+
+파일 내용은 고치지 않고 자리만 바꿨다 (git mv).
+
+- inventory/ (inventory.csv·scoring.md·scoring.csv·top3.md, 불꽃축제 판) → old/fireworks-local-2026-11-24/inventory/
+- brand/ (persona.md·one-page.md·segments.md·bible/ 등, 불꽃축제 판) → old/fireworks-local-2026-11-24/brand/
+- CLAUDE.md 4절의 "`brand/persona.md` 맨 위 '뺀 것'"은 이제 old/fireworks-local-2026-11-24/brand/persona.md에 있다 (옛 불꽃 글에만 적용)
+- 새 inventory/·brand/·story/ = 부산 식당 다국어 메뉴판 AI 판

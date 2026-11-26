@@ -1,0 +1,5 @@
+- 출처: https://github.com/Leonxlnx/taste-skill
+- 원래 위치: taste/skills/taste-skill
+- 커밋: 6c0b5c7 (2026-11-22)
+- 받은 날: 2026-11-24 · 원본 그대로 복사, 고치지 않음
+- 라이선스: MIT (LICENSE)

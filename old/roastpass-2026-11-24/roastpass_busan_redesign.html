@@ -1,0 +1,1790 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>로스트패스 부산 (RoastPass Busan) — MVP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@500;600&display=swap" rel="stylesheet" />
+<style>
+  /* ==========================================================================
+     로스트패스 부산 (RoastPass Busan) 단일 파일 MVP
+     주의: 모든 예시 수치·단가·날짜·절감액·시세는 임의로 지어낸 예시 데이터입니다.
+     실제 OCR, 관세청 실데이터 연동, 카톡 실제 발송, 외부 서버 배포는 미구현 상태입니다.
+
+     디자인 방향 (2026-11-24 unslop 작업 · unslop by @heydamir, CC BY 4.0)
+     Product   부산 소규모 로스터리가 같은 협력사 생두를 익명으로 모아 한 파레트로 주문하게 돕는 도구
+     Character 꼼꼼한, 장부 같은, 조금 따뜻한
+     World     생두 마대와 나무 파레트, 거래명세서 종이, 로스팅한 원두의 갈색
+     Moments   첫 화면의 파레트 적재도(품목별 마대), 5단계의 아끼는 돈 숫자
+     Signature 큰 숫자와 제목은 세리프(Noto Serif KR), 나머지는 산세리프 + tabular-nums
+     2차 (요청서): 크림·오프화이트 + 에스프레소 브라운, 세리프·산세리프 조화, 모바일 우선
+     ========================================================================== */
+  :root {
+    --bg: #f4efe6;
+    --surface: #fcfaf6;
+    --raised: #ebe3d6;
+    --sunk: #f3ede3;
+    --ink: #2a1d16;
+    --ink-2: #5a4a3f;
+    --ink-3: #75655a;
+    --line: rgba(42, 29, 22, 0.12);
+    --line-strong: rgba(42, 29, 22, 0.26);
+    --accent: #4a2e1f;
+    --accent-hover: #3a2318;
+    --accent-soft: #efe5d9;
+    --ok: #2f5d46;
+    --ok-bg: #e4eee7;
+    --warn-bg: #f8ede3;
+    --warn-line: #ecd2bb;
+    --warn-ink: #84421a;
+    --bean-br: #b5895a;
+    --bean-co: #6c7c47;
+    --bean-et: #8b5a42;
+    --wood: #cdab7e;
+    --wood-dark: #a8855a;
+    --r-ctl: 8px;
+    --r-card: 12px;
+    --r-panel: 16px;
+    --font: "IBM Plex Sans KR", "Pretendard", "Noto Sans KR", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --serif: "Noto Serif KR", "Nanum Myeongjo", Georgia, serif;
+    --mono: var(--font);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    /* 스크립트 안 인라인 스타일이 쓰는 예전 이름 */
+    --ink-muted: var(--ink-2);
+    --font-serif: var(--serif);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 16px/1.6 var(--font);
+    -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  button, input, select { font: inherit; color: inherit; }
+  h1, h2, h3 { font-weight: 600; }
+  .num-tabular { font-variant-numeric: tabular-nums; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+  code { font-family: var(--mono); font-size: 0.92em; overflow-wrap: anywhere; }
+
+  .demo-tag {
+    display: inline-block;
+    margin-left: 4px;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--ink-3);
+  }
+
+  /* 상단 헤더 */
+  .top-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    padding: 12px 32px;
+    background: rgba(244, 239, 230, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .header-inner, .page-wrap { max-width: 1240px; margin: 0 auto; }
+  .header-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .brand-block { display: flex; align-items: center; gap: 12px; }
+  .brand-block > svg { width: 32px; height: 32px; flex: none; }
+  .brand-title { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.2; }
+  .brand-sub { margin-top: 2px; font-size: 13px; color: var(--ink-3); }
+  .mode-tabs { display: flex; gap: 4px; padding: 4px; background: var(--raised); border-radius: var(--r-card); }
+  .mode-tab {
+    min-height: 36px;
+    padding: 8px 16px;
+    border: 0;
+    border-radius: var(--r-ctl);
+    background: transparent;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink-2);
+    cursor: pointer;
+    transition: background-color 0.15s var(--ease), color 0.15s var(--ease);
+  }
+  .mode-tab:hover { color: var(--ink); }
+  .mode-tab.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06); }
+
+  .page-wrap { padding: 0 32px 64px; }
+
+  /* 첫 화면 */
+  .rp-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 48px;
+    align-items: center;
+    padding: 64px 0 56px;
+    border-bottom: 1px solid var(--line);
+  }
+  .rp-hero[hidden] { display: none; }
+  .rp-kicker { margin: 0 0 16px; font-size: 15px; color: var(--ink-2); }
+  .rp-hero h2 {
+    margin: 0 0 20px;
+    font-size: clamp(36px, 4.2vw, 54px);
+    line-height: 1.18;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .rp-intro { margin: 0; max-width: 34rem; font-size: 18px; line-height: 1.7; color: var(--ink-2); }
+  .rp-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 32px; }
+  .rp-hero-actions .btn { width: auto; padding: 12px 20px; }
+  .rp-hero-actions > span { font-size: 14px; color: var(--ink-3); }
+  .rp-local { margin: 24px 0 0; font-size: 14px; color: var(--ink-3); }
+
+  /* 파레트 적재도 */
+  .rp-pallet {
+    margin: 0;
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-panel);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+  }
+  .rp-pallet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+  .rp-pallet-title { margin: 0; font-size: 16px; font-weight: 600; }
+  .rp-pallet-sub { margin: 4px 0 0; font-size: 13px; color: var(--ink-3); }
+  .rp-pallet-fig {
+    font-family: var(--mono);
+    font-size: 36px;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  /* 세리프: 큰 제목과 큰 숫자에만 */
+  .brand-title, .rp-hero h2, .rp-section-heading h2, .screen-title, .rp-pallet-fig, .rp-pool-number, .price-cell.highlight .price-cell-val, .rp-pool-empty {
+    font-family: var(--serif);
+    font-variant-numeric: tabular-nums lining-nums;
+    letter-spacing: -0.01em;
+  }
+  .rp-hero h2 { letter-spacing: -0.025em; }
+  button { touch-action: manipulation; }
+  .rp-pallet-fig small { margin-left: 2px; font-size: 16px; color: var(--ink-3); }
+  .rp-stack { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; padding: 0 12px; }
+  .rp-sack {
+    position: relative;
+    aspect-ratio: 1.3 / 1;
+    border-radius: 12px 12px 6px 6px;
+    background: var(--c);
+    box-shadow: inset 0 -6px 0 rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  }
+  .rp-sack::after {
+    content: "";
+    position: absolute;
+    left: 30%;
+    right: 30%;
+    top: 16%;
+    height: 3px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.4);
+  }
+  .rp-sack.empty { background: transparent; border: 1.5px dashed var(--line-strong); box-shadow: none; }
+  .rp-sack.empty::after { display: none; }
+  .rp-base {
+    height: 16px;
+    margin-top: 4px;
+    border-radius: 4px;
+    background: repeating-linear-gradient(90deg, var(--wood) 0 18%, var(--wood-dark) 18% 20%);
+  }
+  .rp-feet { display: flex; justify-content: space-between; padding: 0 8px; }
+  .rp-feet i { display: block; width: 18%; height: 8px; background: var(--wood-dark); border-radius: 0 0 2px 2px; }
+  .rp-legend { list-style: none; display: grid; gap: 8px; margin: 20px 0 0; padding: 16px 0 0; border-top: 1px solid var(--line); }
+  .rp-legend li { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; align-items: center; gap: 10px; font-size: 14px; }
+  .rp-legend i { width: 12px; height: 12px; border-radius: 3px; background: var(--c); }
+  .rp-legend b { font-family: var(--mono); font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .rp-pallet-note { margin: 12px 0 0; font-size: 13px; color: var(--ink-3); }
+  .rp-pallet-empty { margin: 0 0 8px; font-size: 15px; font-weight: 500; }
+
+  /* 작업 영역 제목 */
+  .rp-section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin: 48px 0 16px; }
+  .rp-section-heading h2 { margin: 0; font-size: 28px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; }
+  .rp-demo-label { font-size: 13px; color: var(--ink-3); }
+
+  .demo-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin-bottom: 24px;
+    padding: 12px 16px;
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-line);
+    border-radius: var(--r-card);
+    font-size: 14px;
+    color: var(--warn-ink);
+  }
+  .demo-banner strong { color: var(--warn-ink); }
+  .demo-banner .btn { width: auto; min-height: 32px; padding: 4px 12px; font-size: 13px; background: var(--surface); border-color: var(--warn-line); color: var(--warn-ink); }
+
+  /* 사장님 화면 */
+  .owner-layout { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: 32px; align-items: start; }
+  @media (min-width: 1100px) {
+    .owner-layout > .side-column { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+    .side-column > .rp-settings-link { grid-column: 1 / -1; }
+  }
+  .rp-settings-link { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+  .rp-settings-link .panel-sub { margin: 0; }
+  .admin-wrap .rp-settings .grid-2 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .phone-column { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+
+  .kakao-preview { padding: 16px 20px; background: var(--raised); border-radius: var(--r-card); }
+  .kakao-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+  .kakao-badge { font-size: 13px; font-weight: 500; color: var(--ink-2); }
+  .kakao-time { font-size: 13px; color: var(--ink-3); }
+  .kakao-msg { margin: 0; font-size: 14px; line-height: 1.6; color: var(--ink); }
+
+  .mobile-screen {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 480px;
+    padding: 32px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-panel);
+    scroll-margin-top: 96px;
+  }
+  .step-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+  .step-label { font-size: 13px; font-weight: 500; color: var(--ink-2); }
+  .step-dots { display: flex; }
+  .step-dot { position: relative; width: 28px; height: 28px; padding: 0; border: 0; background: transparent; cursor: pointer; }
+  .step-dot::before { content: ""; position: absolute; left: 8px; right: 8px; top: 12px; height: 4px; border-radius: 2px; background: #d9d9d1; }
+  .step-dot.done::before { background: #b9a089; }
+  .step-dot.active::before { background: var(--accent); }
+
+  .bean-header-strip { display: flex; align-items: center; gap: 12px; margin-top: 20px !important; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+  .bean-header-strip > svg { flex: none; }
+  .bean-header-strip .muted-note { font-size: 13px; }
+  #step-content { margin-top: 24px !important; }
+
+  .screen-title { margin: 0 0 12px; font-size: 28px; line-height: 1.38; font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; }
+  .screen-desc { margin: 0; max-width: 36rem; font-size: 15px; line-height: 1.7; color: var(--ink-2); }
+
+  /* 입력 */
+  .field-group { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+  .field-label { font-size: 14px; font-weight: 500; }
+  .input-control, .select-control {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-ctl);
+    background: var(--surface);
+    font-size: 16px;
+    transition: border-color 0.15s var(--ease);
+  }
+  .input-control:focus, .select-control:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+  .select-control {
+    appearance: none;
+    padding-right: 36px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1 5 5 5-5' stroke='%234a2e1f' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+  }
+  input[type=file] { font-size: 14px; max-width: 100%; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+
+  .info-box { margin-top: 20px; padding: 16px 20px; background: var(--sunk); border-radius: var(--r-card); }
+  .warn-box { margin-top: 16px; padding: 12px 16px; background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: var(--r-card); font-size: 14px; line-height: 1.7; color: var(--warn-ink); }
+  .muted-note { font-size: 14px; color: var(--ink-2); }
+
+  .progress-track { width: 100%; height: 8px; margin: 12px 0 8px; border-radius: 4px; background: var(--raised); overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--accent); }
+
+  /* 값 비교 */
+  .price-compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }
+  .price-cell { padding: 20px; border: 1px solid var(--line); border-radius: var(--r-card); }
+  .price-cell-label { margin-bottom: 8px; font-size: 13px; color: var(--ink-2); }
+  .price-cell-val { font-family: var(--mono); font-size: 22px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .price-cell.highlight {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .price-cell.highlight .price-cell-label { margin: 0; font-size: 15px; color: #eadfd3; }
+  .price-cell.highlight .price-cell-val { font-size: 36px; color: #fff; }
+  .price-cell.highlight .demo-tag { color: #d6c5b5; }
+
+  /* 버튼 */
+  .btn-stack { display: flex; flex-direction: column; gap: 8px; }
+  .btn {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 16px;
+    border: 1px solid transparent;
+    border-radius: var(--r-ctl);
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.15s var(--ease), border-color 0.15s var(--ease), color 0.15s var(--ease), transform 0.12s var(--ease);
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary, .btn-dark { background: var(--accent); color: #fff; }
+  .btn-primary:hover, .btn-dark:hover { background: var(--accent-hover); }
+  .btn-secondary { background: var(--surface); border-color: var(--line-strong); color: var(--ink); }
+  .btn-secondary:hover { background: var(--sunk); }
+  .btn-ghost { background: transparent; color: var(--ink-2); }
+  .btn-ghost:hover { background: var(--sunk); color: var(--ink); }
+  .btn-small { width: auto; min-height: 36px; padding: 6px 12px; font-size: 14px; }
+
+  /* 오른쪽 열 */
+  .side-column { display: flex; flex-direction: column; gap: 16px; }
+  .rp-pool-card { padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-panel); }
+  .rp-pool-card h2 { margin: 0 0 4px; font-size: 17px; }
+  .rp-pool-sub { margin: 0; font-size: 14px; color: var(--ink-2); }
+  .rp-pool-number { margin: 20px 0 4px; font-family: var(--mono); font-size: 40px; font-weight: 500; line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .rp-pool-number > span { font-size: 18px; color: var(--ink-2); }
+  .rp-pool-number small { font-family: var(--font); font-size: 12px; color: var(--ink-3); }
+  .rp-pool-meta { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--ink-2); }
+  .rp-pool-empty { margin: 20px 0 8px; font-size: 20px; font-weight: 600; }
+  .rp-delivery { display: flex; justify-content: space-between; gap: 8px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; }
+  .rp-delivery strong { font-weight: 500; }
+  .rp-delivery small { font-size: 12px; font-weight: 400; color: var(--ink-3); }
+  .rp-pool-note { margin: 8px 0 0; font-size: 13px; color: var(--ink-3); }
+
+  .panel-card { padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-panel); }
+  .panel-title { margin: 0 0 4px; font-size: 17px; font-weight: 600; }
+  .panel-sub { margin: 0 0 16px; font-size: 14px; line-height: 1.6; color: var(--ink-2); }
+
+  .quick-steps { display: grid; gap: 2px; margin: 0 -8px; }
+  .quick-step-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 40px;
+    padding: 8px;
+    border: 0;
+    border-radius: var(--r-ctl);
+    background: transparent;
+    text-align: left;
+    font-size: 14px;
+    color: var(--ink-2);
+    cursor: pointer;
+    transition: background-color 0.15s var(--ease), color 0.15s var(--ease);
+  }
+  .quick-step-btn:hover { background: var(--sunk); color: var(--ink); }
+  .quick-step-btn.active { background: var(--accent-soft); color: var(--accent); font-weight: 500; }
+  .rp-step-index { width: 20px; font-family: var(--mono); font-size: 12px; color: var(--ink-3); }
+  .quick-step-btn.active .rp-step-index { color: var(--accent); }
+
+  .rp-settings { padding: 0; }
+  .rp-settings summary { display: flex; align-items: center; min-height: 56px; padding: 16px 24px; font-size: 15px; font-weight: 500; cursor: pointer; }
+  .rp-settings-body { padding: 0 24px 24px; border-top: 1px solid var(--line); }
+  .rp-settings-body .panel-title { margin-top: 20px; }
+  .rp-settings .grid-2 { grid-template-columns: 1fr; }
+  .action-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+
+  /* 운영자 화면 */
+  .admin-wrap { display: flex; flex-direction: column; gap: 24px; }
+  .admin-top-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; }
+  .admin-wrap td:nth-child(2), .status-pill, .btn-small { white-space: nowrap; }
+  .rfq-header > div:last-child { text-align: left !important; }
+  .admin-top-grid > .panel-card { min-width: 0; }
+  .table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-card); background: var(--surface); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { padding: 12px 16px; text-align: left; vertical-align: middle; border-bottom: 1px solid var(--line); }
+  th { background: var(--sunk); font-size: 13px; font-weight: 500; color: var(--ink-2); white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+  td.num-tabular { font-family: var(--mono); text-align: right; white-space: nowrap; }
+  .status-pill { display: inline-block; padding: 4px 8px; border-radius: 6px; font-size: 13px; font-weight: 500; white-space: nowrap; }
+  .status-ready { background: var(--ok-bg); color: var(--ok); }
+  .status-waiting { background: var(--warn-bg); color: var(--warn-ink); }
+  .rfq-box { margin-top: 16px; padding: 20px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--r-card); }
+  .rfq-header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+
+  /* 바닥글 */
+  .rp-footer { max-width: 1240px; margin: 0 auto; padding: 40px 32px 56px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-2); }
+  .rp-footer-brand strong { font-family: var(--serif); font-size: 18px; font-weight: 600; color: var(--ink); }
+  .rp-footer-brand p { margin: 8px 0 0; max-width: 32rem; line-height: 1.7; }
+  .rp-todo h2 { margin: 0 0 8px; font-size: 15px; font-weight: 600; color: var(--ink); }
+  .rp-todo ul { list-style: none; margin: 0; padding: 0; }
+  .rp-todo li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .rp-todo li span { color: var(--ink); }
+  .rp-todo small { font-size: 13px; color: var(--ink-3); }
+
+  @media (max-width: 1000px) {
+    .owner-layout { grid-template-columns: minmax(0, 1fr) 280px; }
+    .admin-top-grid { grid-template-columns: 1fr; }
+    .rp-hero { gap: 32px; }
+  }
+
+  @media (max-width: 760px) {
+    .top-header { padding: 12px 16px; }
+    .brand-sub { display: none; }
+    .mode-tab { padding: 8px 12px; font-size: 13px; }
+    .page-wrap { padding: 0 16px 48px; }
+    .rp-hero { grid-template-columns: 1fr; gap: 32px; padding: 40px 0; }
+    .rp-hero h2 { font-size: 34px; }
+    .rp-intro { font-size: 16px; }
+    .rp-pallet { padding: 20px; }
+    .rp-stack { padding: 0 4px; }
+    .rp-section-heading { flex-direction: column; align-items: flex-start; gap: 4px; margin-top: 40px; }
+    .rp-section-heading h2 { font-size: 24px; }
+    .owner-layout { grid-template-columns: 1fr; }
+    .mobile-screen { min-height: 0; padding: 20px; }
+    .screen-title { font-size: 24px; }
+    .price-cell { padding: 16px; }
+    .price-cell-val { font-size: 20px; }
+    .price-cell.highlight .price-cell-val { font-size: 30px; }
+    .rp-settings .grid-2 { grid-template-columns: 1fr 1fr; }
+    .admin-wrap > .panel-card, .admin-top-grid > .panel-card { padding: 16px; }
+    th, td { padding: 10px 12px; }
+    .rp-footer { grid-template-columns: 1fr; gap: 24px; padding: 32px 16px 40px; }
+    .admin-wrap .rp-settings .grid-2 { grid-template-columns: 1fr 1fr; }
+    .rp-settings-link { display: block; }
+    .rp-settings-link .btn { margin-top: 12px; }
+    .screen-desc, .muted-note, .panel-sub, .kakao-msg, .info-box, .warn-box, .rp-pool-sub, .field-label, .rp-todo li span, .rp-footer-brand p, table { font-size: 16px; }
+    .btn { min-height: 52px; }
+    #step-actions {
+      position: sticky;
+      bottom: 0;
+      z-index: 5;
+      margin: 0 -20px -20px;
+      padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      border-radius: 0 0 var(--r-panel) var(--r-panel);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+
+  /* 인쇄: 협력사용 발주서만 */
+  @media print {
+    .top-header, .demo-banner, .no-print, .rp-hero, .rp-section-heading, .rp-footer, .side-column { display: none !important; }
+    body { background: #fff; color: #000; }
+    .page-wrap { padding: 0; max-width: none; }
+    .admin-wrap > .panel-card:first-child, .admin-top-grid > .panel-card:nth-child(2) { display: none !important; }
+    .admin-top-grid { display: block; }
+    .admin-top-grid > .panel-card { border: 0; padding: 0; }
+    .admin-top-grid > .panel-card > .panel-title,
+    .admin-top-grid > .panel-card > .panel-sub,
+    .admin-top-grid > .panel-card > .field-group { display: none; }
+    .rfq-box { border: 1px solid #333; }
+    .table-wrap { overflow: visible; }
+    th, td { font-size: 10px; padding: 8px; }
+    .demo-tag { color: #555; }
+  }
+</style>
+</head>
+<body>
+  <header class="top-header no-print">
+    <div class="header-inner">
+      <div class="brand-block">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#4a2e1f"/>
+          <ellipse cx="16" cy="16" rx="7" ry="10" transform="rotate(-24 16 16)" fill="#ffffff"/>
+          <path d="M12.5 8.5C15.5 13.5 15.5 18.5 19.5 23.5" stroke="#4a2e1f" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <h1 class="brand-title">로스트패스 부산</h1>
+          <div class="brand-sub">부산 로스터리 생두 공동발주</div>
+        </div>
+      </div>
+
+      <nav class="mode-tabs" aria-label="화면 전환">
+        <button type="button" class="mode-tab active" id="tab-owner" onclick="switchMode('owner')">사장님 공간</button>
+        <button type="button" class="mode-tab" id="tab-admin" onclick="switchMode('admin')">운영자 화면 (PC)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <section class="rp-hero no-print" aria-labelledby="rp-heading">
+      <div class="rp-hero-copy">
+        <p class="rp-kicker">부산 소규모 로스터리 생두 공동발주</p>
+        <h2 id="rp-heading">옆 가게와 생두를 모아<br>한 파레트로 주문해요</h2>
+        <p class="rp-intro">거래명세서 한 장으로 다음 주문 시점, 이번 주 묶음이 얼마나 찼는지, 같이 살 때 값을 확인하는 흐름이에요. 참여 가게는 이름 대신 번호로만 보여요. 지금은 예시 데이터로 움직여요.</p>
+        <div class="rp-hero-actions"><button class="btn btn-primary" type="button" onclick="switchMode('owner'); document.getElementById('mobile-screen').scrollIntoView({behavior:'smooth',block:'start'});">내 생두 주문 시작하기</button><span>명세서 확인부터 묶음 참여까지 6단계</span></div>
+        <p class="rp-local">첫 대상은 전포동·영도구 로스터리예요 (계획)</p>
+      </div>
+      <figure class="rp-pallet" aria-labelledby="rp-pallet-title">
+        <div class="rp-pallet-head">
+          <div>
+            <h3 class="rp-pallet-title" id="rp-pallet-title">이번 주 혼적 파레트 <span class="demo-tag">예시</span></h3>
+            <p class="rp-pallet-sub" id="rp-pallet-sub">협력사 1, 기준 1,200kg</p>
+          </div>
+          <div class="rp-pallet-fig" id="rp-pallet-fig"></div>
+        </div>
+        <div class="rp-stack" id="rp-stack" role="img" aria-label="파레트 적재도"></div>
+        <div class="rp-base" aria-hidden="true"></div>
+        <div class="rp-feet" aria-hidden="true"><i></i><i></i><i></i></div>
+        <ul class="rp-legend" id="rp-legend"></ul>
+        <p class="rp-pallet-note">마대 한 칸은 파레트의 5%예요. 기준값은 협력사 확인 전이에요.</p>
+      </figure>
+    </section>
+    <div class="rp-section-heading no-print"><h2 id="workspace-heading">이번 주 생두 주문</h2><span class="rp-demo-label">작동하는 시제품, 예시 데이터</span></div>
+
+    <div class="demo-banner no-print">
+      <div>
+        <strong>안내:</strong> 모든 단가·수량·날짜·절감액·시세는 테스트용 <strong>예시</strong> 값이며 브라우저에만 저장됩니다.
+      </div>
+      <button type="button" class="btn btn-ghost btn-small" onclick="resetDemoData()">예시 데이터 처음으로</button>
+    </div>
+
+    <!-- =====================================================================
+         사장님 화면 (모바일 390x844 기준 + 우측 계산 기준 설정)
+         ===================================================================== -->
+    <section id="owner-view" class="owner-layout">
+      <div class="phone-column">
+        <!-- 화면 맨 위: 카톡 알림 미리보기 카드 -->
+        <aside class="kakao-preview" aria-label="카톡 알림 미리보기">
+          <div class="kakao-top">
+            <span class="kakao-badge">알림 미리보기 · 실제 발송 안 됨</span>
+            <span class="kakao-time">목요일 순회 안내 <span class="demo-tag">예시</span></span>
+          </div>
+          <p class="kakao-msg" id="kakao-preview-text"></p>
+        </aside>
+
+        <!-- 모바일 6단계 화면 -->
+        <div class="mobile-screen" id="mobile-screen">
+          <div>
+            <div class="step-bar no-print">
+              <span class="step-label" id="step-indicator">1 / 6 · 시작</span>
+              <div class="step-dots" id="step-dots"></div>
+            </div>
+
+            <div class="bean-header-strip" style="margin-top: 12px;">
+              <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <circle cx="18" cy="18" r="17" fill="#FCF9F5" stroke="#DDD2C4"/>
+                <ellipse cx="15" cy="19" rx="5.5" ry="7.5" transform="rotate(-20 15 19)" fill="#6B442A"/>
+                <path d="M13 13C15.2 17 15.2 21 17 25" stroke="#FCF9F5" stroke-width="1.6" stroke-linecap="round"/>
+                <ellipse cx="22.5" cy="16.5" rx="4.5" ry="6.5" transform="rotate(25 22.5 16.5)" fill="#8C5A38"/>
+                <path d="M21 11.5C22.2 15 22.2 18.5 24 21.5" stroke="#FCF9F5" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <div>
+                <div style="font-size: 14px; font-weight:600;">목요일 아침 순회 묶음 <span class="demo-tag">예시</span></div>
+                <div class="muted-note">이름 없이 묶고, 아끼는 돈만 보여 드려요.</div>
+              </div>
+            </div>
+
+            <div id="step-content" style="margin-top: 14px;"></div>
+          </div>
+
+          <div id="step-actions" class="btn-stack"></div>
+        </div>
+      </div>
+
+      <!-- 우측: 빠른 단계 이동 + 계산 기준 설정 -->
+      <aside class="side-column no-print"><section class="rp-pool-card" aria-labelledby="rp-pool-heading"><h2 id="rp-pool-heading">이번 주 파레트</h2><p class="rp-pool-sub">같은 협력사 생두를 모아 한 번에 받아요</p><div id="rp-pool-overview" aria-live="polite"></div><div class="rp-delivery"><span>희망 순회 일정</span><strong>목요일 오전 <small>예시</small></strong></div><p class="rp-pool-note">기준값·일정은 협력사 확인 전입니다.</p></section>
+        <div class="panel-card">
+          <h2 class="panel-title">주문 여정</h2>
+          <p class="panel-sub">필요한 단계로 바로 이동할 수 있어요.</p>
+          <div class="quick-steps" id="quick-steps"></div>
+        </div>
+
+        <div class="panel-card rp-settings-link">
+          <h2 class="panel-title">계산 기준</h2>
+          <p class="panel-sub">파레트 기준, 출발 기준, 시세 경보, 묶음 할인율은 운영자가 정해요.</p>
+          <button type="button" class="btn btn-secondary btn-small" onclick="switchMode('admin'); document.getElementById('settings-panel').scrollIntoView({behavior:'smooth',block:'start'});">운영자 화면에서 바꾸기</button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- =====================================================================
+         운영자 화면 (PC · 묶음 현황판 + 협력사용 발주서)
+         ===================================================================== -->
+    <section id="admin-view" class="admin-wrap" style="display:none;">
+      <div class="panel-card">
+        <h2 class="panel-title">묶음 현황판 <span class="demo-tag">예시</span></h2>
+        <p class="panel-sub">
+          협력사가 같으면 품목이 달라도 한 파레트로 합칠 수 있어요(혼적). 파레트 기준은 현재
+          <strong id="admin-pallet-label" class="num-tabular">1,200kg</strong>
+          <span class="muted-note">(기준값은 협력사 확인 전)</span>이며, 출발 기준은
+          <strong id="admin-start-label" class="num-tabular">50%</strong>입니다.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>묶음 · 품목</th>
+                <th>협력사</th>
+                <th>참여 가게</th>
+                <th>합계 무게</th>
+                <th>파레트 채움률</th>
+                <th>출발 여부</th>
+                <th>발주서</th>
+              </tr>
+            </thead>
+            <tbody id="admin-pool-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="admin-top-grid">
+        <div class="panel-card">
+          <h2 class="panel-title">협력사용 발주서 <span class="demo-tag">예시</span></h2>
+          <p class="panel-sub">묶음을 고르면 품목, 총 수량, 희망 납품일(목요일 오전), 하차 지점 수를 정리해 줍니다.</p>
+
+          <div class="field-group" style="margin-top:0;">
+            <label class="field-label" for="rfq-pool-select">발주서 만들 묶음 선택</label>
+            <select class="select-control" id="rfq-pool-select" onchange="selectRfqPool(this.value)"></select>
+          </div>
+
+          <div id="rfq-document" class="rfq-box"></div>
+
+          <div class="action-row no-print">
+            <button type="button" class="btn btn-primary btn-small" onclick="downloadRfqCsv()">CSV 내려받기</button>
+            <button type="button" class="btn btn-secondary btn-small" id="btn-print-rfq" onclick="window.print()">인쇄</button>
+          </div>
+          <div id="rfq-feedback" class="muted-note no-print" style="margin-top:8px;"></div>
+        </div>
+
+        <div class="panel-card no-print">
+          <h2 class="panel-title">월 수입단가 시세 경보 현황 <span class="demo-tag">예시</span></h2>
+          <p class="panel-sub">최근 달 단가가 직전 3개월 평균보다 설정 % 넘게 오르면 경보를 띄웁니다.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>품목</th>
+                  <th>최근 단가</th>
+                  <th>직전 3개월 평균</th>
+                  <th>변동률</th>
+                  <th>상태</th>
+                </tr>
+              </thead>
+              <tbody id="admin-price-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <details class="panel-card rp-settings no-print" id="settings-panel" open><summary>계산 기준 및 시세 설정</summary><div class="rp-settings-body"><h2 class="panel-title">계산 기준 설정 <span class="demo-tag">예시</span></h2>
+        <p class="panel-sub">숫자를 바꾸면 채움률, 출발 가능 여부, 아끼는 돈, 시세 경보가 바로 바뀝니다.</p>
+
+        <div class="grid-2">
+          <div class="field-group" style="margin-top:0;">
+            <label class="field-label" for="cfg-pallet-kg">파레트 기준 (kg)</label>
+            <input class="input-control num-tabular" type="number" id="cfg-pallet-kg" min="100" step="50" />
+            <span class="muted-note">기준값은 협력사 확인 전</span>
+          </div>
+
+          <div class="field-group" style="margin-top:0;">
+            <label class="field-label" for="cfg-start-pct">출발 기준 (%)</label>
+            <input class="input-control num-tabular" type="number" id="cfg-start-pct" min="1" max="100" step="1" />
+            <span class="muted-note">이 비율 이상이면 출발 가능</span>
+          </div>
+
+          <div class="field-group" style="margin-top:0;">
+            <label class="field-label" for="cfg-alert-pct">시세 경보 기준 (%)</label>
+            <input class="input-control num-tabular" type="number" id="cfg-alert-pct" min="1" max="100" step="0.5" />
+            <span class="muted-note">직전 3개월 평균 대비 상승률</span>
+          </div>
+
+          <div class="field-group" style="margin-top:0;">
+            <label class="field-label" for="cfg-discount-pct">묶음 할인율 (%)</label>
+            <input class="input-control num-tabular" type="number" id="cfg-discount-pct" min="0" max="80" step="0.5" />
+            <span class="muted-note">기본값 5%는 예시 · 협력사 확인 전</span>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="cfg-csv-file">월 수입단가 CSV 올리기 (관세청 HS 0901.11 자리 <span class="demo-tag">예시</span>)</label>
+          <input class="input-control" type="file" id="cfg-csv-file" accept=".csv,text/csv" onchange="handleImportCsvUpload(event)" />
+          <span class="muted-note">형식: <code>품목명,YYYY-MM,단가원</code> (예: <code>브라질 세하도 내추럴 60kg,2026-11,9400</code>)</span>
+        </div>
+
+        <div class="action-row">
+          <button type="button" class="btn btn-primary btn-small" onclick="saveSettingsFromForm()">설정 저장</button>
+          <button type="button" class="btn btn-ghost btn-small" onclick="downloadSampleImportCsv()">예시 시세 CSV 내려받기</button>
+        </div>
+        <div id="settings-feedback" class="muted-note" style="margin-top:8px;"></div>
+      </div></details>
+    </section>
+  </main>
+
+  <script>
+    /* ========================================================================
+       1. 예시 데이터 (모든 숫자는 지어낸 예시 값입니다)
+       ======================================================================== */
+    const STORAGE_KEY = "roastpass_busan_mvp_v1";
+    // 사장님 화면을 쓰는 "내 가게" (예시)
+    const MY_STORE = "익명 가게 #A";
+
+    const DEFAULT_STATE = {
+      // 모든 숫자는 임의로 지어낸 예시 값입니다.
+      settings: {
+        palletKg: 1200,      // 기본값 1200kg (기준값은 협력사 확인 전)
+        startPct: 50,        // 기본값 50% 이상이면 출발 가능
+        alertPct: 5,         // 시세 경보 기준 기본값 5%
+        discountPct: 5       // 묶음 할인율 기본값 5% (지어낸 예시 값 · 협력사 확인 전)
+      },
+      stores: [
+        { code: "익명 가게 #A", area: "전포동" },
+        { code: "익명 가게 #B", area: "전포동" },
+        { code: "익명 가게 #C", area: "영도구" },
+        { code: "익명 가게 #D", area: "영도구" }
+      ],
+      items: [
+        {
+          id: "item-br-60",
+          name: "브라질 세하도 내추럴 60kg",
+          origin: "브라질",
+          process: "내추럴",
+          bagKg: 60,
+          partner: "협력사 1",
+          sampleNote: "대체 생두는 300g 샘플을 먼저 맛보세요."
+        },
+        {
+          id: "item-co-30",
+          name: "콜롬비아 우일라 워시드 30kg",
+          origin: "콜롬비아",
+          process: "워시드",
+          bagKg: 30,
+          partner: "협력사 1",
+          sampleNote: "대체 생두는 300g 샘플을 먼저 맛보세요."
+        },
+        {
+          id: "item-et-30",
+          name: "에티오피아 구지 내추럴 30kg",
+          origin: "에티오피아",
+          process: "내추럴",
+          bagKg: 30,
+          partner: "협력사 1",
+          sampleNote: "대체 생두는 300g 샘플을 먼저 맛보세요."
+        }
+      ],
+      // 가게별 과거 주문 3건씩 (총 12건 · 예시 날짜/마대/단가)
+      orders: [
+        { id: "o-1", store: "익명 가게 #A", itemId: "item-br-60", date: "2026-08-14", bags: 4, unitPrice: 9200 },
+        { id: "o-2", store: "익명 가게 #A", itemId: "item-br-60", date: "2026-09-18", bags: 5, unitPrice: 9500 },
+        { id: "o-3", store: "익명 가게 #A", itemId: "item-br-60", date: "2026-10-23", bags: 5, unitPrice: 9800 },
+
+        { id: "o-4", store: "익명 가게 #B", itemId: "item-co-30", date: "2026-08-20", bags: 6, unitPrice: 11200 },
+        { id: "o-5", store: "익명 가게 #B", itemId: "item-co-30", date: "2026-09-24", bags: 6, unitPrice: 11400 },
+        { id: "o-6", store: "익명 가게 #B", itemId: "item-co-30", date: "2026-10-29", bags: 7, unitPrice: 11800 },
+
+        { id: "o-7", store: "익명 가게 #C", itemId: "item-et-30", date: "2026-08-11", bags: 5, unitPrice: 12500 },
+        { id: "o-8", store: "익명 가게 #C", itemId: "item-et-30", date: "2026-09-15", bags: 6, unitPrice: 12700 },
+        { id: "o-9", store: "익명 가게 #C", itemId: "item-et-30", date: "2026-10-20", bags: 6, unitPrice: 13100 },
+
+        { id: "o-10", store: "익명 가게 #D", itemId: "item-br-60", date: "2026-08-25", bags: 4, unitPrice: 9300 },
+        { id: "o-11", store: "익명 가게 #D", itemId: "item-br-60", date: "2026-09-29", bags: 4, unitPrice: 9600 },
+        { id: "o-12", store: "익명 가게 #D", itemId: "item-br-60", date: "2026-11-02", bags: 5, unitPrice: 9900 }
+      ],
+      // 품목별 월 수입단가 6개월 치 (예시 값 · 추후 관세청 HS 0901.11 CSV로 교체 가능)
+      importPrices: {
+        "브라질 세하도 내추럴 60kg": [
+          { month: "2026-06", price: 8500 },
+          { month: "2026-07", price: 8600 },
+          { month: "2026-08", price: 8700 },
+          { month: "2026-09", price: 8800 },
+          { month: "2026-10", price: 9000 },
+          { month: "2026-11", price: 9650 }
+        ],
+        "콜롬비아 우일라 워시드 30kg": [
+          { month: "2026-06", price: 10400 },
+          { month: "2026-07", price: 10500 },
+          { month: "2026-08", price: 10600 },
+          { month: "2026-09", price: 10700 },
+          { month: "2026-10", price: 10800 },
+          { month: "2026-11", price: 10900 }
+        ],
+        "에티오피아 구지 내추럴 30kg": [
+          { month: "2026-06", price: 11500 },
+          { month: "2026-07", price: 11600 },
+          { month: "2026-08", price: 11700 },
+          { month: "2026-09", price: 11800 },
+          { month: "2026-10", price: 12000 },
+          { month: "2026-11", price: 12850 }
+        ]
+      },
+      // 현재 진행 중인 묶음 참여 목록 (예시)
+      poolJoins: [
+        { store: "익명 가게 #A", itemId: "item-br-60", bags: 5, unitPrice: 9800, date: "2026-11-24" },
+        { store: "익명 가게 #D", itemId: "item-br-60", bags: 5, unitPrice: 9900, date: "2026-11-24" },
+        { store: "익명 가게 #B", itemId: "item-co-30", bags: 6, unitPrice: 11800, date: "2026-11-24" },
+        { store: "익명 가게 #C", itemId: "item-et-30", bags: 5, unitPrice: 13100, date: "2026-11-24" }
+      ],
+      // 현재 사장님 화면 입력/선택 상태
+      draftInvoice: {
+        itemId: "item-br-60",
+        origin: "브라질",
+        process: "내추럴",
+        bagKg: 60,
+        bags: 4,
+        date: "2026-11-24",
+        unitPrice: 9800
+      },
+      currentStep: 1,
+      joinedCurrentPool: false,
+      selectedRfqKey: "all-partner-1"
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_STATE),
+          ...parsed,
+          settings: { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) },
+          draftInvoice: { ...DEFAULT_STATE.draftInvoice, ...(parsed.draftInvoice || {}) }
+        };
+      } catch (e) {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      // 저장소가 막힌 환경(공유 페이지 등)에서도 화면은 계속 돌아가게 함
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function resetDemoData() {
+      state = structuredClone(DEFAULT_STATE);
+      saveState();
+      renderAll();
+    }
+
+    /* ========================================================================
+       2. 추후 Gemini API 사진 인식을 연결할 함수 자리
+       ======================================================================== */
+    async function parseInvoiceImage(_fileOrDataUrl) {
+      // TODO: 나중에 Gemini API를 연결할 때 이 함수를 구현하세요.
+      // 현재 MVP에서는 실제 사진 인식 대신 예시 명세서 데이터를 반환합니다.
+      return {
+        itemId: "item-br-60",
+        origin: "브라질",
+        process: "내추럴",
+        bagKg: 60,
+        bags: 4,
+        date: "2026-11-24",
+        unitPrice: 9800
+      };
+    }
+
+    /* ========================================================================
+       3. 계산 규칙 함수들
+       ======================================================================== */
+    function getItemById(itemId) {
+      return state.items.find((it) => it.id === itemId) || state.items[0];
+    }
+
+    // 소진 예상: "내 가게"의 같은 품목 주문 날짜 간격 평균으로 다음 주문 날짜 추정
+    // (다른 가게 주문은 섞지 않음) · 주문 기록이 1건뿐이면 "주문 기록이 더 필요해요" 반환
+    function estimateDepletion(itemId, extraOrderDate, store) {
+      const itemOrders = state.orders
+        .filter((o) => o.itemId === itemId && o.store === store)
+        .map((o) => o.date)
+        .concat(extraOrderDate ? [extraOrderDate] : [])
+        .filter(Boolean)
+        .sort();
+
+      const uniqueDates = Array.from(new Set(itemOrders));
+      if (uniqueDates.length <= 1) {
+        return { hasEstimate: false, message: "주문 기록이 더 필요해요" };
+      }
+
+      const dayMs = 1000 * 60 * 60 * 24;
+      let totalGapDays = 0;
+      let gapCount = 0;
+
+      for (let i = 1; i < uniqueDates.length; i++) {
+        const prev = new Date(uniqueDates[i - 1] + "T00:00:00");
+        const curr = new Date(uniqueDates[i] + "T00:00:00");
+        const diff = Math.round((curr - prev) / dayMs);
+        if (diff > 0) {
+          totalGapDays += diff;
+          gapCount += 1;
+        }
+      }
+
+      const avgGap = gapCount > 0 ? Math.max(7, Math.round(totalGapDays / gapCount)) : 30;
+      const lastDate = new Date(uniqueDates[uniqueDates.length - 1] + "T00:00:00");
+      const nextDate = new Date(lastDate.getTime() + avgGap * dayMs);
+      const month = nextDate.getMonth() + 1;
+      const day = nextDate.getDate();
+
+      return {
+        hasEstimate: true,
+        avgGap,
+        label: `${month}월 ${day}일쯤 떨어질 것 같아요`
+      };
+    }
+
+    // 시세 경보: 최근 달 단가가 직전 3개월 평균보다 X% 넘게 오르면 경보
+    function checkPriceAlert(itemName) {
+      const series = state.importPrices[itemName] || [];
+      if (series.length < 4) {
+        return {
+          latestPrice: series.length ? series[series.length - 1].price : 0,
+          prev3Avg: 0,
+          changePct: 0,
+          isAlert: false
+        };
+      }
+      const sorted = [...series].sort((a, b) => a.month.localeCompare(b.month));
+      const latest = sorted[sorted.length - 1].price;
+      const prev3 = sorted.slice(-4, -1);
+      const prev3Avg = prev3.reduce((acc, cur) => acc + cur.price, 0) / prev3.length;
+      const changePct = prev3Avg > 0 ? ((latest - prev3Avg) / prev3Avg) * 100 : 0;
+      const isAlert = changePct > Number(state.settings.alertPct);
+
+      return {
+        latestPrice: latest,
+        prev3Avg: Math.round(prev3Avg),
+        changePct: Number(changePct.toFixed(1)),
+        isAlert
+      };
+    }
+
+    // 파레트 채움률 = 묶음 합계 kg ÷ 파레트 기준 kg × 100
+    function calcFillPct(totalKg) {
+      const palletKg = Math.max(1, Number(state.settings.palletKg) || 1200);
+      return Number(((totalKg / palletKg) * 100).toFixed(1));
+    }
+
+    // 출발 조건: 채움률 >= 설정 출발 기준 % 이면 "출발 가능", 미만이면 "조금 더 모이면 출발해요"
+    function getStartStatus(fillPct) {
+      const threshold = Number(state.settings.startPct) || 50;
+      if (fillPct >= threshold) {
+        return { canStart: true, text: "출발 가능" };
+      }
+      return { canStart: false, text: "조금 더 모이면 출발해요" };
+    }
+
+    // 묶음 예상 단가 = 지금 단가 × (1 - 할인율)
+    function calcBundleUnitPrice(currentUnitPrice) {
+      const rate = Math.max(0, Number(state.settings.discountPct) || 0) / 100;
+      return Math.round(currentUnitPrice * (1 - rate));
+    }
+
+    // 아끼는 돈 = (지금 단가 - 묶음 예상 단가) × 내 주문 kg
+    function calcSavedMoney(currentUnitPrice, orderKg) {
+      const bundlePrice = calcBundleUnitPrice(currentUnitPrice);
+      return Math.max(0, Math.round((currentUnitPrice - bundlePrice) * orderKg));
+    }
+
+    // 품목별 및 혼적 묶음 집계
+    function buildPoolsSummary() {
+      const pools = [];
+
+      // 1) 품목별 묶음
+      for (const item of state.items) {
+        const joins = state.poolJoins.filter((j) => j.itemId === item.id);
+        const storeSet = new Set(joins.map((j) => j.store));
+        const totalBags = joins.reduce((s, j) => s + Number(j.bags || 0), 0);
+        const totalKg = totalBags * item.bagKg;
+        const fillPct = calcFillPct(totalKg);
+        const status = getStartStatus(fillPct);
+        pools.push({
+          key: `item-${item.id}`,
+          title: item.name,
+          partner: item.partner,
+          storeCount: storeSet.size,
+          stores: Array.from(storeSet),
+          totalBags,
+          totalKg,
+          fillPct,
+          canStart: status.canStart,
+          statusText: status.text,
+          isMixed: false,
+          lines: joins.map((j) => ({
+            store: j.store,
+            itemName: item.name,
+            bags: j.bags,
+            bagKg: item.bagKg,
+            kg: j.bags * item.bagKg
+          }))
+        });
+      }
+
+      // 2) 협력사 1 혼적 파레트 (같은 협력사 품목 합산)
+      const allPartner1 = state.poolJoins;
+      const p1Stores = Array.from(new Set(allPartner1.map((j) => j.store)));
+      let p1Kg = 0;
+      let p1Bags = 0;
+      const p1Lines = allPartner1.map((j) => {
+        const it = getItemById(j.itemId);
+        const kg = Number(j.bags || 0) * it.bagKg;
+        p1Kg += kg;
+        p1Bags += Number(j.bags || 0);
+        return {
+          store: j.store,
+          itemName: it.name,
+          bags: j.bags,
+          bagKg: it.bagKg,
+          kg
+        };
+      });
+      const p1Fill = calcFillPct(p1Kg);
+      const p1Status = getStartStatus(p1Fill);
+
+      pools.push({
+        key: "all-partner-1",
+        title: "협력사 1 혼적 파레트 (브라질·콜롬비아·에티오피아)",
+        partner: "협력사 1",
+        storeCount: p1Stores.length,
+        stores: p1Stores,
+        totalBags: p1Bags,
+        totalKg: p1Kg,
+        fillPct: p1Fill,
+        canStart: p1Status.canStart,
+        statusText: p1Status.text,
+        isMixed: true,
+        lines: p1Lines
+      });
+
+      return pools;
+    }
+
+    function formatWon(n) {
+      return Number(n || 0).toLocaleString("ko-KR") + "원";
+    }
+
+    /* ========================================================================
+       4. 모드/단계 전환 및 렌더링
+       ======================================================================== */
+    function switchMode(mode) {
+      const isOwner = mode === "owner";
+      document.getElementById("owner-view").style.display = isOwner ? "grid" : "none";
+      document.getElementById("admin-view").style.display = isOwner ? "none" : "block";
+      document.getElementById("tab-owner").classList.toggle("active", isOwner);
+      document.getElementById("tab-admin").classList.toggle("active", !isOwner);
+      if (!isOwner) {
+        renderAdminView();
+      }
+    }
+
+    function goStep(stepNum) {
+      state.currentStep = Math.max(1, Math.min(6, stepNum));
+      saveState();
+      renderOwnerView();
+    }
+
+    // 명세서 사진 올리기: 지금은 parseInvoiceImage가 예시 값을 돌려줌 (사진은 어디에도 저장하지 않음)
+    function openInvoicePhotoPicker() {
+      document.getElementById("inp-invoice-photo").click();
+    }
+
+    async function handleInvoicePhoto(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const parsed = await parseInvoiceImage(file);
+      event.target.value = "";
+      state.draftInvoice = { ...parsed };
+      state.draftSource = "photo";
+      saveState();
+      goStep(2);
+    }
+
+    function loadSampleInvoice() {
+      state.draftSource = "sample";
+      state.draftInvoice = {
+        itemId: "item-br-60",
+        origin: "브라질",
+        process: "내추럴",
+        bagKg: 60,
+        bags: 4,
+        date: "2026-11-24",
+        unitPrice: 9800
+      };
+      saveState();
+      goStep(2);
+    }
+
+    function startManualInvoice() {
+      state.draftSource = "manual";
+      state.draftInvoice = {
+        itemId: "item-co-30",
+        origin: "콜롬비아",
+        process: "워시드",
+        bagKg: 30,
+        bags: 3,
+        date: "2026-11-24",
+        unitPrice: 11800
+      };
+      saveState();
+      goStep(2);
+    }
+
+    function updateDraftFromForm() {
+      const selectedItem = getItemById(document.getElementById("inp-item").value);
+      state.draftInvoice = {
+        itemId: selectedItem.id,
+        origin: document.getElementById("inp-origin").value.trim() || selectedItem.origin,
+        process: document.getElementById("inp-process").value.trim() || selectedItem.process,
+        bagKg: Math.max(1, Number(document.getElementById("inp-bagkg").value) || selectedItem.bagKg),
+        bags: Math.max(1, Number(document.getElementById("inp-bags").value) || 1),
+        date: document.getElementById("inp-date").value || "2026-11-24",
+        unitPrice: Math.max(0, Number(document.getElementById("inp-price").value) || 0)
+      };
+      saveState();
+    }
+
+    function confirmParsedInvoice() {
+      updateDraftFromForm();
+      goStep(3);
+    }
+
+    function joinCurrentPool() {
+      const d = state.draftInvoice;
+      const existingIdx = state.poolJoins.findIndex(
+        (j) => j.store === MY_STORE && j.itemId === d.itemId
+      );
+      const entry = {
+        store: MY_STORE,
+        itemId: d.itemId,
+        bags: Number(d.bags || 1),
+        unitPrice: Number(d.unitPrice || 0),
+        date: d.date || "2026-11-24"
+      };
+      if (existingIdx >= 0) {
+        state.poolJoins[existingIdx] = entry;
+      } else {
+        state.poolJoins.push(entry);
+      }
+      state.joinedCurrentPool = true;
+      saveState();
+      goStep(6);
+    }
+
+    // 참여 취소: 내 가게의 이 품목 참여를 묶음에서 빼고 묶음 현황으로 돌아감
+    function cancelMyJoin() {
+      const d = state.draftInvoice;
+      state.poolJoins = state.poolJoins.filter((j) => !(j.store === MY_STORE && j.itemId === d.itemId));
+      state.joinedCurrentPool = false;
+      saveState();
+      goStep(4);
+    }
+
+    function renderOwnerView() {
+      const step = state.currentStep;
+      const d = state.draftInvoice;
+      const item = getItemById(d.itemId);
+      const myKg = Number(d.bags || 0) * Number(d.bagKg || item.bagKg);
+      const pools = buildPoolsSummary();
+      const targetPool = pools.find((p) => p.key === "item-" + item.id) || pools[0];
+      const priceAlert = checkPriceAlert(item.name);
+      const depletion = estimateDepletion(item.id, d.date, MY_STORE);
+
+      // 카톡 알림 미리보기 카드
+      const kakaoText = state.joinedCurrentPool
+        ? `[로스트패스 알림] ${item.name} 묶음 참여가 접수되었어요. 목요일 아침 순회 일정을 확인해 주세요. (예시)`
+        : `[로스트패스 알림] ${item.origin} 생두 묶음 모집 중 · 목요일 오전 순회 예정. 버튼 하나로 같이 사 보세요. (예시)`;
+      document.getElementById("kakao-preview-text").textContent = kakaoText;
+
+      // 상단 스텝 인디케이터 및 점
+      const stepNames = ["시작", "읽은 결과", "소진 예상", "묶음 현황", "값 비교", "참여 완료"];
+      document.getElementById("step-indicator").textContent = `${step} / 6 · ${stepNames[step - 1]}`;
+
+      const dotsEl = document.getElementById("step-dots");
+      dotsEl.innerHTML = "";
+      for (let i = 1; i <= 6; i++) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "step-dot" + (i === step ? " active" : i < step ? " done" : "");
+        b.setAttribute("aria-label", `${i}단계 ${stepNames[i - 1]}로 이동`);
+        b.onclick = () => goStep(i);
+        dotsEl.appendChild(b);
+      }
+
+      // 빠른 단계 이동 버튼
+      const quickEl = document.getElementById("quick-steps");
+      quickEl.innerHTML = "";
+      stepNames.forEach((name, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "quick-step-btn" + (step === idx + 1 ? " active" : "");
+        btn.textContent = `${idx + 1}. ${name}`;
+        btn.onclick = () => goStep(idx + 1);
+        quickEl.appendChild(btn);
+      });
+
+      const contentEl = document.getElementById("step-content");
+      const actionsEl = document.getElementById("step-actions");
+
+      if (step === 1) {
+        contentEl.innerHTML = `
+          <h2 class="screen-title">다음 생두 주문,<br>명세서 한 장으로 시작해요</h2>
+          <p class="screen-desc">거래명세서 사진을 올려 보세요. 지금은 실제 인식 대신 예시 결과를 보여 드려요. 자동 인식은 준비 중이에요.</p>
+          <div class="info-box">
+            <div style="font-weight:600;">이번에 준비할 생두 <span class="demo-tag">예시</span></div>
+            <div class="muted-note" style="margin-top:4px;">${item.name} · ${d.bags}마대 (${myKg}kg)</div>
+          </div>
+        `;
+        actionsEl.innerHTML = `
+          <button type="button" class="btn btn-primary" onclick="openInvoicePhotoPicker()">명세서 사진 올리기</button>
+          <input type="file" id="inp-invoice-photo" accept="image/*" capture="environment" hidden onchange="handleInvoicePhoto(event)" />
+          <button type="button" class="btn btn-secondary" onclick="loadSampleInvoice()">예시 명세서 불러오기</button>
+          <button type="button" class="btn btn-ghost" onclick="startManualInvoice()">직접 입력하기</button>
+        `;
+      } else if (step === 2) {
+        const itemOptions = state.items
+          .map((it) => `<option value="${it.id}" ${it.id === d.itemId ? "selected" : ""}>${it.name}</option>`)
+          .join("");
+
+        contentEl.innerHTML = `
+          <h2 class="screen-title">읽은 내용을 확인해 주세요</h2>
+          <p class="screen-desc">틀린 부분이 있으면 바로 고칠 수 있어요. <span class="demo-tag">예시</span></p>
+          ${
+            state.draftSource === "photo"
+              ? `<div class="warn-box">사진에서 읽은 결과예요. 지금은 실제 인식 대신 <strong>예시 값</strong>을 보여 드려요. 이 데모는 올린 사진을 저장하지 않아요.</div>`
+              : `<div class="muted-note" style="margin-top:6px;">사진은 읽은 뒤 저장하지 않는다는 안내 (계획)</div>`
+          }
+
+          <div class="field-group">
+            <label class="field-label" for="inp-item">품목 (산지·가공·마대 무게)</label>
+            <select class="select-control" id="inp-item" onchange="onSelectInvoiceItem()">${itemOptions}</select>
+          </div>
+
+          <div class="grid-2">
+            <div class="field-group">
+              <label class="field-label" for="inp-origin">산지</label>
+              <input class="input-control" type="text" id="inp-origin" value="${d.origin}" oninput="updateDraftFromForm()" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="inp-process">가공방식</label>
+              <input class="input-control" type="text" id="inp-process" value="${d.process}" oninput="updateDraftFromForm()" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field-group">
+              <label class="field-label" for="inp-bagkg">마대 무게 (kg)</label>
+              <input class="input-control num-tabular" type="number" id="inp-bagkg" min="1" value="${d.bagKg}" oninput="updateDraftFromForm()" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="inp-bags">수량 (마대)</label>
+              <input class="input-control num-tabular" type="number" id="inp-bags" min="1" value="${d.bags}" oninput="updateDraftFromForm()" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field-group">
+              <label class="field-label" for="inp-date">날짜</label>
+              <input class="input-control" type="date" id="inp-date" value="${d.date}" onchange="updateDraftFromForm()" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="inp-price">단가 (원/kg, 선택)</label>
+              <input class="input-control num-tabular" type="number" id="inp-price" min="0" value="${d.unitPrice}" oninput="updateDraftFromForm()" />
+            </div>
+          </div>
+        `;
+        actionsEl.innerHTML = `
+          <button type="button" class="btn btn-primary" onclick="confirmParsedInvoice()">맞아요</button>
+          <button type="button" class="btn btn-ghost" onclick="goStep(1)">다시 고르기</button>
+        `;
+      } else if (step === 3) {
+        const depletionText = depletion.hasEstimate
+          ? `${d.origin} 베이스, ${depletion.label}`
+          : depletion.message;
+
+        const alertHtml = priceAlert.isAlert
+          ? `<div class="warn-box">
+               최근 수입단가가 직전 3개월 평균보다 <strong>+${priceAlert.changePct}%</strong> 올랐어요 (기준 ${state.settings.alertPct}%).
+             </div>`
+          : `<div class="info-box">
+               최근 수입단가 변동: <strong>${priceAlert.changePct >= 0 ? "+" : ""}${priceAlert.changePct}%</strong> (경보 기준 ${state.settings.alertPct}%)
+             </div>`;
+
+        contentEl.innerHTML = `
+          <h2 class="screen-title">${depletionText}</h2>
+          <p class="screen-desc">지난 주문 간격을 바탕으로 계산했어요. <span class="demo-tag">예시</span></p>
+
+          <div class="info-box">
+            <div>선택 품목: <strong>${item.name}</strong></div>
+            <div class="muted-note" style="margin-top:4px;">내 예상 주문량: <strong class="num-tabular">${myKg}kg</strong> (${d.bags}마대)</div>
+          </div>
+
+          ${alertHtml}
+        `;
+        actionsEl.innerHTML = `
+          <button type="button" class="btn btn-primary" onclick="goStep(4)">묶음 보기</button>
+          <button type="button" class="btn btn-ghost" onclick="goStep(2)">명세서 다시 보기</button>
+        `;
+      } else if (step === 4) {
+        // 익명 규칙: 참여 가게 3곳 미만인 묶음은 참여 수와 채움률을 숨기고 "아직 모으는 중"으로만 표시
+        const showAnonymousCount = targetPool.storeCount >= 3;
+        const barWidth = showAnonymousCount ? Math.min(100, Math.max(4, targetPool.fillPct)) : 12;
+
+        contentEl.innerHTML = `
+          <h2 class="screen-title">이번 주 묶음 현황</h2>
+          <p class="screen-desc">마감: <strong>목요일 오전 순회</strong> <span class="demo-tag">예시</span></p>
+
+          <div class="info-box">
+            <div style="font-weight:600;">${targetPool.title}</div>
+            <div class="muted-note" style="margin-top:4px;">기준값은 협력사 확인 전 · 파레트 기준 ${state.settings.palletKg}kg</div>
+
+            <div class="progress-track">
+              <div class="progress-fill" style="width: ${barWidth}%;"></div>
+            </div>
+
+            ${
+              showAnonymousCount
+                ? `<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-top:6px;">
+                     <span>파레트 채움률 <strong class="num-tabular">${targetPool.fillPct}%</strong></span>
+                     <span><strong>익명 가게 ${targetPool.storeCount}곳 참여</strong></span>
+                   </div>
+                   <div class="muted-note" style="margin-top:6px;">상태: <strong>${targetPool.statusText}</strong></div>`
+                : `<div style="margin-top:8px;">
+                     <strong>아직 모으는 중</strong>
+                     <div class="muted-note" style="margin-top:4px;">참여 가게가 3곳 미만이라 참여 수와 채움률을 숨겨 두었어요.</div>
+                   </div>`
+            }
+          </div>
+        `;
+        actionsEl.innerHTML = `
+          <button type="button" class="btn btn-primary" onclick="goStep(5)">같이 사면 얼마?</button>
+          <button type="button" class="btn btn-ghost" onclick="goStep(3)">소진 예상으로</button>
+        `;
+      } else if (step === 5) {
+        const currentPrice = Number(d.unitPrice || 0);
+        const bundlePrice = calcBundleUnitPrice(currentPrice);
+        const savedMoney = calcSavedMoney(currentPrice, myKg);
+
+        contentEl.innerHTML = `
+          <h2 class="screen-title">같이 사면 얼마일까요?</h2>
+          <p class="screen-desc">내 주문량 <strong class="num-tabular">${myKg}kg</strong> 기준 계산이에요. <span class="demo-tag">예시</span></p>
+
+          <div class="price-compare">
+            <div class="price-cell">
+              <div class="price-cell-label">지금 값</div>
+              <div class="price-cell-val num-tabular">${formatWon(currentPrice)}/kg</div>
+            </div>
+            <div class="price-cell">
+              <div class="price-cell-label">묶음 예상 값</div>
+              <div class="price-cell-val num-tabular">${formatWon(bundlePrice)}/kg</div>
+            </div>
+            <div class="price-cell highlight">
+              <div class="price-cell-label">아끼는 돈 <span class="demo-tag">예시</span></div>
+              <div class="price-cell-val num-tabular">${formatWon(savedMoney)}</div>
+            </div>
+          </div>
+
+          <div class="info-box">
+            대체 생두는 300g 샘플을 먼저 맛보세요.
+          </div>
+        `;
+        actionsEl.innerHTML = `
+          <button type="button" class="btn btn-primary" onclick="joinCurrentPool()">참여하기</button>
+          <button type="button" class="btn btn-secondary" onclick="goStep(1)">다음에</button>
+        `;
+      } else {
+        const savedMoney = calcSavedMoney(Number(d.unitPrice || 0), myKg);
+        contentEl.innerHTML = `
+          <h2 class="screen-title">이번 주 묶음 참여가 접수됐어요</h2>
+          <p class="screen-desc">예시 참여가 저장됐어요. 희망 납품 일정은 목요일 오전이며, 실제 발주와 배송은 진행되지 않습니다.</p>
+
+          <div class="info-box">
+            <div>참여 품목: <strong>${item.name}</strong> (${d.bags}마대 · <span class="num-tabular">${myKg}kg</span>)</div>
+            <div style="margin-top:6px;">예상 아끼는 돈: <strong class="num-tabular">${formatWon(savedMoney)}</strong> <span class="demo-tag">예시</span></div>
+          </div>
+        `;
+        actionsEl.innerHTML = `
+          <button type="button" class="btn btn-dark" onclick="switchMode('admin')">운영자 화면에서 발주서 보기</button>
+          <button type="button" class="btn btn-secondary" onclick="cancelMyJoin()">참여 취소하기</button>
+          <button type="button" class="btn btn-ghost" onclick="goStep(1)">처음으로 돌아가기</button>
+        `;
+      }
+    }
+
+    function onSelectInvoiceItem() {
+      const selected = getItemById(document.getElementById("inp-item").value);
+      document.getElementById("inp-origin").value = selected.origin;
+      document.getElementById("inp-process").value = selected.process;
+      document.getElementById("inp-bagkg").value = selected.bagKg;
+      updateDraftFromForm();
+    }
+
+    /* ========================================================================
+       5. 설정 저장 및 시세 CSV 업로드
+       ======================================================================== */
+    function syncSettingsInputs() {
+      document.getElementById("cfg-pallet-kg").value = state.settings.palletKg;
+      document.getElementById("cfg-start-pct").value = state.settings.startPct;
+      document.getElementById("cfg-alert-pct").value = state.settings.alertPct;
+      document.getElementById("cfg-discount-pct").value = state.settings.discountPct;
+    }
+
+    function saveSettingsFromForm() {
+      state.settings = {
+        palletKg: Math.max(100, Number(document.getElementById("cfg-pallet-kg").value) || 1200),
+        startPct: Math.min(100, Math.max(1, Number(document.getElementById("cfg-start-pct").value) || 50)),
+        alertPct: Math.max(0.1, Number(document.getElementById("cfg-alert-pct").value) || 5),
+        discountPct: Math.min(90, Math.max(0, Number(document.getElementById("cfg-discount-pct").value) || 0))
+      };
+      saveState();
+      document.getElementById("settings-feedback").textContent = "설정을 저장했어요. 모든 계산에 바로 반영됩니다.";
+      renderOwnerView();
+      renderAdminView();
+    }
+
+    function handleImportCsvUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const text = String(e.target.result || "");
+        const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+        let added = 0;
+
+        for (const line of lines) {
+          const parts = line.split(",").map((p) => p.trim());
+          if (parts.length < 3) continue;
+          const [itemName, month, priceRaw] = parts;
+          const price = Number(priceRaw);
+          if (!itemName || !/^\d{4}-\d{2}$/.test(month) || Number.isNaN(price)) continue;
+
+          if (!state.importPrices[itemName]) {
+            state.importPrices[itemName] = [];
+          }
+          const idx = state.importPrices[itemName].findIndex((r) => r.month === month);
+          if (idx >= 0) {
+            state.importPrices[itemName][idx].price = price;
+          } else {
+            state.importPrices[itemName].push({ month, price });
+          }
+          added += 1;
+        }
+
+        saveState();
+        document.getElementById("settings-feedback").textContent =
+          added > 0 ? `시세 데이터 ${added}줄을 반영했어요. (예시)` : "읽을 수 있는 행이 없어요. (품목명,YYYY-MM,단가원 형식)";
+        renderOwnerView();
+        renderAdminView();
+      };
+      reader.readAsText(file, "utf-8");
+    }
+
+    function downloadSampleImportCsv() {
+      const rows = ["품목명,월,단가원"];
+      for (const [itemName, list] of Object.entries(state.importPrices)) {
+        for (const row of list) {
+          rows.push(`${itemName},${row.month},${row.price}`);
+        }
+      }
+      downloadTextFile("roastpass_import_prices_sample.csv", rows.join("\r\n"), "settings-feedback");
+    }
+
+    /* ========================================================================
+       6. 운영자 화면 (묶음 현황판 + 협력사용 발주서 CSV / 인쇄)
+       ======================================================================== */
+    function renderAdminView() {
+      const pools = buildPoolsSummary();
+      document.getElementById("admin-pallet-label").textContent =
+        Number(state.settings.palletKg).toLocaleString("ko-KR") + "kg";
+      document.getElementById("admin-start-label").textContent = state.settings.startPct + "%";
+
+      const tbody = document.getElementById("admin-pool-tbody");
+      tbody.innerHTML = pools
+        .map((p) => {
+          const anonStoresText = p.stores.length ? p.stores.join(", ") : "없음";
+          const pillClass = p.canStart ? "status-ready" : "status-waiting";
+          return `
+            <tr>
+              <td>
+                <strong>${p.title}</strong>
+                ${p.isMixed ? '<div class="muted-note">혼적 합산 묶음</div>' : ""}
+              </td>
+              <td>${p.partner}</td>
+              <td>
+                <strong class="num-tabular">${p.storeCount}곳</strong>
+                <div class="muted-note">${anonStoresText}</div>
+              </td>
+              <td class="num-tabular">${p.totalKg.toLocaleString("ko-KR")}kg</td>
+              <td class="num-tabular">${p.fillPct}%</td>
+              <td><span class="status-pill ${pillClass}">${p.statusText}</span></td>
+              <td>
+                <button type="button" class="btn btn-ghost btn-small" onclick="selectRfqPool('${p.key}')">발주서 보기</button>
+              </td>
+            </tr>
+          `;
+        })
+        .join("");
+
+      const selectEl = document.getElementById("rfq-pool-select");
+      if (!pools.some((p) => p.key === state.selectedRfqKey)) {
+        state.selectedRfqKey = pools[pools.length - 1].key;
+      }
+      selectEl.innerHTML = pools
+        .map((p) => `<option value="${p.key}" ${p.key === state.selectedRfqKey ? "selected" : ""}>${p.title}</option>`)
+        .join("");
+
+      renderRfqDocument(pools.find((p) => p.key === state.selectedRfqKey) || pools[0]);
+      renderPriceAlertTable();
+    }
+
+    function selectRfqPool(poolKey) {
+      state.selectedRfqKey = poolKey;
+      saveState();
+      const pools = buildPoolsSummary();
+      const pool = pools.find((p) => p.key === poolKey) || pools[0];
+      const sel = document.getElementById("rfq-pool-select");
+      if (sel) sel.value = pool.key;
+      renderRfqDocument(pool);
+    }
+
+    function renderRfqDocument(pool) {
+      const rfqEl = document.getElementById("rfq-document");
+      const rowsHtml = pool.lines.length
+        ? pool.lines
+            .map(
+              (l) => `
+              <tr>
+                <td>${l.store}</td>
+                <td>${l.itemName}</td>
+                <td class="num-tabular">${l.bags}마대 (${l.bagKg}kg)</td>
+                <td class="num-tabular">${l.kg.toLocaleString("ko-KR")}kg</td>
+              </tr>
+            `
+            )
+            .join("")
+        : `<tr><td colspan="4" class="muted-note">참여 내역이 아직 없어요.</td></tr>`;
+
+      rfqEl.innerHTML = `
+        <div class="rfq-header">
+          <div>
+            <div style="font-size:13px; color:var(--ink-muted);">협력사용 발주서 <span class="demo-tag">예시 · 실제 발주 아님</span></div>
+            <h3 style="margin:2px 0 0; font-family:var(--font-serif); font-size:19px;">${pool.title}</h3>
+          </div>
+          <div style="text-align:right; font-size:14px;">
+            <div>협력사: <strong>${pool.partner}</strong></div>
+            <div>희망 납품일: <strong>목요일 오전</strong></div>
+            <div>하차 지점 수: <strong class="num-tabular">${pool.storeCount}곳</strong></div>
+          </div>
+        </div>
+
+        <div style="margin-bottom:12px; font-size:15px;">
+          총 수량: <strong class="num-tabular">${pool.totalBags}마대 / ${pool.totalKg.toLocaleString("ko-KR")}kg</strong>
+          (파레트 채움률 <strong class="num-tabular">${pool.fillPct}%</strong> · 기준값은 협력사 확인 전)
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>익명 가게</th>
+                <th>품목</th>
+                <th>마대 수량</th>
+                <th>무게(kg)</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderPriceAlertTable() {
+      const tbody = document.getElementById("admin-price-tbody");
+      tbody.innerHTML = state.items
+        .map((it) => {
+          const res = checkPriceAlert(it.name);
+          const sign = res.changePct > 0 ? "+" : "";
+          const badgeClass = res.isAlert ? "status-waiting" : "status-ready";
+          const statusLabel = res.isAlert ? "경보 발생" : "정상 범위";
+          return `
+            <tr>
+              <td><strong>${it.name}</strong></td>
+              <td class="num-tabular">${formatWon(res.latestPrice)}/kg</td>
+              <td class="num-tabular">${formatWon(res.prev3Avg)}/kg</td>
+              <td class="num-tabular">${sign}${res.changePct}%</td>
+              <td><span class="status-pill ${badgeClass}">${statusLabel}</span></td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    function downloadRfqCsv() {
+      const pools = buildPoolsSummary();
+      const pool = pools.find((p) => p.key === state.selectedRfqKey) || pools[0];
+      const csvLines = [
+        "묶음명,협력사,희망납품일,하차지점수,익명가게,품목,마대수량,무게kg,파레트채움률pct(예시)"
+      ];
+      for (const l of pool.lines) {
+        csvLines.push(
+          [
+            `"${pool.title}"`,
+            `"${pool.partner}"`,
+            `"목요일 오전"`,
+            pool.storeCount,
+            `"${l.store}"`,
+            `"${l.itemName}"`,
+            l.bags,
+            l.kg,
+            pool.fillPct
+          ].join(",")
+        );
+      }
+      downloadTextFile(`roastpass_rfq_${pool.key}.csv`, csvLines.join("\r\n"), "rfq-feedback");
+    }
+
+    // 공유 페이지(claude.ai) 안에서는 downloads 기능으로 내려받고, 내 컴퓨터 파일로 열면 예전 방식으로 내려받음
+    function isInSharedPage() {
+      return !!(window.claude && typeof window.claude.use === "function");
+    }
+
+    async function downloadTextFile(filename, content, feedbackId) {
+      const bom = "﻿";
+      const note = (msg) => {
+        const el = feedbackId && document.getElementById(feedbackId);
+        if (el) el.textContent = msg;
+      };
+      if (isInSharedPage()) {
+        const downloads = await window.claude.use("downloads");
+        if (!downloads) {
+          note("이 화면에서는 내려받기를 쓸 수 없어요. 원본 파일을 열어 내려받아 주세요.");
+          return;
+        }
+        try {
+          await downloads.save({ filename, data: bom + content });
+          note("파일을 내려받았어요. (예시)");
+        } catch (err) {
+          const code = err && err.code;
+          if (code === "declined") note("내려받기를 취소했어요.");
+          else if (code === "rate_limited") note("잠시 뒤 다시 눌러 주세요.");
+          else note("이 화면에서는 내려받기를 쓸 수 없어요. 원본 파일을 열어 내려받아 주세요.");
+        }
+        return;
+      }
+      const blob = new Blob([bom + content], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function renderAll() {
+      syncSettingsInputs();
+      renderOwnerView();
+      renderAdminView();
+    }
+
+    renderAll();
+  </script>
+
+  <footer class="rp-footer no-print">
+    <div class="rp-footer-brand">
+      <strong>로스트패스 부산</strong>
+      <p>로컬 시제품이에요. 입력한 값은 이 브라우저에만 저장돼요. 생두 수입·통관·보관·결제·배송은 협력사가 맡고, 이 화면은 수요를 모으고 비교하고 발주서를 만드는 데까지만 해요.</p>
+    </div>
+    <div class="rp-todo">
+      <h2>아직 안 되는 것</h2>
+      <ul>
+        <li><span>거래명세서 사진 자동 인식</span><small>지금은 예시 결과를 보여 줘요</small></li>
+        <li><span>관세청 수입단가 실데이터 연결</span><small>지금은 CSV를 직접 올려요</small></li>
+        <li><span>카카오톡 실제 발송</span><small>지금은 미리보기만 있어요</small></li>
+        <li><span>정식 서버 배포와 여러 기기 공유</span><small>지금은 이 브라우저에만 저장돼요</small></li>
+      </ul>
+    </div>
+  </footer>
+  <script>
+    function renderSharedOverview() {
+      const pool = buildPoolsSummary().find(p => p.isMixed);
+      if (!pool) return;
+      const visible = pool.storeCount >= 3;
+      const el = document.getElementById('rp-pool-overview');
+      el.innerHTML = visible
+        ? '<div class="rp-pool-number">' + pool.fillPct + '<span>% <small>예시</small></span></div><div class="progress-track"><div class="progress-fill" style="width:' + Math.min(100, pool.fillPct) + '%"></div></div><div class="rp-pool-meta"><span>익명 가게 ' + pool.storeCount + '곳 참여</span><span>' + pool.statusText + '</span></div>'
+        : '<div class="rp-pool-empty">아직 모으는 중</div><p>참여 가게가 3곳 이상 모이면 채움률을 표시해요.</p>';
+    }
+    // 첫 화면 파레트 적재도: 혼적 묶음 kg을 20칸(한 칸 = 파레트의 5%)에 품목별로 쌓아 그림
+    function renderHeroPallet() {
+      const stack = document.getElementById('rp-stack');
+      if (!stack) return;
+      const pool = buildPoolsSummary().find(p => p.isMixed);
+      if (!pool) return;
+      const palletKg = Math.max(1, Number(state.settings.palletKg) || 1200);
+      const slotKg = palletKg / 20;
+      const colors = { 'item-br-60': 'var(--bean-br)', 'item-co-30': 'var(--bean-co)', 'item-et-30': 'var(--bean-et)' };
+      const perItem = state.items.map(it => ({ it, kg: pool.lines.filter(l => l.itemName === it.name).reduce((s, l) => s + l.kg, 0) }));
+      document.getElementById('rp-pallet-sub').textContent = '협력사 1, 기준 ' + palletKg.toLocaleString('ko-KR') + 'kg';
+      const legend = document.getElementById('rp-legend');
+      const fig = document.getElementById('rp-pallet-fig');
+      // 익명 규칙: 참여 가게 3곳 미만이면 채움 정도를 숨김
+      if (pool.storeCount < 3) {
+        stack.innerHTML = Array.from({ length: 20 }, () => '<span class="rp-sack empty"></span>').join('');
+        stack.setAttribute('aria-label', '아직 모으는 중');
+        fig.textContent = '';
+        legend.innerHTML = '<li><span class="rp-pallet-empty">아직 모으는 중이에요. 3곳 이상 모이면 보여 드려요</span></li>';
+        return;
+      }
+      let acc = 0;
+      const bounds = perItem.map(p => { acc += p.kg; return { end: acc, c: colors[p.it.id] || 'var(--ink-3)' }; });
+      const slots = [];
+      for (let s = 0; s < 20; s++) {
+        const mid = (s + 0.5) * slotKg;
+        const b = bounds.find(x => mid < x.end);
+        slots.push(b ? b.c : null);
+      }
+      let html = '';
+      for (let row = 3; row >= 0; row--) {
+        for (let col = 0; col < 5; col++) {
+          const c = slots[row * 5 + col];
+          html += c ? '<span class="rp-sack" style="--c:' + c + '"></span>' : '<span class="rp-sack empty"></span>';
+        }
+      }
+      stack.innerHTML = html;
+      stack.setAttribute('aria-label', '파레트 20칸 중 ' + slots.filter(Boolean).length + '칸이 찼어요');
+      fig.innerHTML = pool.fillPct + '<small>%</small>';
+      legend.innerHTML = perItem.map(p =>
+        '<li><i style="--c:' + (colors[p.it.id] || 'var(--ink-3)') + '"></i><span>' + p.it.name.replace(/\s*\d+kg$/, '') + '</span><b>' + p.kg.toLocaleString('ko-KR') + 'kg</b></li>'
+      ).join('');
+    }
+    const baseRenderAll = renderAll;
+    renderAll = function() { baseRenderAll(); renderSharedOverview(); renderHeroPallet(); };
+    const baseSwitchMode = switchMode;
+    switchMode = function(mode) {
+      baseSwitchMode(mode);
+      if (mode === 'admin') document.getElementById('admin-view').style.display = 'flex';
+      document.getElementById('workspace-heading').textContent = mode === 'admin' ? '이번 주 묶음 운영' : '이번 주 생두 주문';
+      document.querySelector('.rp-hero').hidden = mode === 'admin';
+      document.querySelectorAll('.mode-tab').forEach(b => b.setAttribute('aria-pressed', b.classList.contains('active')));
+    };
+    const baseRenderOwner = renderOwnerView;
+    renderOwnerView = function() {
+      baseRenderOwner();
+      document.querySelectorAll('.quick-step-btn').forEach((b, i) => { b.innerHTML = '<span class="rp-step-index">' + String(i + 1).padStart(2, '0') + '</span><span>' + ['주문 시작','명세서 확인','소진 예상','묶음 현황','가격 비교','참여 완료'][i] + '</span>'; if (i + 1 === state.currentStep) b.setAttribute('aria-current', 'step'); });
+      document.querySelectorAll('.step-dot.active').forEach(b => b.setAttribute('aria-current', 'step'));
+      renderSharedOverview();
+      renderHeroPallet();
+    };
+    // 공유 페이지는 인쇄를 막으므로 인쇄 버튼을 숨기고 안내만 남김
+    if (isInSharedPage()) {
+      document.getElementById('btn-print-rfq').hidden = true;
+      document.getElementById('rfq-feedback').textContent = '인쇄는 원본 파일을 열어서 할 수 있어요.';
+    }
+    document.getElementById('step-content').setAttribute('aria-live', 'polite');
+    document.querySelectorAll('.mode-tab').forEach(b => b.setAttribute('aria-pressed', b.classList.contains('active')));
+    renderAll();
+  </script>
+</body>
+</html>

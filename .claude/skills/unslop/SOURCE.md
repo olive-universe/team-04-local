@@ -1,0 +1,4 @@
+- 출처: https://github.com/heydamir/unslop/tree/main/skills/unslop
+- 만든 사람: Damir Sokolovsky (@heydamir) · CC BY 4.0 (출처 표시 필요)
+- 커밋: 620163e (2026-11-15)
+- 받은 날: 2026-11-24 · 원본 그대로 복사, 고치지 않음

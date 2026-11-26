@@ -1,0 +1,5 @@
+- 출처: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+- 원래 위치: uupm/.claude/skills/ui-ux-pro-max
+- 커밋: f2f7266 (2026-11-24)
+- 받은 날: 2026-11-24 · 원본 그대로 복사, 고치지 않음
+- 라이선스: MIT (LICENSE)

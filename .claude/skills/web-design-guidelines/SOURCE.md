@@ -1,0 +1,5 @@
+- 출처: https://github.com/vercel-labs/agent-skills
+- 원래 위치: vercel/skills/web-design-guidelines
+- 커밋: 5a37a63 (2026-11-20)
+- 받은 날: 2026-11-24 · 원본 그대로 복사, 고치지 않음
+- 라이선스: 저장소에 LICENSE 파일 없음 [확인 필요: 사용 조건]

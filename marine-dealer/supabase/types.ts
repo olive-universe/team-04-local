@@ -20,6 +20,7 @@ export interface Listing {
   risk_client: number; signals: Signal[];          // 화면이 계산한 점수
   risk_server: number | null; signals_server: Signal[]; // 002: 서버가 다시 계산한 점수 (상태는 이것으로 정함)
   shots: string[] | null;          // 002: 필수 사진 7부위 체크
+  hash_verified: boolean;          // 004: 서버(Edge Function)에서 사진 지문을 직접 재계산·검증했는지 여부
   status: Status; created_at: string;
   // 003
   vessel_class: VesselClass; tonnage: number | null; fishing_licenses: string[];
@@ -73,5 +74,5 @@ export interface Offer {
   status: 'sent' | 'accepted' | 'declined'; created_at: string;
 }
 
-/** 관리자 기록 (002) — 003의 배지·단계 변경도 'badge:…', 'stage:…'로 여기에 남는다 */
-export interface AdminAction { id: number; listing_id: string; admin_id: string; from_status: string; to_status: string; note: string; at: string }
+/** 관리자 기록 (002, 004에서 매물 삭제 후에도 보존) — 003의 배지·단계 변경도 'badge:…', 'stage:…'로 여기에 남는다 */
+export interface AdminAction { id: number; listing_id: string | null; listing_ref: string | null; listing_name: string; admin_id: string; from_status: string; to_status: string; note: string; at: string }

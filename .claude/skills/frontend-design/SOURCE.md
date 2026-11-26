@@ -1,0 +1,4 @@
+- 출처: https://github.com/anthropics/skills/tree/main/skills/frontend-design
+- 커밋: e4bb5d9 (2026-11-16)
+- 받은 날: 2026-11-24 · 원본 그대로 복사, 고치지 않음
+- 라이선스: LICENSE.txt

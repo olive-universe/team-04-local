@@ -12,7 +12,7 @@ const OUT = path.join(root, 'assets/fonts/PretendardVariable-subset.woff2');
 
 const set = new Set();
 // 1) 화면 파일 안의 모든 글자
-for (const f of ['index.html', 'pitch.html']) {
+for (const f of ['index.html']) {
   const p = path.join(root, f);
   if (fs.existsSync(p)) for (const ch of fs.readFileSync(p, 'utf8')) set.add(ch);
 }

@@ -1,0 +1,5 @@
+- 출처: https://github.com/pbakaus/impeccable
+- 원래 위치: imp/.claude/skills/impeccable
+- 커밋: b49177d (2026-11-18)
+- 받은 날: 2026-11-24 · 원본 그대로 복사, 고치지 않음
+- 라이선스: Apache 2.0 (LICENSE, NOTICE.md)
