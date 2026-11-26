@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-EgEzGlhRPsNVFBV+DqpUqKJBZ/BkEmZLi0dytmq+Fc4='; style-src 'unsafe-inline'; img-src 'self' data: blob: file: https://cjyeupxawxockywampnk.supabase.co; font-src 'self'; manifest-src 'self' file:; worker-src 'self'; connect-src https://cjyeupxawxockywampnk.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KfiHP3u9gOUxY/ovYurNykhmRL4qzyXBWuEEuOMTR9M='; style-src 'unsafe-inline'; img-src 'self' data: blob: file: https://cjyeupxawxockywampnk.supabase.co; font-src 'self'; manifest-src 'self' file:; worker-src 'self'; connect-src https://cjyeupxawxockywampnk.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>마린딜러 MarineDealer · 시연용 프로토타입</title>
 <link rel="icon" href="./assets/logo-64.png">
@@ -568,6 +568,12 @@ dialog.dlg::backdrop{background:rgba(18,29,63,.55)}
 .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
 @media(max-width:560px){.fgrid{grid-template-columns:1fr}}
 .fgrid .full{grid-column:1/-1}
+.sf-reg{border:1px solid #d5dde3;border-radius:16px;padding:12px 14px;background:#fff}
+.sf-reg-hint{margin:6px 0 0;font-size:.85rem;color:#4a5568}
+.sf-reg ul{margin:8px 0 0;padding-left:1.1em}
+.sf-reg li{margin:2px 0}
+.sf-reg .ok{color:#17725f}.sf-reg .diff{color:#a33a1c;font-weight:600}
+.sf-reg .src{font-size:.8rem;color:#4a5568;margin-top:6px}
 .fgrid label,.disc4 label{display:grid;gap:5px;font-size:13px;font-weight:700;color:var(--g-11)}
 .fgrid input,.fgrid select,.disc4 select{font:inherit;font-weight:600;color:var(--g-12);border:1px solid var(--g-4);border-radius:8px;padding:10px 12px;background:#fff}
 .fgrid input:focus,.fgrid select:focus,.disc4 select:focus{border-color:var(--navy);outline:2px solid var(--sea-3)}
@@ -1037,8 +1043,10 @@ h1,h2,h3,.hero h1,.pd-model,.price,.pd-price .price,.lcard .pr,.lcard .nm,.sell 
     <div class="fgrid">
       <label><span data-i18n="sf.type"></span><select name="type" id="sfType"></select></label>
       <label><span data-i18n="sf.nm"></span><input name="nm" maxlength="20" autocomplete="off" required></label>
+      <label><span data-i18n="sf.clsgn"></span><input name="clsgn" id="sfClsgn" maxlength="10" autocomplete="off" spellcheck="false"></label>
       <label><span data-i18n="sf.ft"></span><input name="ft" type="number" inputmode="numeric" min="8" max="150" required></label>
       <label><span data-i18n="sf.yr"></span><input name="yr" type="number" inputmode="numeric" min="1970" max="2026" required></label>
+      <div class="full sf-reg" id="sfReg"><button class="btn ghost" type="button" id="sfRegBtn" data-i18n="sf.regBtn"></button><p class="sf-reg-hint" data-i18n="sf.regHint"></p><div id="sfRegOut" aria-live="polite"></div></div>
       <label><span data-i18n="sf.port"></span><select name="port" id="sfPort"></select></label>
       <label><span data-i18n="sf.man"></span><input name="man" type="number" inputmode="numeric" min="100" max="9999999" required></label>
       <label class="full"><span data-i18n="sf.photos"></span><input name="photos" id="sfPhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple required></label>
@@ -2308,9 +2316,38 @@ function fillSellForm(){
   $('#sfPort').innerHTML=PORTS.map(k=>`<option value="${k}">${t('port.'+k)}</option>`).join('');
   $$('#sellForm fieldset select').forEach(sel=>{ const v=sel.value||'no'; sel.innerHTML=['no','yes','unk'].map(o=>`<option value="${o}">${t('o.'+o)}</option>`).join(''); sel.value=v; });
 }
-function openSell(){ fillSellForm(); $('#sellForm').hidden=false; $('#sellResult').hidden=true; $('#ferr').textContent=''; const d=$('#sellDlg'); if(d.showModal) d.showModal(); else d.setAttribute('open',''); $('#sellForm [name=nm]').focus(); }
+function openSell(){ fillSellForm(); $('#sfRegOut').innerHTML=''; $('#sellForm').hidden=false; $('#sellResult').hidden=true; $('#ferr').textContent=''; const d=$('#sellDlg'); if(d.showModal) d.showModal(); else d.setAttribute('open',''); $('#sellForm [name=nm]').focus(); }
 $('#sellBtn').addEventListener('click',openSell);
 $('#sellClose').addEventListener('click',()=>$('#sellDlg').close());
+/* 공적 기록 대조 (해양수산부 선박제원 · 서버 함수 lookup-vessel · 2026-11-26)
+   키는 서버에만 있다. 한글 선박명 검색은 결과가 맞지 않아 호출부호 또는 영문명만 보낸다. */
+$('#sfRegBtn').addEventListener('click',async()=>{
+  const out=$('#sfRegOut'), fm=$('#sellForm');
+  const cs=fm.clsgn.value.trim().toUpperCase(), nm=fm.nm.value.trim();
+  let qs='';
+  if(/^[A-Z0-9]{2,10}$/.test(cs)) qs='clsgn='+encodeURIComponent(cs);
+  else if(/^[A-Za-z0-9][A-Za-z0-9 .\-]{1,39}$/.test(nm)) qs='eng='+encodeURIComponent(nm.toUpperCase());
+  if(!qs){ out.innerHTML=`<p class="diff">${esc(t('reg.need'))}</p>`; return; }
+  const btn=$('#sfRegBtn'); btn.disabled=true; out.innerHTML=`<p>${esc(t('reg.busy'))}</p>`;
+  try{
+    const r=await fetch(SB.url+'/functions/v1/lookup-vessel?'+qs,{headers:{apikey:SB.key},signal:AbortSignal.timeout(15000)});
+    if(!r.ok) throw new Error('http '+r.status);
+    const d=await r.json(); const it=(d.items||[])[0];
+    if(!it){ out.innerHTML=`<p>${esc(t('reg.none'))}</p>`; return; }
+    const ft=Number(fm.ft.value), yr=Number(fm.yr.value), by=Number(String(it.built||'').slice(0,4));
+    const mark=ok=>ok==null?'':` <span class="${ok?'ok':'diff'}">· ${esc(t(ok?'reg.same':'reg.diff'))}</span>`;
+    const lenOk=(ft>0&&it.totalLengthM)?Math.abs(ft*0.3048-it.totalLengthM)/it.totalLengthM<=0.05:null;
+    const yrOk=(yr>0&&by)?yr===by:null;
+    const name=[it.korName,it.engName].filter((x,i,a)=>x&&a.indexOf(x)===i).join(' / ');
+    out.innerHTML=`<p><b>${esc(t('reg.found'))}</b>: ${esc(name)} (${esc(it.clsgn)})</p><ul>
+<li>${esc(t('reg.kind'))}: ${esc(it.kind)}</li>
+<li>${esc(t('reg.ton'))}: ${esc(it.grossTon??'-')}</li>
+<li>${esc(t('reg.len'))}: ${esc(it.totalLengthM??'-')} m${it.totalLengthM?` (${esc((it.totalLengthM/0.3048).toFixed(1))} ft)`:''}${mark(lenOk)}</li>
+<li>${esc(t('reg.built'))}: ${esc(it.built||'-')}${mark(yrOk)}</li></ul>
+<p class="src">${esc(t('reg.src'))}</p>`;
+  }catch(_){ out.innerHTML=`<p class="diff">${esc(t('reg.err'))}</p>`; }
+  finally{ btn.disabled=false; }
+});
 $('#sfPhotos').addEventListener('change',e=>{ $$('#sfPrev img').forEach(i=>URL.revokeObjectURL(i.src)); $('#sfPrev').innerHTML=''; [...e.target.files].slice(0,6).forEach(f=>{ const im=document.createElement('img'); im.alt=f.name; im.src=URL.createObjectURL(f); $('#sfPrev').appendChild(im); }); });
 $('#sellForm').addEventListener('submit',async e=>{
   e.preventDefault(); const fm=e.target, v=Object.fromEntries(new FormData(fm)); const files=[...$('#sfPhotos').files]; const err=$('#ferr');
@@ -2375,6 +2412,10 @@ Object.assign(I18N.ko,{'sf.busyBtn':'저장 중…','err.save':'저장하지 못
 Object.assign(I18N.en,{'sf.busyBtn':'Saving…','err.save':'Could not save. Please try again in a moment.','toast.notSaved':'Listed, but not saved on this device. It will disappear after a reload.','toast.loadFail':'Could not load your saved listings. Try reloading.','net.off':'You are offline. Only saved screens are available.','net.back':'Back online.'});
 Object.assign(I18N.ja,{'sf.busyBtn':'保存中…','err.save':'保存できませんでした。少し待ってからもう一度押してください。','toast.notSaved':'登録はできましたが、この端末に保存できませんでした。再読み込みすると消えます。','toast.loadFail':'保存した物件を読み込めませんでした。再読み込みしてください。','net.off':'インターネットに接続されていません。保存済みの画面のみ表示されます。','net.back':'インターネットに再接続しました。'});
 Object.assign(I18N.zh,{'sf.busyBtn':'保存中…','err.save':'未能保存。请稍后再试。','toast.notSaved':'已登记,但未能保存到本设备。刷新后会消失。','toast.loadFail':'无法加载已保存的船只。请刷新页面。','net.off':'网络已断开,仅显示已保存的页面。','net.back':'网络已恢复。'});
+Object.assign(I18N.ko,{'sf.clsgn':'호출부호 (선택)','sf.regBtn':'공적 기록과 대조','sf.regHint':'해양수산부 선박제원 기록에서 톤수·길이·건조연도를 불러와 입력값과 비교해요. 호출부호가 없으면 영문 배 이름으로 찾아요.','reg.busy':'공적 기록을 찾는 중…','reg.none':'공적 기록에서 이 배를 찾지 못했어요. 수상레저안전법으로만 등록한 배는 없을 수 있어요. 등록증 사진은 검수 때 사람이 확인해요.','reg.need':'호출부호나 영문 배 이름을 적어 주세요.','reg.err':'지금은 공적 기록을 불러올 수 없어요. 잠시 뒤 다시 눌러 주세요.','reg.found':'공적 기록','reg.kind':'선종','reg.ton':'총톤수','reg.len':'전체 길이','reg.built':'건조','reg.same':'입력값과 맞아요','reg.diff':'입력값과 달라요','reg.src':'출처: 해양수산부_선박제원정보 서비스 (공공데이터포털). 대조 결과는 참고용이며 최종 확인은 현장 검수에서 합니다.'});
+Object.assign(I18N.en,{'sf.clsgn':'Call sign (optional)','sf.regBtn':'Check public record','sf.regHint':'Loads tonnage, length and build year from the Ministry of Oceans and Fisheries ship record and compares them with your entry. Without a call sign, the English boat name is used.','reg.busy':'Looking up the public record…','reg.none':'No public record found for this boat. Boats registered only as leisure craft may be missing. The registration certificate is checked by a person at inspection.','reg.need':'Enter a call sign or the English boat name.','reg.err':'The public record is unavailable right now. Please try again shortly.','reg.found':'Public record','reg.kind':'Type','reg.ton':'Gross tonnage','reg.len':'Overall length','reg.built':'Built','reg.same':'Matches your entry','reg.diff':'Differs from your entry','reg.src':'Source: Ministry of Oceans and Fisheries ship specification service (data.go.kr). For reference only; final check at on-site inspection.'});
+Object.assign(I18N.ja,{'sf.clsgn':'呼出符号(任意)','sf.regBtn':'公的記録と照合','sf.regHint':'海洋水産部の船舶諸元記録からトン数・長さ・建造年を読み込み、入力値と比べます。呼出符号がなければ英字の船名で探します。','reg.busy':'公的記録を検索中…','reg.none':'公的記録でこの船が見つかりませんでした。水上レジャー機具としてのみ登録された船は含まれないことがあります。登録証の写真は検査時に人が確認します。','reg.need':'呼出符号か英字の船名を入力してください。','reg.err':'今は公的記録を読み込めません。少し待ってからもう一度押してください。','reg.found':'公的記録','reg.kind':'船種','reg.ton':'総トン数','reg.len':'全長','reg.built':'建造','reg.same':'入力値と一致','reg.diff':'入力値と異なります','reg.src':'出典:海洋水産部 船舶諸元情報サービス(公共データポータル)。照合結果は参考用で、最終確認は現場検査で行います。'});
+Object.assign(I18N.zh,{'sf.clsgn':'呼号(选填)','sf.regBtn':'核对公共记录','sf.regHint':'从海洋水产部船舶规格记录读取吨位、长度和建造年份,并与您的输入比较。没有呼号时用英文船名查找。','reg.busy':'正在查找公共记录…','reg.none':'公共记录中未找到这艘船。仅登记为水上休闲器具的船可能不在其中。登记证照片在检验时由人工确认。','reg.need':'请填写呼号或英文船名。','reg.err':'暂时无法读取公共记录,请稍后再试。','reg.found':'公共记录','reg.kind':'船型','reg.ton':'总吨位','reg.len':'总长','reg.built':'建造','reg.same':'与输入一致','reg.diff':'与输入不同','reg.src':'来源:海洋水产部船舶规格信息服务(公共数据门户)。核对结果仅供参考,最终以现场检验为准。'});
 /* ================= 서버 연결 (Supabase · S2 · 2026-11-25) =================
    라이브러리 없이 fetch로 직접 부른다. 화면에 넣는 키는 공개용(publishable) 키뿐이다.
    누가 무엇을 볼 수 있는지는 서버의 잠금장치(RLS, supabase/schema.sql)가 정한다. 화면은 믿지 않는다. */
