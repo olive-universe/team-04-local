@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FjEUPRPe2HivJLRfmFv4n8+mnIk2kiI7R6Xjif3ZBvQ='; style-src 'unsafe-inline'; img-src 'self' data: blob: file: https://cjyeupxawxockywampnk.supabase.co; font-src 'self'; manifest-src 'self' file:; worker-src 'self'; connect-src https://cjyeupxawxockywampnk.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zh79djgwIa0eRKNV98MGBaaA2b1b/R8QOFtFchLxghI='; style-src 'unsafe-inline'; img-src 'self' data: blob: file: https://cjyeupxawxockywampnk.supabase.co; font-src 'self'; manifest-src 'self' file:; worker-src 'self'; connect-src https://cjyeupxawxockywampnk.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>마린딜러 MarineDealer · 시연용 프로토타입</title>
 <link rel="icon" href="./assets/logo-64.png">
@@ -2442,7 +2442,9 @@ const SB={url:'https://cjyeupxawxockywampnk.supabase.co',key:'sb_publishable_27r
     const r=await fetch(`${SB.url}/storage/v1/object/${SB.bucket}/${path}`,{method:'POST',headers:{apikey:SB.key,Authorization:'Bearer '+tk,'Content-Type':file.type,'x-upsert':'false'},body:file});
     if(!r.ok){ const j=await r.json().catch(()=>({})); throw new Error(j.message||('upload '+r.status)); } return path; },
   pub(path){ return `${SB.url}/storage/v1/object/public/${SB.bucket}/${path.split('/').map(encodeURIComponent).join('/')}`; },
-  rpc(fn,args={}){ return SB.rest('rpc/'+fn,{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify(args)}); }
+  rpc(fn,args={}){ return SB.rest('rpc/'+fn,{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify(args)}); },
+  async fn(name,body){ const r=await fetch(`${SB.url}/functions/v1/${name}`,{method:'POST',headers:{apikey:SB.key,'Content-Type':'application/json'},body:JSON.stringify(body)});
+    const j=await r.json().catch(()=>({})); if(!r.ok) throw Object.assign(new Error(j.error||('HTTP '+r.status)),{code:j.error}); return j; }
 };
 const EXT={'image/jpeg':'jpg','image/png':'png','image/webp':'webp'};
 async function saveServer(r,files,v){
@@ -2455,6 +2457,10 @@ async function saveServer(r,files,v){
   /* 상태와 점수는 서버가 다시 계산한다 (supabase/002-admin-server-score.sql). 화면 점수 대신 서버 값을 받아 쓴다. */
   try{ const [s]=await SB.rest(`listings?select=status,risk_server,signals_server&id=eq.${encodeURIComponent(row.id)}`);
     if(s){ row.status=s.status; if(s.risk_server!=null){ r.risk=s.risk_server; r.signals=s.signals_server; r.serverScored=true; } } }catch(_){}
+  /* 서버가 사진을 직접 읽어 지문을 다시 계산 (화면이 보낸 지문을 그대로 믿지 않음, 2026-11-26).
+     시간이 걸리고 등록 결과에는 영향 안 주므로 기다리지 않는다. 실패해도 등록은 그대로 된다.
+     관리자가 검수할 때 한 번 더 확인·재시도할 수 있다 (관리자 검수 창 'hv.btn'). */
+  SB.fn('verify-photo-hashes',{listing_id:row.id}).catch(()=>{});
   return row;
 }
 const fromRow=x=>({id:x.id,type:x.boat_type,nm:x.name,ft:+x.length_ft,yr:x.year,port:x.port,man:+x.price_man,
@@ -2673,11 +2679,16 @@ async function paintAdmin(){
         <p><b>${esc(t('ad.score'))} ${esc(x.risk_server??'-')}</b> <span class="muted">(${esc(t('ad.client'))} ${esc(x.risk_client)})</span></p>
         ${sig.length?`<ul class="adm-sig">${sig.map(s=>`<li>${esc(LANG==='ko'?s.ko:s.en)} <b>+${esc(s.p)}</b></li>`).join('')}</ul>`:''}
         <p class="${nameDiff?'ferr':'muted'}">${esc(t('ad.owner'))}: ${esc(x.reg_owner??'-')} · ${esc(t('ad.idname'))}: ${esc(x.id_name??'-')}${nameDiff?' · '+esc(t('ad.diff')):''}</p>
+        <p class="${x.hash_verified?'muted':'ferr'}">${x.hash_verified?esc(t('hv.ok')):esc(t('hv.no'))} <button class="btn ghost" type="button" data-hv="${esc(x.id)}">${esc(t('hv.btn'))}</button></p>
         <div class="row">${btn('approved','primary')}${btn('blocked','danger')}${btn('pending','')}<button class="btn" type="button" data-insp="${esc(x.id)}" data-nm="${esc(x.name)}">${esc(t('in.open'))}</button></div>
       </div></article>`; }).join('');
 }
 $('#admBody').addEventListener('click',async e=>{
   const ib=e.target.closest('[data-insp]'); if(ib){ openInspector(ib.dataset.insp,ib.dataset.nm); return; }
+  const hv=e.target.closest('[data-hv]'); if(hv){ hv.disabled=true; hv.textContent=t('hv.busy');
+    try{ await SB.fn('verify-photo-hashes',{listing_id:hv.dataset.hv}); toast(t('hv.ok2')); }
+    catch(_){ toast(t('hv.fail'),4500); }
+    paintAdmin(); return; }
   const b=e.target.closest('[data-adm]'); if(!b) return;
   const st=b.dataset.adm, id=b.dataset.id; $$('#admBody [data-adm]').forEach(x=>x.disabled=true);
   try{ await SB.rpc('admin_set_status',{p_id:id,p_status:st,p_note:''}); toast(t('ad.ok.'+st));
@@ -2695,6 +2706,10 @@ Object.assign(I18N.ko,{'ad.btn':'관리자','ad.title':'관리자 검수','ad.no
 Object.assign(I18N.en,{'ad.btn':'Admin','ad.title':'Admin review','ad.note':'Every change to published / hidden / pending is logged on the server. Scores are recalculated by the server (weights are design assumptions).','ad.empty':'No listings to review.','ad.e.load':'Could not load the list. Check that this is an admin account.','ad.e.set':'Could not change it. Please try again shortly.','ad.st.pending':'Pending','ad.st.approved':'Published','ad.st.blocked':'Hidden','ad.to.approved':'Publish','ad.to.blocked':'Hide','ad.to.pending':'Back to pending','ad.ok.approved':'Published. Others can now see and bid on it.','ad.ok.blocked':'Hidden.','ad.ok.pending':'Moved back to pending.','ad.score':'Server score','ad.client':'screen score','ad.owner':'Registered owner','ad.idname':'Verified name','ad.diff':'names differ','ad.bids':'{{n}} bid(s)'});
 Object.assign(I18N.ja,{'ad.btn':'管理者','ad.title':'管理者の検査','ad.note':'公開・非表示・検査待ちへの変更はすべてサーバーに記録されます。点数はサーバーが計算し直した値です(重みは設計上の仮定)。','ad.empty':'検査する物件はありません。','ad.e.load':'一覧を読み込めませんでした。管理者アカウントか確認してください。','ad.e.set':'変更できませんでした。','ad.st.pending':'検査待ち','ad.st.approved':'公開','ad.st.blocked':'非表示','ad.to.approved':'公開する','ad.to.blocked':'非表示にする','ad.to.pending':'検査待ちに戻す','ad.ok.approved':'公開しました。','ad.ok.blocked':'非表示にしました。','ad.ok.pending':'検査待ちに戻しました。','ad.score':'サーバー点数','ad.client':'画面の点数','ad.owner':'登録名義','ad.idname':'本人確認の名前','ad.diff':'名前が違います','ad.bids':'入札 {{n}}件'});
 Object.assign(I18N.zh,{'ad.btn':'管理员','ad.title':'管理员审核','ad.note':'每次改为公开、停止展示或待检验都会记录在服务器上。分数由服务器重新计算(权重为设计假设)。','ad.empty':'没有待审核的船。','ad.e.load':'无法加载列表。请确认是管理员账号。','ad.e.set':'未能更改,请稍后再试。','ad.st.pending':'待检验','ad.st.approved':'已公开','ad.st.blocked':'停止展示','ad.to.approved':'公开','ad.to.blocked':'停止展示','ad.to.pending':'退回待检验','ad.ok.approved':'已公开。','ad.ok.blocked':'已停止展示。','ad.ok.pending':'已退回待检验。','ad.score':'服务器分数','ad.client':'页面分数','ad.owner':'登记名义','ad.idname':'实名','ad.diff':'名字不一致','ad.bids':'出价 {{n}}条'});
+Object.assign(I18N.ko,{'hv.ok':'서버가 사진 지문을 확인했어요','hv.no':'서버 확인 전 (화면이 보낸 값)','hv.btn':'서버 지문 다시 확인','hv.busy':'확인 중…','hv.ok2':'서버가 사진을 다시 읽어 지문을 확인했어요.','hv.fail':'확인하지 못했어요. 잠시 뒤 다시 해 주세요.'});
+Object.assign(I18N.en,{'hv.ok':'Server has verified the photo fingerprints','hv.no':'Not yet verified by server (screen-reported value)','hv.btn':'Re-verify on server','hv.busy':'Checking…','hv.ok2':'Server re-read the photos and verified the fingerprints.','hv.fail':'Could not verify. Please try again shortly.'});
+Object.assign(I18N.ja,{'hv.ok':'サーバーが写真の指紋を確認済みです','hv.no':'サーバー未確認(画面が送った値)','hv.btn':'サーバーで再確認','hv.busy':'確認中…','hv.ok2':'サーバーが写真を読み直して指紋を確認しました。','hv.fail':'確認できませんでした。'});
+Object.assign(I18N.zh,{'hv.ok':'服务器已核实照片指纹','hv.no':'服务器尚未核实(页面上传的值)','hv.btn':'让服务器重新核实','hv.busy':'核实中…','hv.ok2':'服务器已重新读取照片并核实指纹。','hv.fail':'未能核实,请稍后再试。'});
 
 /* ===== 3순위: 검수원 41항목 입력 화면 (시연 매물 로컬 저장 + 관리자 서버 저장) ===== */
 let inspTarget=null;
