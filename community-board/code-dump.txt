@@ -1,0 +1,1473 @@
+﻿=== C:\Users\GG\OneDrive\Documents\llm-academy\community-board\prisma\schema.prisma ===
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id       String      @id @default(cuid()) // Supabase Auth user.id瑜?洹몃?濡??
+  nickname String
+  level    Int         @default(1)
+  posts    BoardPost[]
+  votes    PostVote[]
+  comments Comment[]
+
+  @@map("users")
+}
+
+model BoardPost {
+  id           String     @id @default(cuid())
+  title        String
+  content      String
+  authorId     String
+  author       User       @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  viewCount    Int        @default(0)
+  commentCount Int        @default(0)
+  upvotes      Int        @default(0)
+  downvotes    Int        @default(0)
+  netScore     Int        @default(0) // ?쒖텛泥?= upvotes - downvotes
+  isPopular    Boolean    @default(false)
+  category     String     @default("general") // 嫄곕옒 ?④퀎 遺꾨쪟. ?덉슜 媛믪? src/types/board.ts BOARD_CATEGORIES
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  votes        PostVote[]
+  comments     Comment[]
+
+  @@index([isPopular, createdAt(sort: Desc)])
+  @@index([createdAt(sort: Desc)])
+  @@index([category, createdAt(sort: Desc)])
+  @@index([authorId])
+  @@map("board_posts")
+}
+
+model PostVote {
+  id        String    @id @default(cuid())
+  postId    String
+  userId    String
+  value     Int // 1 = 異붿쿇, -1 = 鍮꾩텛泥?  createdAt DateTime  @default(now())
+  post      BoardPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([postId, userId])
+  @@index([userId])
+  @@map("post_votes")
+}
+
+model Comment {
+  id        String    @id @default(cuid())
+  postId    String
+  authorId  String
+  content   String
+  createdAt DateTime  @default(now())
+  post      BoardPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  author    User      @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  @@index([postId, createdAt])
+  @@index([authorId])
+  @@map("comments")
+}
+=== C:\Users\GG\OneDrive\Documents\llm-academy\community-board\src\app\actions\auth.ts ===
+"use server";
+
+import { redirect } from "next/navigation";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
+import type { AuthState } from "@/types/board";
+
+const PASSWORD_MIN = 8;
+
+function readCredentials(formData: FormData) {
+  return {
+    email: String(formData.get("email") ?? "").trim(),
+    password: String(formData.get("password") ?? ""),
+  };
+}
+
+/** ?대찓?셋룸퉬諛踰덊샇濡?濡쒓렇?? ?깃났?섎㈃ /board濡??대룞 */
+export async function signIn(_prev: AuthState, formData: FormData): Promise<AuthState> {
+  const { email, password } = readCredentials(formData);
+  if (!email || !password) return { ok: false, message: "?대찓?쇨낵 鍮꾨?踰덊샇瑜??곸뼱 二쇱꽭??", email };
+
+  const supabase = await createSupabaseServerClient();
+  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  if (error) {
+    // ?대찓?쇱씠 ?녿뒗吏 鍮꾨?踰덊샇媛 ??몃뒗吏???쇰????뚮젮 二쇱? ?딆쓬
+    return { ok: false, message: "?대찓???먮뒗 鍮꾨?踰덊샇媛 留욎? ?딆븘??", email };
+  }
+  redirect("/board");
+}
+
+/** 媛?? ?대찓???뺤씤??耳쒖졇 ?덉쑝硫??몄뀡??諛붾줈 ???앷린誘濡??덈궡 硫붿떆吏瑜??뚮젮以?*/
+export async function signUp(_prev: AuthState, formData: FormData): Promise<AuthState> {
+  const { email, password } = readCredentials(formData);
+  if (!email) return { ok: false, message: "?대찓?쇱쓣 ?곸뼱 二쇱꽭??", email };
+  if (password.length < PASSWORD_MIN) {
+    return { ok: false, message: `鍮꾨?踰덊샇??${PASSWORD_MIN}???댁긽?댁뼱???댁슂.`, email };
+  }
+
+  const supabase = await createSupabaseServerClient();
+  const { data, error } = await supabase.auth.signUp({ email, password });
+  if (error) return { ok: false, message: "媛?낇븯吏 紐삵뻽?댁슂. ?대찓?쇱쓣 ?뺤씤?섍퀬 ?ㅼ떆 ??二쇱꽭??", email };
+
+  if (!data.session) {
+    return { ok: true, message: "?뺤씤 硫붿씪??蹂대깉?댁슂. 硫붿씪??留곹겕瑜??꾨Ⅸ ??濡쒓렇?명빐 二쇱꽭??" };
+  }
+  redirect("/board");
+}
+
+/** 濡쒓렇?꾩썐 */
+export async function signOut() {
+  const supabase = await createSupabaseServerClient();
+  await supabase.auth.signOut();
+  redirect("/board");
+}
+=== C:\Users\GG\OneDrive\Documents\llm-academy\community-board\src\app\actions\board-comment.ts ===
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { prisma } from "@/lib/prisma";
+import { getCurrentUserId } from "@/lib/auth";
+import { COMMENT_MAX, type CommentState } from "@/types/board";
+
+/**
+ * ?볤? ??? 湲 id??bind濡?諛쏆쓬: createComment.bind(null, postId)
+ * Server Action? ?붾㈃ 諛뽰뿉?쒕룄 遺덈┫ ???덉쑝??濡쒓렇?맞룰????샕룰? 議댁옱瑜??ш린???ㅼ떆 ?뺤씤??
+ */
+export async function createComment(postId: string, _prev: CommentState, formData: FormData): Promise<CommentState> {
+  const userId = await getCurrentUserId();
+  if (!userId) return { ok: false, message: "濡쒓렇?명븯硫??볤????????덉뼱??" };
+
+  const content = String(formData.get("content") ?? "").trim();
+  if (!content) return { ok: false, message: "?볤? ?댁슜???곸뼱 二쇱꽭??", content };
+  if (content.length > COMMENT_MAX) {
+    return { ok: false, message: `?볤?? ${COMMENT_MAX}?먭퉴吏 ?????덉뼱??`, content };
+  }
+  if (typeof postId !== "string" || !postId) return { ok: false, message: "?섎せ???붿껌?댁뿉??", content };
+
+  try {
+    const saved = await prisma.$transaction(async (tx) => {
+      const post = await tx.boardPost.findUnique({ where: { id: postId }, select: { id: true } });
+      if (!post) return false;
+
+      // 泥섏쓬 湲???곕뒗 ?щ엺?대㈃ User 以꾩쓣 留뚮벀 (Supabase Auth id 洹몃?濡?
+      await tx.user.upsert({
+        where: { id: userId },
+        create: { id: userId, nickname: `?뚯썝${userId.slice(0, 4)}` },
+        update: {},
+      });
+      await tx.comment.create({ data: { postId, authorId: userId, content } });
+      await tx.boardPost.update({ where: { id: postId }, data: { commentCount: { increment: 1 } } });
+      return true;
+    });
+    if (!saved) return { ok: false, message: "湲??李얠쓣 ???놁뼱??", content };
+  } catch (err) {
+    console.error("[createComment]", err);
+    return { ok: false, message: "?볤?????ν븯吏 紐삵뻽?댁슂. ?ㅼ떆 ?뚮윭 二쇱꽭??", content };
+  }
+
+  revalidatePath(`/board/${postId}`);
+  revalidatePath("/board");
+  return { ok: true, message: "?볤????щ졇?댁슂." };
+}
+
+/** 湲???댁뿀????議고쉶??+1 (?붾㈃???대┛ ????踰덈쭔 遺由? */
+export async function increaseViewCount(postId: string): Promise<void> {
+  if (typeof postId !== "string" || !postId) return;
+  try {
+    await prisma.boardPost.update({ where: { id: postId }, data: { viewCount: { increment: 1 } } });
+  } catch {
+    // 湲???녾굅??DB ?ㅻ쪟?щ룄 ?붾㈃?먮뒗 ?곹뼢 ?놁쓬
+  }
+}
+=== C:\Users\GG\OneDrive\Documents\llm-academy\community-board\src\app\actions\board-create.ts ===
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { prisma } from "@/lib/prisma";
+import { getCurrentUserId } from "@/lib/auth";
+import { POST_CONTENT_MAX, POST_TITLE_MAX, isBoardCategory, type CreatePostState } from "@/types/board";
+
+/**
+ * ??湲 ??? ?깃났?섎㈃ /board濡??대룞(redirect), ?ㅽ뙣?섎㈃ ?ㅻ쪟 硫붿떆吏瑜??뚮젮以?
+ * Server Action? ?붾㈃ 諛뽰뿉?쒕룄 遺덈┫ ???덉쑝??濡쒓렇?맞룰????섎? ?ш린???ㅼ떆 ?뺤씤??
+ */
+export async function createPost(_prev: CreatePostState, formData: FormData): Promise<CreatePostState> {
+  const userId = await getCurrentUserId();
+  if (!userId) return { ok: false, message: "濡쒓렇?명븯硫?湲???????덉뼱??" };
+
+  const rawCategory = formData.get("category");
+  const category = isBoardCategory(rawCategory) ? rawCategory : "general";
+  const title = String(formData.get("title") ?? "").trim();
+  const content = String(formData.get("content") ?? "").trim();
+
+  if (!title) return { ok: false, message: "?쒕ぉ???곸뼱 二쇱꽭??", title, content };
+  if (title.length > POST_TITLE_MAX) {
+    return { ok: false, message: `?쒕ぉ? ${POST_TITLE_MAX}?먭퉴吏 ?????덉뼱??`, title, content };
+  }
+  if (!content) return { ok: false, message: "?댁슜???곸뼱 二쇱꽭??", title, content };
+  if (content.length > POST_CONTENT_MAX) {
+    return { ok: false, message: `?댁슜? ${POST_CONTENT_MAX}?먭퉴吏 ?????덉뼱??`, title, content };
+  }
+
+  try {
+    // 泥섏쓬 湲 ?곕뒗 ?щ엺?대㈃ User 以꾩쓣 留뚮벀 (Supabase Auth id 洹몃?濡?
+    await prisma.user.upsert({
+      where: { id: userId },
+      create: { id: userId, nickname: `?뚯썝${userId.slice(0, 4)}` },
+      update: {},
+    });
+    await prisma.boardPost.create({ data: { title, content, authorId: userId, category } });
+  } catch (err) {
+    console.error("[createPost]", err);
+    return { ok: false, message: "湲????ν븯吏 紐삵뻽?댁슂. ?ㅼ떆 ?뚮윭 二쇱꽭??", title, content };
+  }
+
+  revalidatePath("/board");
+  redirect("/board"); // ?섏???諛⑹떇?대씪 try 諛뽰뿉 ??}
+=== C:\Users\GG\OneDrive\Documents\llm-academy\community-board\src\app\actions\board-vote.ts ===
+"use server";
+
+import { prisma } from "@/lib/prisma";
+import { getCurrentUserId } from "@/lib/auth";
+import { POPULAR_NET_SCORE, type MyVote, type VoteResult, type VoteValue } from "@/types/board";
+
+/**
+ * 異붿쿇(1) / 鍮꾩텛泥?-1).
+ * 媛숈? 踰꾪듉???ㅼ떆 ?꾨Ⅴ硫?痍⑥냼, 諛섎? 踰꾪듉???꾨Ⅴ硫?諛붽퓞.
+ * ???щ엺????湲????????DB??@@unique([postId, userId])媛 留덉?留됱쑝濡?留됱븘 以?
+ */
+export async function voteOnPost(postId: string, value: VoteValue): Promise<VoteResult> {
+  // Server Action? ?붾㈃ 諛뽰뿉??POST濡쒕룄 遺덈┫ ???덉쑝???덉뿉??濡쒓렇?맞룹엯?μ쓣 ?ㅼ떆 ?뺤씤
+  const userId = await getCurrentUserId();
+  if (!userId) return { ok: false, reason: "unauthorized", message: "濡쒓렇?명븯硫?異붿쿇?????덉뼱??" };
+  if (typeof postId !== "string" || (value !== 1 && value !== -1)) {
+    return { ok: false, reason: "error", message: "?섎せ???붿껌?댁뿉??" };
+  }
+
+  try {
+    return await prisma.$transaction(async (tx) => {
+      const post = await tx.boardPost.findUnique({ where: { id: postId }, select: { id: true } });
+      if (!post) return { ok: false, reason: "not_found", message: "湲??李얠쓣 ???놁뼱??" } as const;
+
+      // 泥섏쓬 ?ы몴?섎뒗 ?щ엺?대㈃ User 以꾩쓣 留뚮벀 (Supabase Auth id 洹몃?濡?
+      await tx.user.upsert({
+        where: { id: userId },
+        create: { id: userId, nickname: `?뚯썝${userId.slice(0, 4)}` },
+        update: {},
+      });
+
+      const existing = await tx.postVote.findUnique({
+        where: { postId_userId: { postId, userId } },
+      });
+
+      let up = 0;
+      let down = 0;
+      let myVote: MyVote;
+
+      if (existing?.value === value) {
+        // 媛숈? 踰꾪듉 ??痍⑥냼
+        await tx.postVote.delete({ where: { id: existing.id } });
+        if (value === 1) up = -1;
+        else down = -1;
+        myVote = 0;
+      } else if (existing) {
+        // 諛섎? 踰꾪듉 ??諛붽퓞
+        await tx.postVote.update({ where: { id: existing.id }, data: { value } });
+        up = value === 1 ? 1 : -1;
+        down = value === -1 ? 1 : -1;
+        myVote = value;
+      } else {
+        await tx.postVote.create({ data: { postId, userId, value } });
+        if (value === 1) up = 1;
+        else down = 1;
+        myVote = value;
+      }
+
+      const updated = await tx.boardPost.update({
+        where: { id: postId },
+        data: {
+          upvotes: { increment: up },
+          downvotes: { increment: down },
+          netScore: { increment: up - down },
+        },
+        select: { upvotes: true, downvotes: true, netScore: true, isPopular: true },
+      });
+
+      // ?쒖텛泥쒖씠 湲곗????섏쑝硫??멸린湲濡??щ┝ (??踰??щ씪媛硫??대━吏 ?딆쓬)
+      let isPopular = updated.isPopular;
+      if (!isPopular && updated.netScore >= POPULAR_NET_SCORE) {
+        await tx.boardPost.update({ where: { id: postId }, data: { isPopular: true } });
+        isPopular = true;
+      }
+
+      return { ok: true, counts: { ...updated, isPopular }, myVote } as const;
+    });
+  } catch (err) {
+    console.error("[voteOnPost]", err);
+    return { ok: false, reason: "error", message: "異붿쿇????ν븯吏 紐삵뻽?댁슂. ?ㅼ떆 ?뚮윭 二쇱꽭??" };
+  }
+}
+=== C:\Users\GG\OneDrive\Documents\llm-academy\community-board\src\app\board\new\page.tsx ===
+import { Suspense } from "react";
+import type { Metadata } from "next";
+import { NewPostForm } from "@/components/features/board/new-post-form";
+import { isBoardCategory } from "@/types/board";
+
+export const metadata: Metadata = { title: "湲?곌린" };
+
+/** 遺꾨쪟 移⑹뿉???섏뼱?ㅻ㈃(?c=inspection) 洹?遺꾨쪟瑜?誘몃━ 怨⑤씪 ??*/
+async function FormWithDefault({ searchParams }: { searchParams: PageProps<"/board/new">["searchParams"] }) {
+  const { c } = await searchParams;
+  const raw = Array.isArray(c) ? c[0] : c;
+  return <NewPostForm defaultCategory={isBoardCategory(raw) ? raw : "general"} />;
+}
+
+export default function NewPostPage(props: PageProps<"/board/new">) {
+  return (
+    <main className="mx-auto w-full max-w-4xl px-4 py-6">
+      <h1 className="mb-3 text-lg font-bold text-navy">湲?곌린</h1>
+      <Suspense fallback={null}>
+        <FormWithDefault searchParams={props.searchParams} />
+      </Suspense>
+    </main>
+  );
+}
+=== C:\Users\GG\OneDrive\Documents\llm-academy\community-board\src\app\board\[id]\page.tsx ===
+import { Suspense } from "react";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowLeft, Eye, MessageSquare } from "lucide-react";
+import { prisma } from "@/lib/prisma";
+import { getCurrentUserId } from "@/lib/auth";
+import { CommentForm } from "@/components/features/board/comment-form";
+import { ViewTracker } from "@/components/features/board/view-tracker";
+import { categoryLabel } from "@/types/board";
+
+const dateFormat = new Intl.DateTimeFormat("ko-KR", {
+  timeZone: "Asia/Seoul",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+  hour: "2-digit",
+  minute: "2-digit",
+  hour12: false,
+});
+
+async function PostDetail({ params }: { params: PageProps<"/board/[id]">["params"] }) {
+  const { id } = await params;
+  const userId = await getCurrentUserId();
+
+  const post = await prisma.boardPost.findUnique({
+    where: { id },
+    select: {
+      id: true,
+      title: true,
+      content: true,
+      category: true,
+      viewCount: true,
+      commentCount: true,
+      upvotes: true,
+      downvotes: true,
+      createdAt: true,
+      author: { select: { nickname: true, level: true } },
+      comments: {
+        orderBy: { createdAt: "asc" },
+        select: { id: true, content: true, createdAt: true, author: { select: { nickname: true } } },
+      },
+    },
+  });
+  if (!post) notFound();
+
+  return (
+    <>
+      <ViewTracker postId={post.id} />
+      <article className="rounded-md border border-slate-200 bg-white">
+        <header className="border-b border-slate-200 px-4 py-3">
+          <p className="mb-1">
+            <Link
+              href={`/board?c=${post.category}`}
+              className="rounded-md border border-slate-200 px-1.5 py-0.5 text-[11px] text-slate-600 hover:border-slate-400"
+            >
+              {categoryLabel(post.category)}
+            </Link>
+          </p>
+          <h1 className="text-lg font-bold text-navy">{post.title}</h1>
+          <p className="mt-1 flex flex-wrap items-center gap-x-3 text-xs text-slate-500">
+            <span>
+              <span className="mr-1 text-[11px] text-slate-400">Lv.{post.author.level}</span>
+              {post.author.nickname}
+            </span>
+            <span className="tabular-nums">{dateFormat.format(post.createdAt)}</span>
+            <span className="inline-flex items-center gap-0.5 tabular-nums">
+              <Eye className="size-3" strokeWidth={1.5} aria-hidden />
+              {post.viewCount.toLocaleString("ko-KR")}
+            </span>
+          </p>
+        </header>
+        {/* React媛 湲?먮? ?댁뒪耳?댄봽?섎?濡??ъ슜?먭? ??HTML? ?ㅽ뻾?섏? ?딆쓬 */}
+        <div className="whitespace-pre-wrap break-words px-4 py-4 text-sm leading-relaxed">{post.content}</div>
+      </article>
+
+      <section className="mt-6" aria-labelledby="comments-title">
+        <h2 id="comments-title" className="mb-2 flex items-center gap-1 text-sm font-bold text-navy">
+          <MessageSquare className="size-4" strokeWidth={1.5} aria-hidden />
+          ?볤? <span className="tabular-nums">{post.comments.length}</span>
+        </h2>
+        {post.comments.length > 0 ? (
+          <ul className="mb-3 divide-y divide-slate-200 rounded-md border border-slate-200 bg-white">
+            {post.comments.map((c) => (
+              <li key={c.id} className="px-4 py-3">
+                <p className="text-xs text-slate-500">
+                  <span className="font-medium text-slate-700">{c.author.nickname}</span>
+                  <span className="ml-2 tabular-nums">{dateFormat.format(c.createdAt)}</span>
+                </p>
+                <p className="mt-1 whitespace-pre-wrap break-words text-sm">{c.content}</p>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="mb-3 rounded-md border border-slate-200 bg-white px-4 py-6 text-center text-sm text-slate-500">
+            ?꾩쭅 ?볤????놁뼱??
+          </p>
+        )}
+        <CommentForm postId={post.id} loggedIn={Boolean(userId)} />
+      </section>
+    </>
+  );
+}
+
+export default function PostPage(props: PageProps<"/board/[id]">) {
+  return (
+    <main className="mx-auto w-full max-w-4xl px-4 py-6">
+      <Link href="/board" className="mb-3 inline-flex items-center gap-1 text-sm text-slate-600 hover:text-navy">
+        <ArrowLeft className="size-4" strokeWidth={1.5} aria-hidden />
+        紐⑸줉?쇰줈
+      </Link>
+      <Suspense fallback={<p className="py-10 text-center text-sm text-slate-500">湲??遺덈윭?ㅻ뒗 以묅?/p>}>
+        <PostDetail params={props.params} />
+      </Suspense>
+    </main>
+  );
+}
+=== C:\Users\GG\OneDrive\Documents\llm-academy\community-board\src\app\board\page.tsx ===
+import { Suspense } from "react";
+import Link from "next/link";
+import type { Metadata } from "next";
+import { prisma } from "@/lib/prisma";
+import { getCurrentUserId } from "@/lib/auth";
+import { signOut } from "@/app/actions/auth";
+import { CoinpanBoardTable } from "@/components/features/board/coinpan-board-table";
+import { BOARD_CATEGORIES, isBoardCategory, type BoardCategoryId, type BoardPostRow, type MyVote } from "@/types/board";
+
+export const metadata: Metadata = { title: "寃뚯떆?? };
+
+const PAGE_SIZE = 50;
+
+/** 泥?紐⑸줉? ?쒕쾭?먯꽌 ?쎌뼱 ?대씪?댁뼵???쒕줈 ?섍? (濡쒓렇??荑좏궎瑜??쎌쑝誘濡?Suspense ?덉뿉?? */
+async function BoardData({ category }: { category: BoardCategoryId | null }) {
+  const userId = await getCurrentUserId();
+
+  const posts = await prisma.boardPost.findMany({
+    where: category ? { category } : undefined,
+    orderBy: { createdAt: "desc" },
+    take: PAGE_SIZE,
+    select: {
+      id: true,
+      title: true,
+      viewCount: true,
+      commentCount: true,
+      upvotes: true,
+      downvotes: true,
+      netScore: true,
+      isPopular: true,
+      category: true,
+      createdAt: true,
+      author: { select: { nickname: true, level: true } },
+      // 濡쒓렇?명뻽?쇰㈃ ?닿? ?꾨Ⅸ ?쒕쭔 媛숈씠 媛?몄샂
+      votes: { where: { userId: userId ?? "" }, select: { value: true }, take: 1 },
+    },
+  });
+
+  const rows: BoardPostRow[] = posts.map((p) => ({
+    id: p.id,
+    title: p.title,
+    authorNickname: p.author.nickname,
+    authorLevel: p.author.level,
+    viewCount: p.viewCount,
+    commentCount: p.commentCount,
+    upvotes: p.upvotes,
+    downvotes: p.downvotes,
+    netScore: p.netScore,
+    isPopular: p.isPopular,
+    category: p.category,
+    createdAt: p.createdAt.toISOString(),
+    myVote: (userId ? (p.votes[0]?.value ?? 0) : 0) as MyVote,
+  }));
+
+  return <CoinpanBoardTable initialPosts={rows} />;
+}
+
+/** 濡쒓렇???곹깭???곕씪 濡쒓렇??留곹겕 ?먮뒗 濡쒓렇?꾩썐 踰꾪듉 */
+async function AuthButton() {
+  const userId = await getCurrentUserId();
+  if (!userId) {
+    return (
+      <Link href="/login" className="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm">
+        濡쒓렇??      </Link>
+    );
+  }
+  return (
+    <form action={signOut}>
+      <button type="submit" className="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm">
+        濡쒓렇?꾩썐
+      </button>
+    </form>
+  );
+}
+
+/** 嫄곕옒 ?④퀎 遺꾨쪟 移? 二쇱냼(?c=)濡?嫄몃윭???덈줈怨좎묠쨌怨듭쑀?대룄 媛숈? ?붾㈃???섏샂 */
+function CategoryChips({ active }: { active: BoardCategoryId | null }) {
+  const chip = "rounded-md border px-3 py-1.5 text-sm";
+  const on = "border-navy bg-navy text-white";
+  const off = "border-slate-200 bg-white text-slate-700 hover:border-slate-400";
+  return (
+    <nav aria-label="嫄곕옒 ?④퀎蹂?蹂닿린" className="mb-3 flex flex-wrap gap-1.5">
+      <Link href="/board" aria-current={active === null ? "page" : undefined} className={`${chip} ${active === null ? on : off}`}>
+        ?꾩껜
+      </Link>
+      {BOARD_CATEGORIES.map((c) => (
+        <Link
+          key={c.id}
+          href={`/board?c=${c.id}`}
+          title={c.hint}
+          aria-current={active === c.id ? "page" : undefined}
+          className={`${chip} ${active === c.id ? on : off}`}
+        >
+          {c.label}
+        </Link>
+      ))}
+    </nav>
+  );
+}
+
+async function BoardContent({ searchParams }: { searchParams: PageProps<"/board">["searchParams"] }) {
+  const { c } = await searchParams;
+  const raw = Array.isArray(c) ? c[0] : c;
+  const category = isBoardCategory(raw) ? raw : null;
+
+  return (
+    <>
+      <div className="mb-3 flex items-start justify-between gap-3">
+        <div>
+          <h1 className="text-lg font-bold text-navy">寃뚯떆??/h1>
+          {/* [?쒖븞] ??以??뚭컻. ?ㅼ젣 臾멸뎄??????뺤젙 */}
+          <p className="mt-0.5 text-sm text-slate-600">以묎퀬 ?뷀듃쨌蹂댄듃 嫄곕옒 寃쏀뿕怨?吏덈Ц??嫄곕옒 ?④퀎蹂꾨줈 ?섎닠??</p>
+        </div>
+        <div className="flex shrink-0 items-center gap-2">
+          <Link
+            href={category ? `/board/new?c=${category}` : "/board/new"}
+            className="rounded-md bg-navy px-3 py-1.5 text-sm text-white"
+          >
+            湲?곌린
+          </Link>
+          <Suspense fallback={null}>
+            <AuthButton />
+          </Suspense>
+        </div>
+      </div>
+
+      <CategoryChips active={category} />
+
+      {/* [?ㅺ퀎 媛?? ?덈궡臾? 踰뺣졊쨌湲곌? ?덉감??[?뺤씤 ?꾩슂]???좉퀬 湲곌? ?대쫫쨌踰덊샇???곸? ?딆쓬 */}
+      <ul className="mb-3 list-disc space-y-0.5 rounded-md border border-slate-200 bg-white px-8 py-2.5 text-xs text-slate-600">
+        <li>??寃뚯떆?먯쓽 湲? ?댁슜??媛쒖씤??寃쏀뿕쨌?섍껄?대ŉ, 留덈┛?쒕윭媛 ?뺤씤?섍굅??寃?섑븳 ?댁슜???꾨떃?덈떎.</li>
+        <li>?ш린媛 ?섏떖?섏뼱??&quot;?ш린&quot;濡??⑥젙?섏? 留먭퀬 &quot;?섏떖 嫄곕옒&quot;濡??곸뼱 二쇱꽭??</li>
+        <li>?좉퀬???쇳빐瑜?蹂?遺꾩씠 怨듭떇 湲곌???吏곸젒 ?댁빞 ?⑸땲?? 留덈┛?쒕윭???섏궗湲곌????꾨떃?덈떎.</li>
+      </ul>
+
+      <Suspense fallback={<p className="py-10 text-center text-sm text-slate-500">湲 紐⑸줉??遺덈윭?ㅻ뒗 以묅?/p>}>
+        <BoardData category={category} />
+      </Suspense>
+    </>
+  );
+}
+
+export default function BoardPage(props: PageProps<"/board">) {
+  return (
+    <main className="mx-auto w-full max-w-4xl px-4 py-6">
+      <Suspense fallback={<p className="py-10 text-center text-sm text-slate-500">遺덈윭?ㅻ뒗 以묅?/p>}>
+        <BoardContent searchParams={props.searchParams} />
+      </Suspense>
+    </main>
+  );
+}
+=== C:\Users\GG\OneDrive\Documents\llm-academy\community-board\src\app\login\page.tsx ===
+import type { Metadata } from "next";
+import { LoginForm } from "@/components/features/auth/login-form";
+
+export const metadata: Metadata = { title: "濡쒓렇?? };
+
+export default function LoginPage() {
+  return (
+    <main className="mx-auto w-full max-w-sm px-4 py-10">
+      <h1 className="mb-4 text-lg font-bold">濡쒓렇??/h1>
+      <LoginForm />
+    </main>
+  );
+}
+=== C:\Users\GG\OneDrive\Documents\llm-academy\community-board\src\app\globals.css ===
+@import "tailwindcss";
+
+/* 留덈┛?쒕윭 ?붿옄??洹쒖튃 (marine-dealer/DESIGN-RULES.md): 諛곌꼍 #F8F9FA 쨌 二쇱슂 湲?먃룸쾭??#0B192C 쨌 ?뚮몢由?#E2E8F0 */
+@font-face {
+  font-family: "Pretendard Variable";
+  font-weight: 45 920;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/PretendardVariable-subset.woff2") format("woff2-variations"),
+    url("/fonts/PretendardVariable-subset.woff2") format("woff2");
+}
+
+:root {
+  --background: #f8f9fa;
+  --foreground: #0b192c;
+  --border: #e2e8f0;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-navy: #0b192c;
+  --font-sans: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR",
+    system-ui, sans-serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  letter-spacing: -0.02em;
+}
+
+/* 紐⑤뱺 移몄쓽 湲곕낯 ?뚮몢由щ뒗 1px #E2E8F0 */
+*,
+::after,
+::before {
+  border-color: var(--border);
+}
+=== C:\Users\GG\OneDrive\Documents\llm-academy\community-board\src\app\layout.tsx ===
+import type { Metadata } from "next";
+import { Toaster } from "sonner";
+import { SiteHeader } from "@/components/features/site-header";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: { default: "留덈┛?쒕윭 而ㅻ??덊떚", template: "%s 쨌 留덈┛?쒕윭 而ㅻ??덊떚" },
+  description: "留덈┛?쒕윭 ?댁슜?먭? 以묎퀬 ?뷀듃쨌蹂댄듃 嫄곕옒 寃쏀뿕怨?吏덈Ц???섎늻??而ㅻ??덊떚",
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html lang="ko" className="h-full antialiased">
+      <body className="min-h-full flex flex-col">
+        <SiteHeader />
+        {children}
+        {/* 異붿쿇 ?ㅽ뙣쨌濡쒓렇???꾩슂 ?뚮┝ */}
+        <Toaster richColors position="top-center" />
+      </body>
+    </html>
+  );
+}
+=== C:\Users\GG\OneDrive\Documents\llm-academy\community-board\src\app\page.tsx ===
+import { redirect } from "next/navigation";
+
+/** 泥??붾㈃? 寃뚯떆??*/
+export default function Home() {
+  redirect("/board");
+}
+=== C:\Users\GG\OneDrive\Documents\llm-academy\community-board\src\components\features\auth\login-form.tsx ===
+"use client";
+
+import { useActionState, useState } from "react";
+import Link from "next/link";
+import { signIn, signUp } from "@/app/actions/auth";
+import type { AuthState } from "@/types/board";
+
+export function LoginForm() {
+  const [mode, setMode] = useState<"signin" | "signup">("signin");
+  const [state, formAction, pending] = useActionState<AuthState, FormData>(
+    mode === "signin" ? signIn : signUp,
+    null,
+  );
+  const isSignup = mode === "signup";
+
+  return (
+    <form action={formAction} className="space-y-3">
+      <div>
+        <label htmlFor="email" className="mb-1 block text-sm font-medium">
+          ?대찓??        </label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          required
+          autoComplete="email"
+          defaultValue={state?.email}
+          className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+        />
+      </div>
+      <div>
+        <label htmlFor="password" className="mb-1 block text-sm font-medium">
+          鍮꾨?踰덊샇{isSignup && " (8???댁긽)"}
+        </label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          required
+          minLength={isSignup ? 8 : undefined}
+          autoComplete={isSignup ? "new-password" : "current-password"}
+          className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+        />
+      </div>
+
+      {state && (
+        <p role="alert" className={`text-sm ${state.ok ? "text-green-700" : "text-red-600"}`}>
+          {state.message}
+        </p>
+      )}
+
+      <button
+        type="submit"
+        disabled={pending}
+        className="w-full rounded-md bg-navy px-4 py-2 text-sm text-white disabled:opacity-50"
+      >
+        {pending ? "?좉퉸留뚯슂?? : isSignup ? "媛?낇븯湲? : "濡쒓렇??}
+      </button>
+
+      <div className="flex justify-between text-sm text-slate-600">
+        <button type="button" onClick={() => setMode(isSignup ? "signin" : "signup")} className="underline">
+          {isSignup ? "?대? 怨꾩젙???덉뼱?? : "泥섏쓬?댁뿉??(媛??"}
+        </button>
+        <Link href="/board" className="underline">
+          寃뚯떆?먯쑝濡?        </Link>
+      </div>
+    </form>
+  );
+}
+=== C:\Users\GG\OneDrive\Documents\llm-academy\community-board\src\components\features\board\coinpan-board-table.tsx ===
+"use client";
+
+import { useCallback, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import {
+  createColumnHelper,
+  createSortedRowModel,
+  rowSortingFeature,
+  sortFns,
+  tableFeatures,
+  useTable,
+} from "@tanstack/react-table";
+import { ArrowDown, ArrowUp, ArrowUpDown, Flame, MessageSquare } from "lucide-react";
+import { subscribeToBoardPosts } from "@/lib/realtime/board-realtime";
+import { OptimisticVoteButton } from "@/components/features/board/optimistic-vote-button";
+import { categoryLabel, type BoardPostRow, type MyVote, type VoteCounts } from "@/types/board";
+
+// features쨌helper???뚮뜑留덈떎 ?덈줈 留뚮뱾吏 ?딄쾶 紐⑤뱢 諛뽰뿉 ??(TanStack Table v9 沅뚯옣)
+const features = tableFeatures({
+  rowSortingFeature,
+  sortedRowModel: createSortedRowModel(),
+  sortFns,
+});
+const helper = createColumnHelper<typeof features, BoardPostRow>();
+
+type Tab = "all" | "popular";
+
+const TABS: ReadonlyArray<readonly [Tab, string]> = [
+  ["all", "?꾩껜湲"],
+  ["popular", "?멸린湲"],
+];
+
+const timeFmt = new Intl.DateTimeFormat("ko-KR", {
+  timeZone: "Asia/Seoul",
+  hour: "2-digit",
+  minute: "2-digit",
+  hour12: false,
+});
+const dateFmt = new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", month: "2-digit", day: "2-digit" });
+const dayKey = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul" });
+
+/** ?ㅻ뒛 湲? ??遺? 洹??꾩? ????*/
+function formatPostDate(iso: string) {
+  const d = new Date(iso);
+  return dayKey.format(d) === dayKey.format(new Date()) ? timeFmt.format(d) : dateFmt.format(d);
+}
+
+type Props = { initialPosts: BoardPostRow[] };
+
+export function CoinpanBoardTable({ initialPosts }: Props) {
+  const router = useRouter();
+  const [posts, setPosts] = useState(initialPosts);
+  const [tab, setTab] = useState<Tab>("all");
+
+  // ?쒕쾭媛 ??紐⑸줉??二쇰㈃(router.refresh ?? 洹멸구濡?諛붽퓞 (?뚮뜑 以묒뿉 鍮꾧탳?댁꽌 諛붽씀??React 沅뚯옣 諛⑹떇)
+  const [prevInitial, setPrevInitial] = useState(initialPosts);
+  if (prevInitial !== initialPosts) {
+    setPrevInitial(initialPosts);
+    setPosts(initialPosts);
+  }
+
+  const handleSettled = useCallback((postId: string, counts: VoteCounts, myVote: MyVote) => {
+    setPosts((prev) => prev.map((p) => (p.id === postId ? { ...p, ...counts, myVote } : p)));
+  }, []);
+
+  // ?ㅼ떆媛? ?ㅻⅨ ?щ엺???꾨Ⅸ 異붿쿇쨌議고쉶?샕룸뙎湲 ?섎? 諛붾줈 諛섏쁺 (???ы몴 ?쒖떆??洹몃?濡???
+  useEffect(
+    () =>
+      subscribeToBoardPosts({
+        onUpdate: (row) =>
+          setPosts((prev) =>
+            prev.map((p) =>
+              p.id === row.id
+                ? {
+                    ...p,
+                    viewCount: row.viewCount,
+                    commentCount: row.commentCount,
+                    upvotes: row.upvotes,
+                    downvotes: row.downvotes,
+                    netScore: row.netScore,
+                    isPopular: row.isPopular,
+                  }
+                : p,
+            ),
+          ),
+        // ??湲? 湲?댁씠 ?됰꽕?꾩씠 ?꾩슂?댁꽌 ?쒕쾭?먯꽌 紐⑸줉???ㅼ떆 諛쏆쓬
+        onInsert: () => router.refresh(),
+        onDelete: (id) => setPosts((prev) => prev.filter((p) => p.id !== id)),
+      }),
+    [router],
+  );
+
+  const data = useMemo(() => (tab === "popular" ? posts.filter((p) => p.isPopular) : posts), [posts, tab]);
+
+  const columns = useMemo(
+    () =>
+      helper.columns([
+        helper.accessor("title", {
+          header: "?쒕ぉ",
+          enableSorting: false,
+          cell: (info) => {
+            const post = info.row.original;
+            return (
+              <span className="flex min-w-0 items-center gap-1.5">
+                <span className="shrink-0 rounded-md border border-slate-200 px-1 text-[11px] text-slate-600">
+                  {categoryLabel(post.category)}
+                </span>
+                {post.isPopular && (
+                  <span className="inline-flex shrink-0 items-center gap-0.5 rounded-md bg-slate-100 px-1 text-[11px] font-semibold text-navy">
+                    <Flame className="size-3" aria-hidden />
+                    ?멸린
+                  </span>
+                )}
+                <Link href={`/board/${post.id}`} className="truncate hover:underline">
+                  {post.title}
+                </Link>
+                {post.commentCount > 0 && (
+                  <span className="inline-flex shrink-0 items-center gap-0.5 text-xs tabular-nums text-slate-500">
+                    <MessageSquare className="size-3" aria-hidden />
+                    {post.commentCount}
+                  </span>
+                )}
+              </span>
+            );
+          },
+        }),
+        helper.accessor("authorNickname", {
+          header: "湲?댁씠",
+          enableSorting: false,
+          cell: (info) => (
+            <span className="block truncate">
+              <span className="mr-1 text-[11px] text-slate-400">Lv.{info.row.original.authorLevel}</span>
+              {info.getValue()}
+            </span>
+          ),
+        }),
+        helper.accessor("createdAt", {
+          header: "?좎쭨",
+          cell: (info) => <span className="tabular-nums text-slate-500">{formatPostDate(info.getValue())}</span>,
+        }),
+        helper.accessor("viewCount", {
+          header: "議고쉶",
+          cell: (info) => (
+            <span className="tabular-nums text-slate-500">{info.getValue().toLocaleString("ko-KR")}</span>
+          ),
+        }),
+        helper.accessor("netScore", {
+          header: "異붿쿇",
+          cell: (info) => {
+            const p = info.row.original;
+            return (
+              <OptimisticVoteButton
+                postId={p.id}
+                counts={{ upvotes: p.upvotes, downvotes: p.downvotes, netScore: p.netScore, isPopular: p.isPopular }}
+                myVote={p.myVote}
+                onSettled={handleSettled}
+              />
+            );
+          },
+        }),
+      ]),
+    [handleSettled],
+  );
+
+  const table = useTable({ features, columns, data, getRowId: (row) => row.id });
+
+  return (
+    <section className="w-full">
+      <div role="tablist" aria-label="寃뚯떆??蹂닿린" className="mb-2 flex gap-1 text-sm">
+        {TABS.map(([key, label]) => (
+          <button
+            key={key}
+            role="tab"
+            type="button"
+            aria-selected={tab === key}
+            onClick={() => setTab(key)}
+            className={`rounded-md px-3 py-1 ${
+              tab === key ? "bg-navy text-white" : "text-slate-600 hover:bg-slate-100"
+            }`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
+      <div className="overflow-x-auto border-y border-slate-300">
+        <table className="w-full min-w-[640px] table-fixed text-[13px]">
+          <colgroup>
+            <col />
+            <col className="w-32" />
+            <col className="w-16" />
+            <col className="w-16" />
+            <col className="w-28" />
+          </colgroup>
+          <thead className="bg-slate-50 text-xs text-slate-600">
+            {table.getHeaderGroups().map((group) => (
+              <tr key={group.id}>
+                {group.headers.map((header) => {
+                  const canSort = header.column.getCanSort();
+                  const sorted = header.column.getIsSorted();
+                  return (
+                    <th
+                      key={header.id}
+                      scope="col"
+                      aria-sort={sorted === "asc" ? "ascending" : sorted === "desc" ? "descending" : undefined}
+                      className="px-2 py-1.5 text-left font-medium last:text-right"
+                    >
+                      {header.isPlaceholder ? null : canSort ? (
+                        <button
+                          type="button"
+                          onClick={header.column.getToggleSortingHandler()}
+                          className="inline-flex items-center gap-0.5 hover:text-navy"
+                        >
+                          <table.FlexRender header={header} />
+                          {sorted === "asc" ? (
+                            <ArrowUp className="size-3" aria-hidden />
+                          ) : sorted === "desc" ? (
+                            <ArrowDown className="size-3" aria-hidden />
+                          ) : (
+                            <ArrowUpDown className="size-3 opacity-40" aria-hidden />
+                          )}
+                        </button>
+                      ) : (
+                        <table.FlexRender header={header} />
+                      )}
+                    </th>
+                  );
+                })}
+              </tr>
+            ))}
+          </thead>
+          <tbody>
+            {table.getRowModel().rows.map((row) => (
+              <tr
+                key={row.id}
+                className={`border-t border-slate-200 hover:bg-slate-50 ${
+                  row.original.isPopular ? "bg-slate-50" : ""
+                }`}
+              >
+                {row.getAllCells().map((cell) => (
+                  <td key={cell.id} className="px-2 py-1 align-middle last:text-right">
+                    <table.FlexRender cell={cell} />
+                  </td>
+                ))}
+              </tr>
+            ))}
+            {data.length === 0 && (
+              <tr>
+                <td colSpan={5} className="px-2 py-10 text-center text-slate-500">
+                  {tab === "popular" ? "?꾩쭅 ?멸린湲???놁뼱??" : "?꾩쭅 湲???놁뼱??"}
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+=== C:\Users\GG\OneDrive\Documents\llm-academy\community-board\src\components\features\board\comment-form.tsx ===
+"use client";
+
+import { useActionState } from "react";
+import Link from "next/link";
+import { createComment } from "@/app/actions/board-comment";
+import { COMMENT_MAX, type CommentState } from "@/types/board";
+
+export function CommentForm({ postId, loggedIn }: { postId: string; loggedIn: boolean }) {
+  const [state, formAction, pending] = useActionState<CommentState, FormData>(
+    createComment.bind(null, postId),
+    null,
+  );
+
+  if (!loggedIn) {
+    return (
+      <p className="rounded-md border border-slate-200 bg-white px-3 py-3 text-sm text-slate-600">
+        ?볤????곕젮硫?" "}
+        <Link href="/login" className="font-medium text-navy underline">
+          濡쒓렇??        </Link>
+        ??二쇱꽭??
+      </p>
+    );
+  }
+
+  return (
+    <form action={formAction} className="space-y-2">
+      <label htmlFor="comment" className="sr-only">
+        ?볤?
+      </label>
+      <textarea
+        id="comment"
+        name="content"
+        required
+        rows={3}
+        maxLength={COMMENT_MAX}
+        placeholder="?볤????곸뼱 二쇱꽭??
+        defaultValue={state && !state.ok ? state.content : undefined}
+        className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm"
+      />
+      <div className="flex items-center justify-between">
+        <p role={state?.ok === false ? "alert" : "status"} className={`text-sm ${state?.ok ? "text-green-700" : "text-red-600"}`}>
+          {state?.message}
+        </p>
+        <button
+          type="submit"
+          disabled={pending}
+          className="rounded-md bg-navy px-4 py-1.5 text-sm text-white disabled:opacity-50"
+        >
+          {pending ? "???以묅? : "?볤? ?깅줉"}
+        </button>
+      </div>
+    </form>
+  );
+}
+=== C:\Users\GG\OneDrive\Documents\llm-academy\community-board\src\components\features\board\new-post-form.tsx ===
+"use client";
+
+import { useActionState } from "react";
+import Link from "next/link";
+import { createPost } from "@/app/actions/board-create";
+import {
+  BOARD_CATEGORIES,
+  POST_CONTENT_MAX,
+  POST_TITLE_MAX,
+  type BoardCategoryId,
+  type CreatePostState,
+} from "@/types/board";
+
+export function NewPostForm({ defaultCategory = "general" }: { defaultCategory?: BoardCategoryId }) {
+  const [state, formAction, pending] = useActionState<CreatePostState, FormData>(createPost, null);
+  const failed = state && !state.ok ? state : null;
+
+  return (
+    <form action={formAction} className="space-y-3">
+      <div>
+        <label htmlFor="category" className="mb-1 block text-sm font-medium">
+          遺꾨쪟
+        </label>
+        <select
+          id="category"
+          name="category"
+          defaultValue={defaultCategory}
+          className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm"
+        >
+          {BOARD_CATEGORIES.map((c) => (
+            <option key={c.id} value={c.id}>
+              {c.label} 쨌 {c.hint}
+            </option>
+          ))}
+        </select>
+      </div>
+      <div>
+        <label htmlFor="title" className="mb-1 block text-sm font-medium">
+          ?쒕ぉ
+        </label>
+        <input
+          id="title"
+          name="title"
+          required
+          maxLength={POST_TITLE_MAX}
+          defaultValue={failed?.title}
+          className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+        />
+      </div>
+      <div>
+        <label htmlFor="content" className="mb-1 block text-sm font-medium">
+          ?댁슜
+        </label>
+        <textarea
+          id="content"
+          name="content"
+          required
+          rows={12}
+          maxLength={POST_CONTENT_MAX}
+          defaultValue={failed?.content}
+          className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+        />
+      </div>
+
+      {failed && (
+        <p role="alert" className="text-sm text-red-600">
+          {failed.message}
+        </p>
+      )}
+
+      <div className="flex justify-end gap-2">
+        <Link href="/board" className="rounded-md border border-slate-300 px-4 py-2 text-sm">
+          痍⑥냼
+        </Link>
+        <button
+          type="submit"
+          disabled={pending}
+          className="rounded-md bg-navy px-4 py-2 text-sm text-white disabled:opacity-50"
+        >
+          {pending ? "???以묅? : "?깅줉"}
+        </button>
+      </div>
+    </form>
+  );
+}
+=== C:\Users\GG\OneDrive\Documents\llm-academy\community-board\src\components\features\board\optimistic-vote-button.tsx ===
+"use client";
+
+import { useOptimistic, useTransition } from "react";
+import { ThumbsDown, ThumbsUp } from "lucide-react";
+import { toast } from "sonner";
+import { voteOnPost } from "@/app/actions/board-vote";
+import type { MyVote, VoteCounts, VoteValue } from "@/types/board";
+
+type VoteState = VoteCounts & { myVote: MyVote };
+
+type Props = {
+  postId: string;
+  counts: VoteCounts;
+  myVote: MyVote;
+  /** ?쒕쾭媛 ?뺤젙??媛믪쓣 遺紐?紐⑸줉??諛섏쁺 */
+  onSettled: (postId: string, counts: VoteCounts, myVote: MyVote) => void;
+};
+
+/** ?꾨Ⅴ湲??꾩뿉 ?붾㈃?먯꽌 癒쇱? 諛붽퓭 蹂댁뿬 二쇰뒗 怨꾩궛 (?쒕쾭 寃곌낵媛 ?ㅻ㈃ 洹?媛믪쑝濡?諛붾? */
+function applyVote(state: VoteState, value: VoteValue): VoteState {
+  let { upvotes, downvotes } = state;
+  let myVote: MyVote;
+  if (state.myVote === value) {
+    if (value === 1) upvotes -= 1;
+    else downvotes -= 1;
+    myVote = 0;
+  } else {
+    if (state.myVote === 1) upvotes -= 1;
+    if (state.myVote === -1) downvotes -= 1;
+    if (value === 1) upvotes += 1;
+    else downvotes += 1;
+    myVote = value;
+  }
+  return { ...state, upvotes, downvotes, netScore: upvotes - downvotes, myVote };
+}
+
+export function OptimisticVoteButton({ postId, counts, myVote, onSettled }: Props) {
+  const base: VoteState = { ...counts, myVote };
+  const [optimistic, addOptimistic] = useOptimistic(base, applyVote);
+  const [isPending, startTransition] = useTransition();
+
+  function vote(value: VoteValue) {
+    startTransition(async () => {
+      addOptimistic(value);
+      const result = await voteOnPost(postId, value);
+      if (result.ok) {
+        onSettled(postId, result.counts, result.myVote);
+      } else {
+        // ?ㅽ뙣?섎㈃ useOptimistic???먮옒 媛믪쑝濡??섎룎由????댁쑀留??뚮젮 以?        toast.error(result.message);
+      }
+    });
+  }
+
+  return (
+    <div className="flex items-center justify-end gap-1" aria-busy={isPending}>
+      <button
+        type="button"
+        onClick={() => vote(1)}
+        aria-pressed={optimistic.myVote === 1}
+        aria-label={`異붿쿇 ${optimistic.upvotes}`}
+        className={`inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 tabular-nums transition-colors hover:bg-slate-100 ${
+          optimistic.myVote === 1 ? "font-semibold text-navy" : "text-slate-500"
+        }`}
+      >
+        <ThumbsUp className="size-3.5" aria-hidden />
+        {optimistic.upvotes}
+      </button>
+      <button
+        type="button"
+        onClick={() => vote(-1)}
+        aria-pressed={optimistic.myVote === -1}
+        aria-label={`鍮꾩텛泥?${optimistic.downvotes}`}
+        className={`inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 tabular-nums transition-colors hover:bg-slate-100 ${
+          optimistic.myVote === -1 ? "font-semibold text-slate-700" : "text-slate-400"
+        }`}
+      >
+        <ThumbsDown className="size-3.5" aria-hidden />
+        {optimistic.downvotes}
+      </button>
+    </div>
+  );
+}
+=== C:\Users\GG\OneDrive\Documents\llm-academy\community-board\src\components\features\board\view-tracker.tsx ===
+"use client";
+
+import { useEffect } from "react";
+import { increaseViewCount } from "@/app/actions/board-comment";
+
+/** 湲 ?붾㈃???대━硫?議고쉶?섎? ??踰??щ┝. 媛숈? ??뿉???덈줈 怨좎퀜???ㅼ떆 ?щ━吏 ?딆쓬 */
+export function ViewTracker({ postId }: { postId: string }) {
+  useEffect(() => {
+    const key = `viewed:${postId}`;
+    if (sessionStorage.getItem(key)) return;
+    sessionStorage.setItem(key, "1");
+    void increaseViewCount(postId);
+  }, [postId]);
+  return null;
+}
+=== C:\Users\GG\OneDrive\Documents\llm-academy\community-board\src\components\features\site-header.tsx ===
+import Image from "next/image";
+import Link from "next/link";
+
+/** 留덈┛?쒕윭 怨듯넻 癒몃━湲: 濡쒓퀬 + ?대쫫. ??諛뷀깢, 1px ?뚮몢由? 洹몃┝???놁쓬 */
+export function SiteHeader() {
+  return (
+    <header className="border-b border-slate-200 bg-white">
+      <div className="mx-auto flex w-full max-w-4xl items-center gap-2.5 px-4 py-2.5">
+        <Link href="/board" className="flex items-center gap-2.5" aria-label="留덈┛?쒕윭 而ㅻ??덊떚 ??>
+          <Image src="/logo-64.png" alt="" width={32} height={32} className="rounded-md" priority />
+          <span className="text-base font-bold text-navy">留덈┛?쒕윭</span>
+        </Link>
+        <span className="text-sm text-slate-500">而ㅻ??덊떚</span>
+      </div>
+    </header>
+  );
+}
+=== C:\Users\GG\OneDrive\Documents\llm-academy\community-board\src\lib\realtime\board-realtime.ts ===
+import type { RealtimeChannel, RealtimePostgresChangesPayload } from "@supabase/supabase-js";
+import { getSupabaseBrowserClient } from "@/lib/supabase/browser";
+import type { BoardPostRealtimeRow } from "@/types/board";
+
+type Handlers = {
+  onInsert?: (row: BoardPostRealtimeRow) => void;
+  onUpdate?: (row: BoardPostRealtimeRow) => void;
+  onDelete?: (id: string) => void;
+};
+
+/**
+ * board_posts ?쒖쓽 諛붾?以???湲쨌異붿쿇 ?샕룹“?뚯닔쨌?볤? ?????ㅼ떆媛꾩쑝濡?諛쏆쓬.
+ * ?뚮젮二쇰뒗 ?⑥닔瑜?遺瑜대㈃ 援щ룆???딆쓬 (useEffect ?뺣━ ?⑥닔濡??곌린).
+ * ?곕젮硫?Supabase?먯꽌 board_posts瑜?Realtime publication???ｌ뼱????(README 李멸퀬).
+ */
+export function subscribeToBoardPosts(handlers: Handlers): () => void {
+  const supabase = getSupabaseBrowserClient();
+  const channel: RealtimeChannel = supabase
+    .channel("board_posts_changes")
+    .on(
+      "postgres_changes",
+      { event: "*", schema: "public", table: "board_posts" },
+      (payload: RealtimePostgresChangesPayload<BoardPostRealtimeRow>) => {
+        if (payload.eventType === "INSERT") handlers.onInsert?.(payload.new);
+        else if (payload.eventType === "UPDATE") handlers.onUpdate?.(payload.new);
+        else if (payload.eventType === "DELETE" && payload.old.id) handlers.onDelete?.(payload.old.id);
+      },
+    )
+    .subscribe();
+
+  return () => {
+    void supabase.removeChannel(channel);
+  };
+}
+=== C:\Users\GG\OneDrive\Documents\llm-academy\community-board\src\lib\supabase\browser.ts ===
+import { createBrowserClient } from "@supabase/ssr";
+
+let client: ReturnType<typeof createBrowserClient> | undefined;
+
+/** 釉뚮씪?곗???Supabase ?대씪?댁뼵??(?섎굹留?留뚮뱾???ъ궗?? */
+export function getSupabaseBrowserClient() {
+  client ??= createBrowserClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+  );
+  return client;
+}
+=== C:\Users\GG\OneDrive\Documents\llm-academy\community-board\src\lib\supabase\server.ts ===
+import "server-only";
+import { cookies } from "next/headers";
+import { createServerClient } from "@supabase/ssr";
+
+/** ?쒕쾭(Server Component 쨌 Server Action)??Supabase ?대씪?댁뼵?? 濡쒓렇???몄뀡? 荑좏궎?먯꽌 ?쎌쓬 */
+export async function createSupabaseServerClient() {
+  const cookieStore = await cookies();
+  return createServerClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    {
+      cookies: {
+        getAll: () => cookieStore.getAll(),
+        setAll: (toSet) => {
+          try {
+            toSet.forEach(({ name, value, options }) => cookieStore.set(name, value, options));
+          } catch {
+            // Server Component ?덉뿉?쒕뒗 荑좏궎瑜?紐?? ???몄뀡 媛깆떊? Server Action쨌Route Handler?먯꽌 ?쇱뼱??          }
+        },
+      },
+    },
+  );
+}
+=== C:\Users\GG\OneDrive\Documents\llm-academy\community-board\src\lib\auth.ts ===
+import "server-only";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
+
+/**
+ * 吏湲?濡쒓렇?명븳 ?щ엺??id. 濡쒓렇?????덉쑝硫?null.
+ * Supabase Auth??user.id瑜?Prisma User.id濡?洹몃?濡??.
+ * getSession()???꾨땲??getUser()瑜??⑥꽌 ?좏겙??Supabase ?쒕쾭?먯꽌 ?ㅼ떆 ?뺤씤??
+ */
+export async function getCurrentUserId(): Promise<string | null> {
+  const supabase = await createSupabaseServerClient();
+  const { data, error } = await supabase.auth.getUser();
+  if (error || !data.user) return null;
+  return data.user.id;
+}
+=== C:\Users\GG\OneDrive\Documents\llm-academy\community-board\src\lib\prisma.ts ===
+import { PrismaPg } from "@prisma/adapter-pg";
+import { PrismaClient } from "@/generated/prisma/client";
+
+const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
+
+function createClient() {
+  const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });
+  return new PrismaClient({ adapter });
+}
+
+// 媛쒕컻 以???由щ줈?????곌껐??怨꾩냽 ?섏? ?딄쾶 ?섎굹留??
+export const prisma = globalForPrisma.prisma ?? createClient();
+if (process.env.NODE_ENV !== "production") globalForPrisma.prisma = prisma;
+=== C:\Users\GG\OneDrive\Documents\llm-academy\community-board\src\types\board.ts ===
+/**
+ * 湲 遺꾨쪟 = 留덈┛?쒕윭 嫄곕옒 媛?대뱶 ?④퀎 [?쒖븞: ?대쫫쨌?쒖꽌??????뺤젙]
+ * 留ㅼ닔 ???뺤씤 ??寃????怨꾩빟쨌紐낆쓽?댁쟾 ???몃룄 ??遺꾩웳쨌?좉퀬, 洹몃━怨??먯쑀.
+ */
+export const BOARD_CATEGORIES = [
+  { id: "prepurchase", label: "留ㅼ닔 ???뺤씤", hint: "??諛곕? 怨좊Ⅴ湲??꾩뿉 ?뚯븘蹂?寃? },
+  { id: "inspection", label: "寃??, hint: "?좎껜쨌?붿쭊쨌?쒕쪟 ?곹깭 ?뺤씤" },
+  { id: "contract", label: "怨꾩빟쨌紐낆쓽?댁쟾", hint: "怨꾩빟?? ?湲? ?깅줉 ?덉감" },
+  { id: "dispute", label: "遺꾩웳쨌?좉퀬", hint: "臾몄젣媛 ?앷꼈????(?뺤젙 ????섏떖?쇰줈)" },
+  { id: "delivery", label: "?몃룄", hint: "諛곕? ?섍꺼諛쏅뒗 怨쇱젙" },
+  { id: "general", label: "?먯쑀", hint: "洹?諛뽰쓽 ?댁빞湲? },
+] as const;
+
+export type BoardCategoryId = (typeof BOARD_CATEGORIES)[number]["id"];
+
+export function isBoardCategory(value: unknown): value is BoardCategoryId {
+  return BOARD_CATEGORIES.some((c) => c.id === value);
+}
+
+export function categoryLabel(id: string): string {
+  return BOARD_CATEGORIES.find((c) => c.id === id)?.label ?? "?먯쑀";
+}
+
+/** 異붿쿇 媛? 1 = 異붿쿇, -1 = 鍮꾩텛泥? 0 = ?ы몴 ????*/
+export type VoteValue = 1 | -1;
+export type MyVote = VoteValue | 0;
+
+/** 寃뚯떆??紐⑸줉 ??以?(?쒕쾭 ???대씪?댁뼵?몃줈 ?섍만 ???덇쾶 ?좎쭨??ISO 臾몄옄?? */
+export type BoardPostRow = {
+  id: string;
+  title: string;
+  authorNickname: string;
+  authorLevel: number;
+  viewCount: number;
+  commentCount: number;
+  upvotes: number;
+  downvotes: number;
+  netScore: number;
+  isPopular: boolean;
+  category: string;
+  createdAt: string;
+  myVote: MyVote;
+};
+
+/** 異붿쿇 踰꾪듉???ㅻ（???レ옄 臾띠쓬 */
+export type VoteCounts = Pick<BoardPostRow, "upvotes" | "downvotes" | "netScore" | "isPopular">;
+
+export type VoteResult =
+  | { ok: true; counts: VoteCounts; myVote: MyVote }
+  | { ok: false; reason: "unauthorized" | "not_found" | "error"; message: string };
+
+/** Supabase Realtime(Postgres Changes)濡??ㅼ뼱?ㅻ뒗 board_posts ??*/
+export type BoardPostRealtimeRow = {
+  id: string;
+  title: string;
+  authorId: string;
+  viewCount: number;
+  commentCount: number;
+  upvotes: number;
+  downvotes: number;
+  netScore: number;
+  isPopular: boolean;
+  createdAt: string;
+};
+
+/** 濡쒓렇?맞룰??????곹깭. ?깃났?섎㈃ 蹂댄넻 redirect ?섍퀬, 硫붿씪 ?뺤씤 ?덈궡留?ok濡??뚯븘??*/
+export type AuthState = { ok: boolean; message: string; email?: string } | null;
+
+/** ?볤? 湲?????쒕룄 [?ㅺ퀎 媛?? ?댁쁺?섎ŉ 議곗젙] */
+export const COMMENT_MAX = 500;
+
+/** ?볤? ???곹깭. ?깃났?섎㈃ ok:true, ?ㅽ뙣?섎㈃ ?곕뜕 ?댁슜???뚮젮以?*/
+export type CommentState = { ok: boolean; message: string; content?: string } | null;
+
+/** 湲?곌린 湲?????쒕룄 [?ㅺ퀎 媛?? ?댁쁺?섎ŉ 議곗젙] */
+export const POST_TITLE_MAX = 100;
+export const POST_CONTENT_MAX = 5000;
+
+/** 湲?곌린 ???곹깭. ?깃났?섎㈃ redirect ?섎?濡??붾㈃?먮뒗 ?ㅽ뙣留??뚯븘??*/
+export type CreatePostState =
+  | { ok: true }
+  | { ok: false; message: string; title?: string; content?: string }
+  | null;
+
+/** ?쒖텛泥쒖씠 ??媛??댁긽?대㈃ ?멸린湲濡??щ┝ [?ㅺ퀎 媛?? ?댁쁺?섎ŉ 議곗젙] */
+export const POPULAR_NET_SCORE = 10;
