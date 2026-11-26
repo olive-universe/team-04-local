@@ -7,3 +7,7 @@ archive/files/
 
 # 로블록스 작업은 ~/OneDrive/Documents/gwangalli-roblox 로 분리 (개인 저작물, 2026-11-17)
 assets/gwangalli/
+
+# API 키는 올리지 않는다 (2026-11-26)
+.env
+*.env
