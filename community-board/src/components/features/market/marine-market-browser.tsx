@@ -60,6 +60,9 @@ function estimateImportTotalManwon(item: MarketListingCardItem): number {
   return base + logisticsAndKomsa + taxAndClearance;
 }
 
+/** 매물 비교 담기는 숨김(핵심 흐름이 아님, 2026-11-30 기능 줄이기). true로 바꾸면 다시 보임 */
+const SHOW_COMPARE = false;
+
 export function MarineMarketBrowser({
   listings,
   initialType = null,
@@ -531,22 +534,24 @@ export function MarineMarketBrowser({
                     </div>
 
                     <div className="flex items-center gap-1.5">
-                      <button
-                        type="button"
-                        onClick={() => toggleCompare(item.id)}
-                        className={`rounded-xl border px-3 py-2 text-[11px] font-bold transition ${
-                          isSelectedForCompare
-                            ? "border-blue-600 bg-blue-600 text-white"
-                            : "border-slate-200 bg-slate-50 text-slate-700 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700"
-                        }`}
-                      >
-                        {isSelectedForCompare ? "✓ 비교 중" : "+ 비교담기"}
-                      </button>
+                      {SHOW_COMPARE && (
+                        <button
+                          type="button"
+                          onClick={() => toggleCompare(item.id)}
+                          className={`rounded-xl border px-3 py-2 text-[11px] font-bold transition ${
+                            isSelectedForCompare
+                              ? "border-blue-600 bg-blue-600 text-white"
+                              : "border-slate-200 bg-slate-50 text-slate-700 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700"
+                          }`}
+                        >
+                          {isSelectedForCompare ? "✓ 비교 중" : "+ 비교담기"}
+                        </button>
+                      )}
                       <Link
                         href={`/market/${item.id}`}
                         className="rounded-xl bg-slate-900 px-3.5 py-2 text-[11px] font-extrabold text-white transition hover:bg-blue-600"
                       >
-                        {jp ? "원가·실사 보기" : "상세 보기"}
+                        상세 보기
                       </Link>
                     </div>
                   </div>
@@ -558,7 +563,7 @@ export function MarineMarketBrowser({
       )}
 
       {/* 3. 하단 플로팅 비교함 바 */}
-      {comparedItems.length > 0 && (
+      {SHOW_COMPARE && comparedItems.length > 0 && (
         <div className="fixed right-4 bottom-4 left-4 z-40 mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-700 bg-slate-900/95 px-5 py-3.5 text-white shadow-2xl backdrop-blur-xs">
           <div className="flex flex-wrap items-center gap-2 text-xs">
             <span className="rounded-md bg-blue-600 px-2 py-0.5 text-[10px] font-extrabold">
@@ -590,7 +595,7 @@ export function MarineMarketBrowser({
       )}
 
       {/* 4. 2척 나란히 비교 모달 */}
-      {compareModalOpen && comparedItems.length === 2 && (
+      {SHOW_COMPARE && compareModalOpen && comparedItems.length === 2 && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div
             onClick={() => setCompareModalOpen(false)}
