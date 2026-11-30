@@ -30,6 +30,9 @@ const PRIMARY_NAV = [
   { href: "/support", label: "선박서류 · 고객안내", icon: FileCheck2 },
 ] as const;
 
+/** 내 거래함(활동 서랍)은 숨김: 이 기기의 브라우저에만 저장되는 기능(2026-11-30 기능 줄이기). true로 바꾸면 다시 보임 */
+const SHOW_ACTIVITY_DRAWER = false;
+
 export function SiteHeader({ user = null }: { user?: HeaderUserProfile | null }) {
   const pathname = usePathname();
   const router = useRouter();
@@ -200,7 +203,7 @@ export function SiteHeader({ user = null }: { user?: HeaderUserProfile | null })
             );
           })}
         </div>
-        <MarineActivityDrawer />
+        {SHOW_ACTIVITY_DRAWER && <MarineActivityDrawer />}
       </nav>
 
       {menuOpen && (
