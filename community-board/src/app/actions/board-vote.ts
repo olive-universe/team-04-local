@@ -2,6 +2,7 @@
 
 import { prisma } from "@/lib/prisma";
 import { getCurrentUserId } from "@/lib/auth";
+import { checkRateLimit, RATE_LIMIT_MESSAGE } from "@/lib/rate-limit";
 import { POPULAR_NET_SCORE, type MyVote, type VoteResult, type VoteValue } from "@/types/board";
 
 /**
@@ -15,6 +16,9 @@ export async function voteOnPost(postId: string, value: VoteValue): Promise<Vote
   if (!userId) return { ok: false, reason: "unauthorized", message: "로그인하면 추천할 수 있어요." };
   if (typeof postId !== "string" || (value !== 1 && value !== -1)) {
     return { ok: false, reason: "error", message: "잘못된 요청이에요." };
+  }
+  if (!checkRateLimit("voteOnPost", userId, 30, 60_000)) {
+    return { ok: false, reason: "error", message: RATE_LIMIT_MESSAGE };
   }
 
   try {

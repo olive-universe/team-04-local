@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { Suspense } from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -19,6 +20,7 @@ export const metadata: Metadata = { title: "게시판" };
 const PAGE_SIZE = 50;
 
 async function BoardData({ category }: { category: BoardCategoryId | null }) {
+  await connection();
   const userId = await getCurrentUserId();
 
   const posts = await prisma.boardPost.findMany({
@@ -75,6 +77,7 @@ async function BoardData({ category }: { category: BoardCategoryId | null }) {
 }
 
 async function AuthButton() {
+  await connection();
   const userId = await getCurrentUserId();
   if (!userId) {
     return (
@@ -123,7 +126,8 @@ function CategoryChips({ active }: { active: BoardCategoryId | null }) {
   );
 }
 
-async function BoardContent({ searchParams }: { searchParams: PageProps<"/board">["searchParams"] }) {
+async function BoardContent({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  await connection();
   const { c } = await searchParams;
   const raw = Array.isArray(c) ? c[0] : c;
   const category = isBoardCategory(raw) ? raw : null;
@@ -145,9 +149,7 @@ async function BoardContent({ searchParams }: { searchParams: PageProps<"/board"
             <PenSquare className="size-4" aria-hidden />
             <span>새 글 쓰기</span>
           </Link>
-          <Suspense fallback={null}>
-            <AuthButton />
-          </Suspense>
+          <AuthButton />
         </div>
       </div>
 

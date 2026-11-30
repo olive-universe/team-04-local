@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { Suspense } from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -8,6 +9,7 @@ import { ProfileManager } from "@/components/features/profile/profile-manager";
 export const metadata: Metadata = { title: "내 정보 · 인증 마린딜러 설정" };
 
 async function ProfileContent() {
+  await connection();
   const userId = await getCurrentUserId();
 
   if (!userId) {

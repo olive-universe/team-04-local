@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { BrokerDisclaimer } from "@/components/features/market/broker-disclaimer";
 import { Suspense } from "react";
 import Link from "next/link";
@@ -9,6 +10,7 @@ import { NewListingForm } from "@/components/features/market/new-listing-form";
 export const metadata: Metadata = { title: "내 배 팔기 · 매물 등록" };
 
 async function ListingFormWrapper() {
+  await connection();
   const userId = await getCurrentUserId();
   return <NewListingForm loggedIn={Boolean(userId)} />;
 }

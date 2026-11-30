@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { JapanImportCard } from "@/components/features/board/japan-import-calculator";
 import { AuthorBadges } from "@/components/features/author-badges";
 import { BoardPhotoGallery } from "@/components/features/board/board-photo-gallery";
@@ -26,6 +27,7 @@ const dateFormat = new Intl.DateTimeFormat("ko-KR", {
 });
 
 async function PostDetail({ params }: { params: PageProps<"/board/[id]">["params"] }) {
+  await connection();
   const { id } = await params;
   const userId = await getCurrentUserId();
 
@@ -144,7 +146,7 @@ async function PostDetail({ params }: { params: PageProps<"/board/[id]">["params
         </header>
 
         <div className="whitespace-pre-wrap break-words px-5 py-6 text-base leading-relaxed text-slate-900 sm:px-6 sm:text-lg">
-          <BoardPhotoGallery title={post.title} imageUrls={post.imageUrls ?? []} />
+          <BoardPhotoGallery title={post.title} imageUrls={Array.isArray((post as { imageUrls?: string[] }).imageUrls) ? (post as { imageUrls?: string[] }).imageUrls! : []} />
         <JapanImportCard
           sourceUrl={post.japanSourceUrl}
           priceManYen={post.japanPriceManYen}

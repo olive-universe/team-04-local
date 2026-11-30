@@ -57,7 +57,7 @@ export function formatManwon(manwon: number): string {
   const rest = manwon % 10000;
   if (eok > 0 && rest > 0) return `${eok}억 ${rest.toLocaleString("ko-KR")}만원`;
   if (eok > 0) return `${eok}억원`;
-  return `${manwon.toLocaleString("ko-KR")}만원`;
+  return `${(Number.isFinite(manwon) ? manwon : 0).toLocaleString("ko-KR")}만원`;
 }
 
 function makeMarineBlueprintSvg(title: string, subtitle: string, accent: string) {
@@ -170,6 +170,58 @@ export const CURATED_SAMPLE_LISTINGS: MarketListingCardItem[] = [
       isVerifiedDealer: true,
       companyName: "전곡마린서비스",
       dealerSpecialty: "제트스키·엔진정비",
+    },
+  },
+  {
+    id: "sample-jp-1",
+    hasRegistryDoc: true,
+    hasInspectionDoc: true,
+    hasTrailer: false,
+    title: "[일본 현지 구매] 야마하 UF-27 피싱보트 (27ft · 출품가 280만 엔)",
+    vesselType: "FISHING",
+    manufacturer: "야마하 (YAMAHA)",
+    modelYear: 2016,
+    lengthFt: 27,
+    engineSpec: "야마하 F225 (4스트로크 225마력)",
+    engineHours: 640,
+    marinaLocation: "일본 요코하마 마리나 (부산항 인도)",
+    priceManwon: 3750,
+    sellerType: "DEALER",
+    imageUrls: ["data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500"><defs><linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0c4a6e"/><stop offset="100%" stop-color="#0284c7"/></linearGradient></defs><rect width="800" height="500" fill="url(#sky1)"/><path d="M0 340 Q200 315 400 340 T800 340 L800 500 L0 500 Z" fill="#0f172a"/><path d="M180 325 L590 325 L635 280 L390 280 L355 225 L250 225 L225 280 L165 280 Z" fill="#f8fafc"/><rect x="275" y="240" width="65" height="32" rx="4" fill="#0ea5e9"/><text x="48" y="64" fill="#bae6fd" font-family="sans-serif" font-size="18" font-weight="bold">JAPAN DIRECT IMPORT · YOKOHAMA</text><text x="48" y="102" fill="#ffffff" font-family="sans-serif" font-size="30" font-weight="bold">YAMAHA UF-27 (27ft · 225HP)</text><text x="48" y="138" fill="#e0f2fe" font-family="sans-serif" font-size="20">일본 현지 출품가 280만 엔 · 부산항 해상운송 인도</text></svg>')],
+    description: "[현지 출품가 280만 엔] 일본 가나가와현 요코하마 마리나 육상 계류 중인 실매물입니다. 일본 수출말소증명서 및 선체식별번호(HIN) 서류 구비.",
+    status: "AVAILABLE",
+    createdAt: "2026-11-26T00:00:00.000Z",
+    author: {
+      nickname: "요코하마 마린 다이렉트",
+      isVerifiedDealer: true,
+      companyName: "요코하마 마린 다이렉트",
+      dealerSpecialty: "일본선박 직수입·통관",
+    },
+  },
+  {
+    id: "sample-jp-2",
+    hasRegistryDoc: true,
+    hasInspectionDoc: true,
+    hasTrailer: false,
+    title: "[일본 현지 구매] 얀마 EX28B 디젤 워크어라운드 (28ft · 출품가 390만 엔)",
+    vesselType: "FISHING",
+    manufacturer: "얀마 (YANMAR)",
+    modelYear: 2015,
+    lengthFt: 28,
+    engineSpec: "얀마 4LH-UTZ (선내기 디젤 240마력)",
+    engineHours: 890,
+    marinaLocation: "일본 후쿠오카 하카타항 (부산·통영항 인도)",
+    priceManwon: 4900,
+    sellerType: "DEALER",
+    imageUrls: ["data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500"><defs><linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1e293b"/><stop offset="100%" stop-color="#0369a1"/></linearGradient></defs><rect width="800" height="500" fill="url(#sky2)"/><path d="M0 345 Q200 320 400 345 T800 345 L800 500 L0 500 Z" fill="#090d16"/><path d="M165 330 L615 330 L655 278 L410 278 L370 215 L255 215 L220 278 L150 278 Z" fill="#f1f5f9"/><rect x="280" y="232" width="75" height="36" rx="4" fill="#38bdf8"/><text x="48" y="64" fill="#7dd3fc" font-family="sans-serif" font-size="18" font-weight="bold">JAPAN DIRECT IMPORT · FUKUOKA</text><text x="48" y="102" fill="#ffffff" font-family="sans-serif" font-size="30" font-weight="bold">YANMAR EX28B DIESEL (28ft · 240HP)</text><text x="48" y="138" fill="#e0f2fe" font-family="sans-serif" font-size="20">일본 현지 출품가 390만 엔 · 선내기 디젤 워크어라운드</text></svg>')],
+    description: "[현지 출품가 390만 엔] 일본 규슈 후쿠오카 계류 중인 얀마 선내기 디젤 선박입니다. 하부 선저 도료 작업 완료.",
+    status: "AVAILABLE",
+    createdAt: "2026-11-26T00:00:00.000Z",
+    author: {
+      nickname: "하카타 오션 트레이딩",
+      isVerifiedDealer: true,
+      companyName: "하카타 오션 트레이딩",
+      dealerSpecialty: "디젤 피싱보트 직수입",
     },
   },
 ];

@@ -1,19 +1,63 @@
+﻿import { connection } from "next/server";
 import { Suspense } from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowLeft, BadgeCheck, Building2, FileText, ShieldCheck } from "lucide-react";
 import { prisma } from "@/lib/prisma";
+import { getAdminAuthStatus } from "@/lib/admin";
 import { DealerReviewActions } from "@/components/features/profile/dealer-review-actions";
 
 export const metadata: Metadata = { title: "운영자 인증 마린딜러 심사함" };
 
+function isSafeHttpUrl(raw: string | null): raw is string {
+  if (!raw) return false;
+  try {
+    const parsed = new URL(raw);
+    return parsed.protocol === "https:" || parsed.protocol === "http:";
+  } catch {
+    return false;
+  }
+}
+
 async function DealerApplicationsList() {
+  await connection();
+  const { isAdmin } = await getAdminAuthStatus();
+
+  if (!isAdmin) {
+    return (
+      <div className="rounded-2xl border border-rose-200 bg-rose-50 p-8 text-center space-y-3">
+        <p className="text-lg font-extrabold text-rose-800">관리자 전용 페이지입니다.</p>
+        <p className="text-sm text-rose-700">
+          인증 마린딜러 심사함은 운영자 권한이 확인된 계정만 조회할 수 있습니다.
+        </p>
+        <Link
+          href="/profile"
+          className="mt-2 inline-flex min-h-[44px] items-center justify-center rounded-xl bg-navy px-5 text-sm font-bold text-white"
+        >
+          내 정보 페이지로 돌아가기
+        </Link>
+      </div>
+    );
+  }
+
   const candidates = await prisma.user.findMany({
     where: {
       OR: [
         { dealerStatus: { not: "NONE" } },
         { isVerifiedDealer: true },
       ],
+    },
+    select: {
+      id: true,
+      nickname: true,
+      companyName: true,
+      businessRegNo: true,
+      dealerSpecialty: true,
+      businessLicenseUrl: true,
+      dealerStatus: true,
+      isVerifiedDealer: true,
+      activeRegion: true,
+      phone: true,
     },
     orderBy: { dealerAppliedAt: "desc" },
   });
@@ -37,63 +81,66 @@ async function DealerApplicationsList() {
 
   return (
     <div className="space-y-4">
-      {candidates.map((u) => (
-        <article
-          key={u.id}
-          className="rounded-2xl border border-slate-300 bg-white p-6 space-y-4"
-        >
-          <div className="flex flex-wrap items-start justify-between gap-4">
-            <div className="space-y-1">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xl font-extrabold text-navy">
-                  {u.companyName || "(상호 미입력)"}
-                </span>
-                {u.isVerifiedDealer ? (
-                  <span className="inline-flex items-center gap-1 rounded-md bg-navy px-2.5 py-1 text-xs font-extrabold text-white">
-                    <BadgeCheck className="size-3.5 text-amber-300" />
-                    인증 완료
+      {candidates.map((u) => {
+        const safeLicense = isSafeHttpUrl(u.businessLicenseUrl) ? u.businessLicenseUrl : null;
+        return (
+          <article
+            key={u.id}
+            className="rounded-2xl border border-slate-300 bg-white p-6 space-y-4"
+          >
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div className="space-y-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-xl font-extrabold text-navy">
+                    {u.companyName || "(상호 미입력)"}
                   </span>
-                ) : (
-                  <span className="rounded-md bg-amber-100 px-2.5 py-1 text-xs font-extrabold text-amber-900">
-                    상태: {u.dealerStatus}
-                  </span>
-                )}
+                  {u.isVerifiedDealer ? (
+                    <span className="inline-flex items-center gap-1 rounded-md bg-navy px-2.5 py-1 text-xs font-extrabold text-white">
+                      <BadgeCheck className="size-3.5 text-amber-300" />
+                      인증 완료
+                    </span>
+                  ) : (
+                    <span className="rounded-md bg-amber-100 px-2.5 py-1 text-xs font-extrabold text-amber-900">
+                      상태: {u.dealerStatus}
+                    </span>
+                  )}
+                </div>
+                <p className="text-sm font-semibold text-slate-700">
+                  신청 회원: {u.nickname} · 사업자번호: {u.businessRegNo || "미입력"} · 연락처: {u.phone || "미입력"}
+                </p>
+                <p className="text-sm text-slate-600">
+                  전문 분야: {u.dealerSpecialty || "미입력"} · 주 활동 해역: {u.activeRegion || "미입력"}
+                </p>
               </div>
-              <p className="text-sm font-semibold text-slate-700">
-                신청 회원: {u.nickname} · 사업자번호: {u.businessRegNo || "미입력"} · 연락처: {u.phone || "미입력"}
-              </p>
-              <p className="text-sm text-slate-600">
-                전문 분야: {u.dealerSpecialty || "미입력"} · 주 활동 해역: {u.activeRegion || "미입력"}
-              </p>
+
+              <DealerReviewActions
+                targetUserId={u.id}
+                isVerifiedDealer={u.isVerifiedDealer}
+              />
             </div>
 
-            <DealerReviewActions
-              targetUserId={u.id}
-              isVerifiedDealer={u.isVerifiedDealer}
-            />
-          </div>
-
-          {u.businessLicenseUrl ? (
-            <div className="rounded-xl border border-slate-200 bg-[#FAF9F6] p-3">
-              <p className="mb-2 flex items-center gap-1.5 text-xs font-extrabold text-slate-600">
-                <FileText className="size-4 text-navy" />
-                제출된 사업자등록증 증빙 사본
+            {safeLicense ? (
+              <div className="rounded-xl border border-slate-200 bg-[#FAF9F6] p-3">
+                <p className="mb-2 flex items-center gap-1.5 text-xs font-extrabold text-slate-600">
+                  <FileText className="size-4 text-navy" />
+                  제출된 사업자등록증 증빙 사본
+                </p>
+                <a href={safeLicense} target="_blank" rel="noreferrer">
+                  <img
+                    src={safeLicense}
+                    alt={`${u.companyName ?? "딜러"} 사업자등록증`}
+                    className="max-h-64 w-auto rounded-lg border border-slate-300 bg-white object-contain"
+                  />
+                </a>
+              </div>
+            ) : (
+              <p className="rounded-xl bg-slate-100 px-4 py-2.5 text-xs font-semibold text-slate-600">
+                첨부된 사업자등록증 이미지가 없습니다. 유선 또는 현장 확인 후 승인해 주세요.
               </p>
-              <a href={u.businessLicenseUrl} target="_blank" rel="noreferrer">
-                <img
-                  src={u.businessLicenseUrl}
-                  alt={`${u.companyName} 사업자등록증`}
-                  className="max-h-64 w-auto rounded-lg border border-slate-300 bg-white object-contain"
-                />
-              </a>
-            </div>
-          ) : (
-            <p className="rounded-xl bg-slate-100 px-4 py-2.5 text-xs font-semibold text-slate-600">
-              첨부된 사업자등록증 이미지가 없습니다. 유선 또는 현장 확인 후 승인해 주세요.
-            </p>
-          )}
-        </article>
-      ))}
+            )}
+          </article>
+        );
+      })}
     </div>
   );
 }

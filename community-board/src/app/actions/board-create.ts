@@ -4,16 +4,19 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUserId } from "@/lib/auth";
+import { checkRateLimit, RATE_LIMIT_MESSAGE } from "@/lib/rate-limit";
+import { isOwnStorageImageUrl, isSafeHttpsUrl } from "@/lib/safe-input";
 import { POST_CONTENT_MAX, POST_TITLE_MAX, isBoardCategory, type CreatePostState } from "@/types/board";
 
 export async function createPost(_prev: CreatePostState, formData: FormData): Promise<CreatePostState> {
   const userId = await getCurrentUserId();
   if (!userId) return { ok: false, message: "로그인하면 글을 쓸 수 있어요." };
+  if (!checkRateLimit("createPost", userId, 5, 60_000)) return { ok: false, message: RATE_LIMIT_MESSAGE };
 
   const rawCategory = formData.get("category");
   const category = isBoardCategory(rawCategory) ? rawCategory : "general";
   const rawJapanUrl = String(formData.get("japanSourceUrl") ?? "").trim();
-  const japanSourceUrl = rawJapanUrl && /^https?:\/\//i.test(rawJapanUrl) ? rawJapanUrl : null;
+  const japanSourceUrl = rawJapanUrl && isSafeHttpsUrl(rawJapanUrl) ? rawJapanUrl : null;
   const rawManYen = Number(formData.get("japanPriceManYen") ?? 0);
   const japanPriceManYen = Number.isFinite(rawManYen) && rawManYen > 0 ? Math.round(rawManYen) : null;
   const rawLengthFt = Number(formData.get("vesselLengthFt") ?? 0);
@@ -24,7 +27,7 @@ export async function createPost(_prev: CreatePostState, formData: FormData): Pr
   try {
     const parsed = JSON.parse(String(formData.get("imageUrls") ?? "[]"));
     if (Array.isArray(parsed)) {
-      imageUrls = parsed.filter((u): u is string => typeof u === "string" && u.startsWith("http")).slice(0, 8);
+      imageUrls = parsed.filter((u): u is string => typeof u === "string" && isOwnStorageImageUrl(u, userId)).slice(0, 8);
     }
   } catch {
     imageUrls = [];

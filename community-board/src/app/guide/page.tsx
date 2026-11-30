@@ -1,3 +1,5 @@
+import { connection } from "next/server";
+import { Suspense } from "react";
 ﻿import Link from "next/link";
 import { ArrowLeft, CheckCircle2, FileCheck2, ShieldAlert, Ship } from "lucide-react";
 
@@ -5,7 +7,8 @@ interface GuidePageProps {
   searchParams: Promise<{ tab?: string }>;
 }
 
-export default async function GuidePage({ searchParams }: GuidePageProps) {
+async function GuideDynamicContent({ searchParams }: GuidePageProps) {
+  await connection();
   const { tab } = await searchParams;
   const activeTab = tab === "japan" ? "japan" : "korea";
 
@@ -185,5 +188,14 @@ export default async function GuidePage({ searchParams }: GuidePageProps) {
         </ul>
       </aside>
     </main>
+  );
+}
+
+
+export default function GuidePageWrapper(props: any) {
+  return (
+    <Suspense fallback={<div className="mx-auto max-w-5xl p-6 text-sm text-slate-500">가이드 불러오는 중...</div>}>
+      <GuideDynamicContent {...props} />
+    </Suspense>
   );
 }

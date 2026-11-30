@@ -8,6 +8,10 @@ import { ListingPhotoUploader } from "@/components/features/market/listing-photo
 import { VESSEL_TYPES, type CreateListingState } from "@/types/market";
 
 export function NewListingForm({ loggedIn }: { loggedIn: boolean }) {
+  const [mooringCountry, setMooringCountry] = useState<"KOREA" | "JAPAN">("KOREA");
+  const [agreedLegal, setAgreedLegal] = useState(false);
+  const [isJapanImportListing, setIsJapanImportListing] = useState(false);
+  const [japanManYen, setJapanManYen] = useState("350");
   const [imageUrls, setImageUrls] = useState<string[]>([]);
   const [state, formAction, pending] = useActionState<CreateListingState, FormData>(
     createMarketListing,
@@ -33,6 +37,84 @@ export function NewListingForm({ loggedIn }: { loggedIn: boolean }) {
 
   return (
     <form action={formAction} className="space-y-6 rounded-2xl border border-slate-300 bg-white p-6 sm:p-8">
+
+      <div className="space-y-2 rounded-2xl border-2 border-slate-200 bg-slate-50 p-4">
+        <span className="block text-sm font-extrabold text-slate-900">
+          매물 구분 선택 (필수)
+        </span>
+        <div className="grid grid-cols-2 gap-2.5">
+          <button
+            type="button"
+            onClick={() => {
+              setIsJapanImportListing(false);
+              const titleEl = document.querySelector<HTMLInputElement>('input[name="title"]');
+              if (titleEl) titleEl.value = titleEl.value.replace(/^\[일본 현지 구매 매물 (일본 현지 결제·수입 필요)\]\s*/g, "");
+            }}
+            className={`min-h-[48px] rounded-xl border px-3 text-sm font-extrabold transition ${
+              !isJapanImportListing
+                ? "border-slate-900 bg-slate-900 text-white"
+                : "border-slate-300 bg-white text-slate-700 hover:bg-slate-100"
+            }`}
+          >
+            🇰🇷 국내 보유 매물
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setIsJapanImportListing(true);
+              const titleEl = document.querySelector<HTMLInputElement>('input[name="title"]');
+              if (titleEl && !titleEl.value.startsWith("[일본 현지 구매]")) {
+                titleEl.value = `[일본 현지 구매] ${titleEl.value}`.trim();
+              }
+            }}
+            className={`min-h-[48px] rounded-xl border px-3 text-sm font-extrabold transition ${
+              isJapanImportListing
+                ? "border-amber-500 bg-amber-400 text-slate-950"
+                : "border-slate-300 bg-white text-slate-700 hover:bg-slate-100"
+            }`}
+          >
+            🇯🇵 일본 현지 구매 매물 (일본 현지 결제·수입 필요) (직수입)
+          </button>
+        </div>
+
+        {isJapanImportListing && (
+          <div className="mt-3 rounded-xl border border-amber-300 bg-amber-50 p-3.5 text-xs text-slate-800">
+            <p className="font-extrabold text-slate-900">
+              🇯🇵 일본 현지 출품가 기준 자동 계산 연동
+            </p>
+            <div className="mt-2 flex flex-wrap items-center gap-2">
+              <label className="flex items-center gap-2 font-bold">
+                <span>현지 출품가:</span>
+                <input
+                  type="number"
+                  min={10}
+                  step={10}
+                  value={japanManYen}
+                  onChange={(e) => setJapanManYen(e.target.value)}
+                  className="w-28 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm font-extrabold text-slate-900"
+                />
+                <span>만 엔</span>
+              </label>
+              <button
+                type="button"
+                onClick={() => {
+                  const tag = `현지 출품가 ${japanManYen}만 엔`;
+                  const descEl = document.querySelector<HTMLTextAreaElement>('form textarea');
+                  if (descEl) {
+                    descEl.value = descEl.value.includes("현지 출품가")
+                      ? descEl.value.replace(/현지 출품가\s*\d+만 엔/, tag)
+                      : `[${tag}] ${descEl.value}`.trim();
+                  }
+                }}
+                className="rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-extrabold text-white hover:opacity-90"
+              >
+                설명에 엔화 가격 자동 넣기
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+
       <input type="hidden" name="imageUrls" value={JSON.stringify(imageUrls)} />
 
       <div className="flex items-center gap-2 rounded-xl border border-amber-300 bg-amber-50/70 p-4 text-sm font-semibold text-slate-800">
@@ -250,6 +332,21 @@ export function NewListingForm({ loggedIn }: { loggedIn: boolean }) {
         >
           취소
         </Link>
+        
+        <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-3.5 text-xs text-slate-700">
+          <label className="flex cursor-pointer items-start gap-2.5">
+            <input
+              type="checkbox"
+              required
+              checked={agreedLegal}
+              onChange={(e) => setAgreedLegal(e.target.checked)}
+              className="mt-0.5 h-4 w-4 rounded border-slate-300 text-slate-900"
+            />
+            <span className="leading-relaxed">
+              <strong>[필수] 판매자 책임 및 사실 기재 동의:</strong> 실제 계류지(한국/일본), 선체식별번호(HIN), 압류·근저당 및 침수·수리 이력을 사실대로 기재하였으며, 허위 매물 등록 시 게시 중단 및 민·형사상 법적 책임을 부담함에 동의합니다.
+            </span>
+          </label>
+        </div>
         <button
           type="submit"
           disabled={pending}

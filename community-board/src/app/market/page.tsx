@@ -1,3 +1,5 @@
+import { connection } from "next/server";
+import { DealerOnboardingBanner } from "@/components/features/market/dealer-onboarding-banner";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
@@ -11,6 +13,7 @@ import {
 export const metadata: Metadata = { title: "수상레저 매물장터" };
 
 async function MarketContent({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  await connection();
   const params = await searchParams;
   const rawType = Array.isArray(params.type) ? params.type[0] : params.type;
   const initialType = isVesselType(rawType) ? rawType : null;
@@ -58,7 +61,12 @@ async function MarketContent({ searchParams }: { searchParams: Promise<Record<st
     dbItems = [];
   }
 
-  return <MarineMarketBrowser listings={[...dbItems, ...CURATED_SAMPLE_LISTINGS]} initialType={initialType} />;
+  return (
+    <>
+      <DealerOnboardingBanner />
+      <MarineMarketBrowser listings={[...dbItems, ...CURATED_SAMPLE_LISTINGS]} initialType={initialType} />
+    </>
+  );;
 }
 
 export default function MarketPage({

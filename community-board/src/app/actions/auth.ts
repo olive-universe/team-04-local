@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import type { AuthState } from "@/types/board";
+import { safeNextPath } from "@/lib/safe-input";
 
 const PASSWORD_MIN = 8;
 
@@ -24,7 +25,7 @@ export async function signIn(_prev: AuthState, formData: FormData): Promise<Auth
     // 이메일이 없는지 비밀번호가 틀렸는지는 일부러 알려 주지 않음
     return { ok: false, message: "이메일 또는 비밀번호가 맞지 않아요.", email };
   }
-  redirect("/board");
+  redirect(safeNextPath(formData.get("next")));
 }
 
 /** 가입. 이메일 확인이 켜져 있으면 세션이 바로 안 생기므로 안내 메시지를 돌려줌 */
@@ -42,7 +43,7 @@ export async function signUp(_prev: AuthState, formData: FormData): Promise<Auth
   if (!data.session) {
     return { ok: true, message: "확인 메일을 보냈어요. 메일의 링크를 누른 뒤 로그인해 주세요." };
   }
-  redirect("/board");
+  redirect(safeNextPath(formData.get("next")));
 }
 
 /** 로그아웃 */

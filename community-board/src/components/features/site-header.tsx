@@ -1,7 +1,7 @@
-"use client";
+﻿"use client";
 
+import { MarineActivityDrawer } from "@/components/features/market/marine-activity-drawer";
 import { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -52,23 +52,63 @@ export function SiteHeader({ user = null }: { user?: HeaderUserProfile | null })
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-300 bg-white shadow-2xs">
+    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white">
       <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3">
         <Link
+          prefetch={true}
           href="/board"
-          className="flex items-center gap-3"
-          aria-label="마린딜러 커뮤니티 홈"
+          className="group flex items-center gap-3"
+          aria-label="마린딜러 홈"
         >
-          <Image src="/logo-64.png" alt="" width={38} height={38} className="rounded-lg border border-slate-200" priority />
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="text-xl font-extrabold tracking-tight text-navy">마린딜러 커뮤니티</span>
-              <span className="rounded-md bg-amber-100 px-2 py-0.5 text-xs font-extrabold text-amber-900">
-                수상레저 전문
-              </span>
-            </div>
-            <p className="text-xs font-medium text-slate-600">
-              요트 · 보트 선주와 인증딜러가 함께 만드는 거래 · 정비 정보 광장
+          <span
+            aria-hidden
+            className="inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-[#0F2338]/15 bg-white text-[#0F2338] shadow-2xs transition-colors group-hover:border-[#0F2338]/35 group-hover:bg-slate-50"
+          >
+            <svg
+              viewBox="0 0 36 36"
+              className="size-8"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <circle cx="18" cy="18" r="14.5" stroke="#0F2338" strokeWidth="2.4" />
+              <path
+                d="M18 1.5V5.5M18 30.5V34.5M1.5 18H5.5M30.5 18H34.5"
+                stroke="#0F2338"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+              <circle cx="18" cy="10.2" r="1.7" stroke="#0F2338" strokeWidth="1.8" />
+              <path
+                d="M18 12V25.2M14.2 15.6H21.8"
+                stroke="#0F2338"
+                strokeWidth="2.1"
+                strokeLinecap="round"
+              />
+              <path
+                d="M11.6 20.5C11.6 24.1 14.5 26.8 18 26.8C21.5 26.8 24.4 24.1 24.4 20.5"
+                stroke="#0F2338"
+                strokeWidth="2.1"
+                strokeLinecap="round"
+              />
+              <path
+                d="M10.2 21.6L11.6 20.1L13.1 21.6M22.9 21.6L24.4 20.1L25.8 21.6"
+                stroke="#0F2338"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M25.5 9.5L19.8 17.2L16.2 19.8L10.5 26.5L16.2 18.8L19.8 16.2L25.5 9.5Z"
+                fill="#0F2338"
+              />
+            </svg>
+          </span>
+          <div className="min-w-0">
+            <span className="block text-xl font-black leading-none tracking-tight text-[#0F2338]">
+              마린딜러
+            </span>
+            <p className="mt-1 truncate text-xs font-medium leading-snug text-slate-600">
+              선주·인증딜러 매물 및 정비 광장
             </p>
           </div>
         </Link>
@@ -79,9 +119,10 @@ export function SiteHeader({ user = null }: { user?: HeaderUserProfile | null })
           {user ? (
             <>
               <Link
+                prefetch={true}
                 href="/profile"
                 title="클릭하시면 닉네임 변경 및 인증딜러 신청 페이지로 이동합니다"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-navy/30 bg-[#FAF9F6] px-3.5 text-sm font-extrabold text-navy hover:border-navy hover:bg-amber-50/60"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-navy/25 bg-[#FAF9F6] px-3.5 text-sm font-extrabold text-navy hover:border-navy hover:bg-slate-50"
               >
                 <User className="size-4 shrink-0 text-navy" aria-hidden />
                 <span>{user.nickname}님</span>
@@ -113,6 +154,7 @@ export function SiteHeader({ user = null }: { user?: HeaderUserProfile | null })
             </>
           ) : (
             <Link
+              prefetch={true}
               href="/login"
               className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 text-sm font-bold text-slate-800 hover:bg-slate-100"
             >
@@ -158,6 +200,7 @@ export function SiteHeader({ user = null }: { user?: HeaderUserProfile | null })
             );
           })}
         </div>
+        <MarineActivityDrawer />
       </nav>
 
       {menuOpen && (
@@ -169,12 +212,12 @@ export function SiteHeader({ user = null }: { user?: HeaderUserProfile | null })
                 거래 · 정비 커뮤니티
               </h2>
               <ul className="space-y-2 text-base font-semibold text-slate-800">
-                <li><Link href="/board" onClick={() => setMenuOpen(false)} className="block py-1 hover:text-navy hover:underline">전체 게시판 · 베스트 답변</Link></li>
-                <li><Link href="/board?c=prepurchase" onClick={() => setMenuOpen(false)} className="block py-1 hover:text-navy hover:underline">매수 전 확인 · 시세 문의</Link></li>
-                <li><Link href="/board?c=japan_import" onClick={() => setMenuOpen(false)} className="block py-1 font-extrabold text-amber-700 hover:underline">일본 직수입 분석 · 엔화 계산기</Link></li>
-                <li><Link href="/board?c=inspection" onClick={() => setMenuOpen(false)} className="block py-1 hover:text-navy hover:underline">선체 · 선외기 검수 노하우</Link></li>
-                <li><Link href="/board?c=contract" onClick={() => setMenuOpen(false)} className="block py-1 hover:text-navy hover:underline">계약 · 명의이전 절차</Link></li>
-                <li><Link href="/board?c=dispute" onClick={() => setMenuOpen(false)} className="block py-1 hover:text-navy hover:underline">분쟁 · 의심 거래 주의</Link></li>
+                <li><Link prefetch={true} href="/board" onClick={() => setMenuOpen(false)} className="block py-1 hover:text-navy hover:underline">전체 게시판 · 베스트 답변</Link></li>
+                <li><Link prefetch={true} href="/board?c=prepurchase" onClick={() => setMenuOpen(false)} className="block py-1 hover:text-navy hover:underline">매수 전 확인 · 시세 문의</Link></li>
+                <li><Link prefetch={true} href="/board?c=japan_import" onClick={() => setMenuOpen(false)} className="block py-1 font-extrabold text-amber-700 hover:underline">일본 직수입 분석 · 엔화 계산기</Link></li>
+                <li><Link prefetch={true} href="/board?c=inspection" onClick={() => setMenuOpen(false)} className="block py-1 hover:text-navy hover:underline">선체 · 선외기 검수 노하우</Link></li>
+                <li><Link prefetch={true} href="/board?c=contract" onClick={() => setMenuOpen(false)} className="block py-1 hover:text-navy hover:underline">계약 · 명의이전 절차</Link></li>
+                <li><Link prefetch={true} href="/board?c=dispute" onClick={() => setMenuOpen(false)} className="block py-1 hover:text-navy hover:underline">분쟁 · 의심 거래 주의</Link></li>
               </ul>
             </div>
 
@@ -184,11 +227,11 @@ export function SiteHeader({ user = null }: { user?: HeaderUserProfile | null })
                 회원 매물장터
               </h2>
               <ul className="space-y-2 text-base font-semibold text-slate-800">
-                <li><Link href="/market" onClick={() => setMenuOpen(false)} className="block py-1 hover:text-navy hover:underline">전체 등록 매물 보기</Link></li>
-                <li><Link href="/market?type=yacht" onClick={() => setMenuOpen(false)} className="block py-1 hover:text-navy hover:underline">크루저 · 요트 매물</Link></li>
-                <li><Link href="/market?type=fishing" onClick={() => setMenuOpen(false)} className="block py-1 hover:text-navy hover:underline">낚시 · 피싱보트 매물</Link></li>
-                <li><Link href="/market?type=jetski" onClick={() => setMenuOpen(false)} className="block py-1 hover:text-navy hover:underline">제트스키 · PWC 매물</Link></li>
-                <li><Link href="/market/new" onClick={() => setMenuOpen(false)} className="block py-1 font-extrabold text-amber-700 hover:underline">+ 내 배 팔기 / 매물 등록</Link></li>
+                <li><Link prefetch={true} href="/market" onClick={() => setMenuOpen(false)} className="block py-1 hover:text-navy hover:underline">전체 등록 매물 보기</Link></li>
+                <li><Link prefetch={true} href="/market?type=yacht" onClick={() => setMenuOpen(false)} className="block py-1 hover:text-navy hover:underline">크루저 · 요트 매물</Link></li>
+                <li><Link prefetch={true} href="/market?type=fishing" onClick={() => setMenuOpen(false)} className="block py-1 hover:text-navy hover:underline">낚시 · 피싱보트 매물</Link></li>
+                <li><Link prefetch={true} href="/market?type=jetski" onClick={() => setMenuOpen(false)} className="block py-1 hover:text-navy hover:underline">제트스키 · PWC 매물</Link></li>
+                <li><Link prefetch={true} href="/market/new" onClick={() => setMenuOpen(false)} className="block py-1 font-extrabold text-amber-700 hover:underline">+ 내 배 팔기 / 매물 등록</Link></li>
               </ul>
             </div>
 
@@ -198,12 +241,12 @@ export function SiteHeader({ user = null }: { user?: HeaderUserProfile | null })
                 회원 · 인증딜러 · 고객안내
               </h2>
               <ul className="space-y-2 text-base font-semibold text-slate-800">
-                <li><Link href="/profile" onClick={() => setMenuOpen(false)} className="block py-1 font-extrabold text-navy hover:underline">내 닉네임 · 인증딜러 신청</Link></li>
+                <li><Link prefetch={true} href="/profile" onClick={() => setMenuOpen(false)} className="block py-1 font-extrabold text-navy hover:underline">내 닉네임 · 인증딜러 신청</Link></li>
                 {user?.isAdmin && (
-                  <li><Link href="/admin/dealers" onClick={() => setMenuOpen(false)} className="block py-1 font-extrabold text-amber-700 hover:underline">운영자 인증딜러 심사함</Link></li>
+                  <li><Link prefetch={true} href="/admin/dealers" onClick={() => setMenuOpen(false)} className="block py-1 font-extrabold text-amber-700 hover:underline">운영자 인증딜러 심사함</Link></li>
                 )}
-                <li><Link href="/support#registry" onClick={() => setMenuOpen(false)} className="block py-1 hover:text-navy hover:underline">동력수상레저기구 등록원부 안내</Link></li>
-                <li><Link href="/support#inspection" onClick={() => setMenuOpen(false)} className="block py-1 hover:text-navy hover:underline">선박안전기술공단(KOMSA) 검사 안내</Link></li>
+                <li><Link prefetch={true} href="/support#registry" onClick={() => setMenuOpen(false)} className="block py-1 hover:text-navy hover:underline">동력수상레저기구 등록원부 안내</Link></li>
+                <li><Link prefetch={true} href="/support#inspection" onClick={() => setMenuOpen(false)} className="block py-1 hover:text-navy hover:underline">선박안전기술공단(KOMSA) 검사 안내</Link></li>
               </ul>
             </div>
           </div>

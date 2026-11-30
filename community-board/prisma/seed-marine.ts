@@ -1,6 +1,6 @@
-import { PrismaClient } from "@prisma/client";
+import { prisma } from "../src/lib/prisma";
 
-const prisma = new PrismaClient();
+
 
 async function main() {
   // 1. 기존 관리자 계정 조회 또는 기본 운영자 프로필 생성

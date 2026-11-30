@@ -16,10 +16,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="ko" className="h-full antialiased">
       <body className="min-h-full flex flex-col">
         <FontScaleProvider>
-          <Suspense fallback={<SiteHeader user={null} />}>
-            <SiteHeaderServer />
+          <Suspense fallback={<Suspense fallback={<div className="h-16 border-b border-slate-200 bg-white" />}>
+        <SiteHeader user={null} />
+      </Suspense>}>
+            <Suspense fallback={<header className="h-16 border-b border-slate-200 bg-white" />}>
+          <SiteHeaderServer />
+        </Suspense>
           </Suspense>
-          {children}
+          <Suspense fallback={null}>{children}</Suspense>
         </FontScaleProvider>
         <Toaster richColors position="top-center" />
       </body>

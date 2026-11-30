@@ -5,7 +5,7 @@ import Link from "next/link";
 import { signIn, signUp } from "@/app/actions/auth";
 import type { AuthState } from "@/types/board";
 
-export function LoginForm() {
+export function LoginForm({ next = "/board" }: { next?: string }) {
   const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [state, formAction, pending] = useActionState<AuthState, FormData>(
     mode === "signin" ? signIn : signUp,
@@ -15,6 +15,7 @@ export function LoginForm() {
 
   return (
     <form action={formAction} className="space-y-3">
+      <input type="hidden" name="next" value={next} />
       <div>
         <label htmlFor="email" className="mb-1 block text-sm font-medium">
           이메일

@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUserId } from "@/lib/auth";
+import { checkRateLimit, RATE_LIMIT_MESSAGE } from "@/lib/rate-limit";
 import { COMMENT_MAX, type CommentState } from "@/types/board";
 
 /**
@@ -12,6 +13,7 @@ import { COMMENT_MAX, type CommentState } from "@/types/board";
 export async function createComment(postId: string, _prev: CommentState, formData: FormData): Promise<CommentState> {
   const userId = await getCurrentUserId();
   if (!userId) return { ok: false, message: "로그인하면 댓글을 쓸 수 있어요." };
+  if (!checkRateLimit("createComment", userId, 10, 60_000)) return { ok: false, message: RATE_LIMIT_MESSAGE };
 
   const content = String(formData.get("content") ?? "").trim();
   if (!content) return { ok: false, message: "댓글 내용을 적어 주세요.", content };
