@@ -17,7 +17,7 @@ export default function SupportPage() {
             한국 국내 선박 &amp; 일본 직수입 4단계 안전 거래 가이드
           </h2>
           <p className="mt-0.5 text-sm text-slate-700">
-            선체식별번호(HIN)·등록원부 조회부터 일본 수출말소·KOMSA 신규검사 절차까지 한눈에 확인하세요.
+            선체식별번호(HIN)·등록원부 조회부터 일본 수출말소·국내 검사 절차까지 한눈에 확인하세요. 검사·등록 기관과 절차는 선종과 크기에 따라 다르므로, 마지막에는 공식 기관 안내를 꼭 확인하세요.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">

@@ -101,7 +101,7 @@ export const CURATED_SAMPLE_LISTINGS: MarketListingCardItem[] = [
     imageUrls: ["/samples/boats/power-axopar-1.jpg"],
     imageCredit: "Daniel Mainye / Unsplash",
     description:
-      "정식 수입 신조 출고 후 수영만 육상·해상 정기 관리 차량입니다. 바우스러스터, 로랑스 12인치 어탐기, 선실 에어컨 및 온수 보일러가 모두 정상 작동합니다. 등록원부상 압류·저당 내역 전혀 없습니다.",
+      "※ 시연용 샘플 매물입니다. 정식 수입 신조 출고 후 수영만에서 정기 관리한 것으로 기재된 가상 매물이며, 바우스러스터, 어탐기, 선실 에어컨 및 온수 보일러가 있는 것으로 표시되어 있습니다. 실제 거래 전에는 등록원부의 압류·저당 여부를 직접 확인하세요.",
     status: "AVAILABLE",
     createdAt: new Date().toISOString(),
     isSample: true,
@@ -130,7 +130,7 @@ export const CURATED_SAMPLE_LISTINGS: MarketListingCardItem[] = [
     imageUrls: ["/samples/boats/center-console-whaler.jpg"],
     imageCredit: "Austin Hervias / Unsplash",
     description:
-      "개인 선주 직거래 매물입니다. 이번 시즌 임펠러·기어오일·아노드 교환을 마쳤으며 전용 트레일러를 포함해 인도합니다. 통영 마리나에서 언제든 시운전 가능합니다.",
+      "※ 시연용 샘플 매물입니다. 개인 선주 직거래로 기재된 가상 매물이며, 이번 시즌 임펠러·기어오일·아노드를 교환했고 전용 트레일러를 포함하는 것으로 표시되어 있습니다. 시운전 일정은 실제 거래 시 판매자와 협의하세요.",
     status: "AVAILABLE",
     createdAt: new Date().toISOString(),
     isSample: true,
@@ -143,7 +143,7 @@ export const CURATED_SAMPLE_LISTINGS: MarketListingCardItem[] = [
   },
   {
     id: "sample-3",
-    title: "씨두 GTX 리미티드 300 (Sea-Doo GTX Limited 300) · 무사고",
+    title: "씨두 GTX 리미티드 300 (Sea-Doo GTX Limited 300)",
     vesselType: "jetski",
     manufacturer: "씨두 (Sea-Doo)",
     modelYear: 2022,
@@ -160,7 +160,7 @@ export const CURATED_SAMPLE_LISTINGS: MarketListingCardItem[] = [
       makeMarineBlueprintSvg("SEA-DOO GTX LIMITED 300", "2022년식 · 78시간 · 전곡항 보관", "#FBBF24"),
     ],
     description:
-      "담수 70% 운행, 매 운행 후 담수 플러싱 및 방청 코팅 관리된 특A급 매물입니다. 정품 트레일러 및 순정 커버 포함이며 검사증서 유효기간 넉넉합니다.",
+      "※ 시연용 샘플 매물입니다. 매 운행 후 담수 플러싱과 방청 코팅을 한 것으로 기재된 가상 매물이며, 정품 트레일러와 순정 커버를 포함하는 것으로 표시되어 있습니다. 검사증서 유효기간은 실제 거래 전에 직접 확인하세요.",
     status: "AVAILABLE",
     createdAt: new Date().toISOString(),
     isSample: true,
@@ -188,7 +188,7 @@ export const CURATED_SAMPLE_LISTINGS: MarketListingCardItem[] = [
     sellerType: "DEALER",
     imageUrls: ["/samples/boats/power-axopar-2.jpg"],
     imageCredit: "Daniel Mainye / Unsplash",
-    description: "[현지 출품가 280만 엔] 일본 가나가와현 요코하마 마리나 육상 계류 중인 실매물입니다. 일본 수출말소증명서 및 선체식별번호(HIN) 서류 구비.",
+    description: "※ 시연용 샘플 매물입니다. [현지 출품가 280만 엔으로 표시] 일본 요코하마 마리나에 육상 계류 중인 것으로 기재된 가상 매물입니다. 수출말소 서류와 선체식별번호(HIN) 서류는 실제 거래 전에 판매자에게 직접 요청해 확인하세요.",
     status: "AVAILABLE",
     createdAt: "2026-11-26T00:00:00.000Z",
     author: {
@@ -214,7 +214,7 @@ export const CURATED_SAMPLE_LISTINGS: MarketListingCardItem[] = [
     priceManwon: 4900,
     sellerType: "DEALER",
     imageUrls: ["data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500"><defs><linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1e293b"/><stop offset="100%" stop-color="#0369a1"/></linearGradient></defs><rect width="800" height="500" fill="url(#sky2)"/><path d="M0 345 Q200 320 400 345 T800 345 L800 500 L0 500 Z" fill="#090d16"/><path d="M165 330 L615 330 L655 278 L410 278 L370 215 L255 215 L220 278 L150 278 Z" fill="#f1f5f9"/><rect x="280" y="232" width="75" height="36" rx="4" fill="#38bdf8"/><text x="48" y="64" fill="#7dd3fc" font-family="sans-serif" font-size="18" font-weight="bold">JAPAN DIRECT IMPORT · FUKUOKA</text><text x="48" y="102" fill="#ffffff" font-family="sans-serif" font-size="30" font-weight="bold">YANMAR EX28B DIESEL (28ft · 240HP)</text><text x="48" y="138" fill="#e0f2fe" font-family="sans-serif" font-size="20">일본 현지 출품가 390만 엔 · 선내기 디젤 워크어라운드</text></svg>')],
-    description: "[현지 출품가 390만 엔] 일본 규슈 후쿠오카 계류 중인 얀마 선내기 디젤 선박입니다. 하부 선저 도료 작업 완료.",
+    description: "※ 시연용 샘플 매물입니다. [현지 출품가 390만 엔으로 표시] 일본 후쿠오카에 계류 중인 얀마 선내기 디젤 선박으로 기재된 가상 매물이며, 하부 선저 도료 작업을 했다고 표시되어 있습니다.",
     status: "AVAILABLE",
     createdAt: "2026-11-26T00:00:00.000Z",
     author: {

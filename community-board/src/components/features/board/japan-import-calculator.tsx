@@ -145,11 +145,11 @@ export function JapanImportCard({
             <span className="font-bold">{formatManWon(shippingKrw)}</span>
           </div>
           <div className="flex justify-between border-b border-slate-100 py-1.5">
-            <span className="text-slate-600">관세 (8%) + 부가세 (10%)</span>
+            <span className="text-slate-600">관세 + 부가세 (가정 세율)</span>
             <span className="font-bold">{formatManWon(dutyKrw + vatKrw)}</span>
           </div>
           <div className="flex justify-between border-b border-slate-100 py-1.5">
-            <span className="text-slate-600">KOMSA 신규검사 · 통관 대행비</span>
+            <span className="text-slate-600">검사 · 통관 비용 (가정)</span>
             <span className="font-bold">
               {formatManWon(inspectionAndAgencyKrw)}
             </span>
@@ -174,7 +174,7 @@ export function JapanImportCard({
         </div>
         <ul className="list-disc space-y-1 pl-4">
           <li>
-            본 플랫폼은 매물 등록 시스템만을 제공하며, 판매자(수입대행 딜러)가 직접 등록한 내용에 대한 모든 책임은 판매자에게 있습니다.
+            이 계산은 가정값으로 만든 예시이며 실제 세금·비용과 다릅니다. 세율과 비용은 관세청 등 공식 안내나 관세사에게 확인하세요. 본 플랫폼은 매물 등록 시스템만을 제공하며, 판매자가 직접 등록한 내용에 대한 모든 책임은 판매자에게 있습니다.
           </li>
           <li>
             선박 구매 및 수입 의뢰 시 선박검사증서, 수출말소증명서, 실제 선체·엔진 상태, 선체식별번호(HIN) 조회로 직접 정보를 확인하세요.

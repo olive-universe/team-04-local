@@ -152,7 +152,7 @@ async function GuideDynamicContent({ searchParams }: GuidePageProps) {
                 <span>3단계. 국내 보세구역 입항 통관 및 관·부가세 납부</span>
               </h2>
               <p className="mt-2 text-base leading-relaxed text-slate-700">
-                선박이 국내 항구에 도착하면 관세사를 통해 수입신고를 진행하며, <strong>과세가격(선박가+해상운임) 기준 관세 8%와 부가가치세 10%</strong>를 납부한 뒤 <strong>수입신고필증</strong>을 발급받습니다.
+                선박이 국내 항구에 도착하면 관세사를 통해 수입신고를 진행하며, <strong>관세와 부가가치세</strong>를 납부한 뒤 <strong>수입신고필증</strong>을 발급받습니다. 세율과 과세 기준은 관세청 등 공식 안내에서 직접 확인하세요.
               </p>
             </div>
 

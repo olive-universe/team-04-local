@@ -342,10 +342,10 @@ export function MarineMarketBrowser({
       <div className="flex items-center justify-between px-1 text-xs text-slate-500">
         <span>
           검색 결과 <strong className="font-extrabold text-slate-900">{filteredListings.length}</strong>척
-          {scope === "japan" && " · 일본 현지 실사 및 FTA 원산지증명 지원 매물"}
+          {scope === "japan" && " · 일본 현지 계류 매물 (통관·운송 등 별도 비용이 들 수 있음)"}
         </span>
         <span className="hidden text-[11px] text-slate-400 sm:inline">
-          엔화 환산 기준: 100엔 = 910원 (관세·물류비는 상세 계산기에서 조정 가능)
+          예시 환율 가정: 100엔 = 910원 (실제 환율과 다름 · 관세·물류비는 상세 계산기에서 조정)
         </span>
       </div>
 

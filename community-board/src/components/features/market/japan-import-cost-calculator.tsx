@@ -126,11 +126,11 @@ export function JapanImportCostCalculator({
   };
 
   const importSteps = [
-    { step: "1단계", label: "현지 실사·계약", desc: "선체·엔진 시운전 및 계약금 송금 (3~5일)" },
-    { step: "2단계", label: "일본 수출말소", desc: "JCI 말소등록 및 수출면장·원산지증명 발급 (5~7일)" },
-    { step: "3단계", label: "해상운송·입항", desc: "요코하마/하카타 선적 → 부산항 하역 (3~7일)" },
-    { step: "4단계", label: "세관 수입통관", desc: "관세(0%/8%)·부가세 납부 및 수입신고필증 교부 (2~3일)" },
-    { step: "5단계", label: "KOMSA 검사·등록", desc: "한국해양교통안전공단 신규검사 및 선박번호판 교부 (7~10일)" },
+    { step: "1단계", label: "현지 상태 확인·계약", desc: "선체·엔진 상태 확인과 계약 조건 확인" },
+    { step: "2단계", label: "일본 수출말소", desc: "수출말소와 수출 서류 준비 확인" },
+    { step: "3단계", label: "해상운송·입항", desc: "선적과 운송 후 국내 항구 입항" },
+    { step: "4단계", label: "세관 수입통관", desc: "관세·부가세 납부와 수입신고 서류 확인" },
+    { step: "5단계", label: "국내 검사·등록", desc: "국내 안전검사와 등록, 번호판 (기관은 선종별 확인)" },
   ];
 
   return (
@@ -186,7 +186,7 @@ export function JapanImportCostCalculator({
                   </span>
                   <span className="font-semibold text-slate-900">{q.vesselTitle}</span>
                   <p className="mt-0.5 text-[11px] text-slate-500">
-                    출품가 {q.jpyMan}만 엔 · {q.useFtaZeroTariff ? "협정관세 0%" : "일반관세 8%"} · {q.targetPort} · 작성자 {q.buyerName} ({q.createdAt})
+                    출품가 {q.jpyMan}만 엔 · {q.useFtaZeroTariff ? "가정 관세 0%" : "가정 관세 8%"} · {q.targetPort} · 작성자 {q.buyerName} ({q.createdAt})
                   </p>
                   <p className="mt-1 rounded bg-white px-2 py-1 text-[11px] text-slate-700">
                     문의내용: {q.inquiryMessage}
@@ -243,7 +243,7 @@ export function JapanImportCostCalculator({
         </label>
 
         <label className="rounded-xl border border-slate-200 bg-white p-3 text-xs">
-          <span className="block font-semibold text-slate-600">KOMSA 검사·통관대행 (만 원)</span>
+          <span className="block font-semibold text-slate-600">검사·통관 비용 가정 (만 원)</span>
           <input
             type="number"
             min={50}
@@ -267,7 +267,7 @@ export function JapanImportCostCalculator({
                 : "border-slate-200 bg-white text-slate-700"
             }`}
           >
-            협정관세 0% (원산지증명 구비)
+            가정: 관세 0% (협정 적용 시)
           </button>
           <button
             type="button"
@@ -278,7 +278,7 @@ export function JapanImportCostCalculator({
                 : "border-slate-200 bg-white text-slate-700"
             }`}
           >
-            일반 기본관세 8%
+            가정: 관세 8% (일반)
           </button>
         </div>
 
@@ -304,11 +304,11 @@ export function JapanImportCostCalculator({
           <p className="mt-0.5 font-bold text-slate-900">{fmtMan(breakdown.shippingKrw)}</p>
         </div>
         <div>
-          <span className="text-slate-500">관세 ({useFtaZeroTariff ? "0%" : "8%"})</span>
+          <span className="text-slate-500">관세 (가정 {useFtaZeroTariff ? "0%" : "8%"})</span>
           <p className="mt-0.5 font-bold text-slate-900">{fmtMan(breakdown.tariffKrw)}</p>
         </div>
         <div>
-          <span className="text-slate-500">수입 부가세 (10%)</span>
+          <span className="text-slate-500">수입 부가세 (가정 10%)</span>
           <p className="mt-0.5 font-bold text-slate-900">{fmtMan(breakdown.vatKrw)}</p>
         </div>
         <div>
@@ -317,10 +317,15 @@ export function JapanImportCostCalculator({
         </div>
       </div>
 
+      <p className="mt-3 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2.5 text-[11px] font-semibold leading-relaxed text-amber-900">
+        이 계산은 입력한 환율·관세율·비용을 <strong>가정</strong>해 만든 예시이며 실제 세금과 비용, 걸리는 기간과
+        다릅니다. 세율과 통관·검사 비용은 관세청 등 공식 안내나 관세사에게 직접 확인하세요.
+      </p>
+
       {/* 직수입 5단계 진행 로드맵 */}
       <div className="mt-4 rounded-xl border border-blue-200/80 bg-white/90 p-3.5">
         <div className="mb-2 flex items-center justify-between text-xs">
-          <span className="font-bold text-slate-800">일본 직수입 표준 진행 절차 (총 소요 약 3~4주)</span>
+          <span className="font-bold text-slate-800">일본 직수입 진행 절차 (예시 · 기간은 상황에 따라 크게 다름)</span>
           <span className="text-[11px] font-semibold text-blue-700">HIN 타각 · 수출말소증명 필수</span>
         </div>
         <div className="grid gap-2 sm:grid-cols-5">
@@ -369,7 +374,7 @@ export function JapanImportCostCalculator({
               </div>
               <div className="mt-1 flex justify-between">
                 <span>적용 관세율:</span>
-                <span className="font-bold">{useFtaZeroTariff ? "협정관세 0% (원산지증명)" : "기본관세 8%"}</span>
+                <span className="font-bold">{useFtaZeroTariff ? "가정 0% (협정 적용 시)" : "가정 8% (일반)"}</span>
               </div>
               <div className="mt-1 flex justify-between border-t border-slate-200 pt-1.5 text-blue-700">
                 <span className="font-bold">총 예상 인수비용:</span>

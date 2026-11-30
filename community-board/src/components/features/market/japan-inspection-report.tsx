@@ -7,6 +7,10 @@ interface JapanInspectionReportProps {
   engineHours?: number;
 }
 
+/**
+ * 일본 현지 계류 매물을 계약하기 전에 판매자에게 요청할 자료 체크리스트.
+ * 마린딜러는 현지 실사·검수를 하지 않으므로 점검 결과나 통관 실적을 보여 주지 않음.
+ */
 export function JapanInspectionReport({
   title = "",
   marinaLocation = "",
@@ -24,86 +28,46 @@ export function JapanInspectionReport({
 
   const isYanmar = title.includes("얀마") || title.includes("EX28");
 
-  const inspectionItems = isYanmar
+  const requestItems = isYanmar
     ? [
-        { area: "선체·킬(Keel) 수분도", status: "정상 (11% 이하)", detail: "삼투압(블리스터) 현상 없음, 하부 방오도료 재도장 완료" },
-        { area: "선내기 디젤 압축·배기", status: "양호 (890h)", detail: "냉각수 열교환기 세척 이력 확인, 흑연·백연 이상 없음" },
-        { area: "조타·전장·빌지펌프", status: "정상 작동", detail: "유압 조타 실린더 누유 없음, 오토 빌지펌프 정상" },
-        { area: "수출말소·HIN 서류", status: "사전 검증됨", detail: "JCI 일시말소증명 및 선체식별번호(HIN) 타각 대조 완료" },
+        { area: "선체·하부 상태", detail: "선체 하부(선저)와 선체 수분 상태를 확인할 수 있는 사진과 측정 기록을 요청하세요." },
+        { area: "선내기 디젤 엔진", detail: "표시된 가동시간의 근거와 정비 기록(오일·냉각수 계통)을 요청하고, 시동·배기 상태 영상을 받아 보세요." },
+        { area: "조타·전장·빌지펌프", detail: "조타 장치와 빌지펌프가 작동하는 영상을 요청하세요." },
+        { area: "수출말소·선체식별번호(HIN) 서류", detail: "수출 관련 서류 사본과 선체에 새겨진 식별번호 사진을 요청하고, 서류의 번호와 직접 대조하세요." },
       ]
     : [
-        { area: "선체·트랜섬 강성", status: "정상 (10% 이하)", detail: "트랜섬 크랙 및 침수 흔적 없음, 겔코트 광택 양호" },
-        { area: "선외기 진단기(YDIS)", status: "양호 (640h)", detail: "실린더 압축 균일, 틸트·트림 유압 모터 정상 작동" },
-        { area: "항해장비·전기계통", status: "정상 작동", detail: "GPS 플로터·어탐기 수신 양호, 듀얼 배터리 전압 정상" },
-        { area: "수출말소·HIN 서류", status: "사전 검증됨", detail: "일본 수출말소증명서 및 한·일 원산지증명 발급 가능" },
-      ];
-
-  const pastClearanceCases = isYanmar
-    ? [
-        {
-          caseId: "CASE-2026-084",
-          model: "얀마 EX28B (2014년식)",
-          route: "일본 후쿠오카 → 부산항",
-          days: "총 22일 소요",
-          finalCost: "4,680만 원",
-          note: "FTA 원산지증명서 적용(관세 0%), KOMSA 1차 검사 즉시 합격",
-        },
-        {
-          caseId: "CASE-2026-051",
-          model: "얀마 EX28A (2013년식)",
-          route: "일본 시모노세키 → 통영항",
-          days: "총 25일 소요",
-          finalCost: "4,390만 원",
-          note: "구명설비(구명부환·소화기) 국내 기준 보완 후 등록 완료",
-        },
-      ]
-    : [
-        {
-          caseId: "CASE-2026-092",
-          model: "야마하 UF-27 (2015년식)",
-          route: "일본 요코하마 → 부산항",
-          days: "총 24일 소요",
-          finalCost: "3,590만 원",
-          note: "협정관세 0% 적용, 항해등 국내 규격 교체 후 KOMSA 합격",
-        },
-        {
-          caseId: "CASE-2026-063",
-          model: "야마하 UF-27 (2016년식)",
-          route: "일본 고베 → 부산항",
-          days: "총 21일 소요",
-          finalCost: "3,740만 원",
-          note: "선체·엔진 무보완 통과, 입항 후 9일 만에 선박번호판 교부",
-        },
+        { area: "선체·트랜섬 상태", detail: "트랜섬(선미 판) 균열과 침수 흔적을 확인할 수 있는 사진을 요청하세요." },
+        { area: "선외기 엔진", detail: "표시된 가동시간의 근거와 진단기 출력 결과, 정비 기록을 요청하고 시동 영상을 받아 보세요." },
+        { area: "항해장비·전기계통", detail: "GPS·어탐기와 배터리 계통이 작동하는 영상을 요청하세요." },
+        { area: "수출말소·선체식별번호(HIN) 서류", detail: "수출 관련 서류 사본과 선체에 새겨진 식별번호 사진을 요청하고, 서류의 번호와 직접 대조하세요." },
       ];
 
   return (
     <section className="my-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-        <div>
-          <span className="inline-block rounded-full bg-slate-900 px-2.5 py-0.5 text-[11px] font-bold text-white">
-            현지 실사 & 실통관 아카이브
-          </span>
-          <h3 className="mt-1.5 text-base font-bold text-slate-900">
-            일본 현지 사전점검 리포트 및 동급 선형 실제 통관 사례
-          </h3>
-        </div>
-        <span className="rounded-lg bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700">
-          인증 딜러 현지 실물 대조 완료
+      <div className="border-b border-slate-100 pb-3">
+        <span className="inline-block rounded-full bg-slate-900 px-2.5 py-0.5 text-[11px] font-bold text-white">
+          계약 전 확인 체크리스트
         </span>
+        <h3 className="mt-1.5 text-base font-bold text-slate-900">
+          일본 현지 계류 매물, 판매자에게 요청할 자료
+        </h3>
+        <p className="mt-1 text-xs text-slate-600">
+          이 화면은 점검 결과가 아니라 <strong>확인할 항목 안내</strong>입니다. 마린딜러는 현지 실사나 검수를 하지
+          않으며, 아래 자료는 판매자에게 직접 요청해 확인해야 합니다.
+        </p>
       </div>
 
-      {/* 1. 현지 사전점검 리포트 */}
       <div className="mt-4">
         <p className="text-xs font-bold text-slate-700">
-          1. 현지 마리나 사전점검 체크 결과 ({engineSpec || "엔진"} · 가동 {engineHours}시간)
+          요청할 자료 (판매자 기재: {engineSpec || "엔진 정보 없음"} · 가동 {engineHours}시간)
         </p>
         <div className="mt-2 grid gap-2.5 sm:grid-cols-2">
-          {inspectionItems.map((row) => (
+          {requestItems.map((row) => (
             <div key={row.area} className="rounded-xl border border-slate-100 bg-slate-50 p-3 text-xs">
               <div className="flex items-center justify-between">
                 <span className="font-bold text-slate-900">{row.area}</span>
-                <span className="rounded bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-800">
-                  {row.status}
+                <span className="rounded bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-800">
+                  직접 확인
                 </span>
               </div>
               <p className="mt-1 text-slate-600">{row.detail}</p>
@@ -112,35 +76,10 @@ export function JapanInspectionReport({
         </div>
       </div>
 
-      {/* 2. 동급 선형 실제 국내 통관·KOMSA 완료 사례 */}
-      <div className="mt-5">
-        <p className="text-xs font-bold text-slate-700">
-          2. 동급 선형 실제 국내 입항·통관·KOMSA 등록 완료 데이터
-        </p>
-        <div className="mt-2 space-y-2">
-          {pastClearanceCases.map((c) => (
-            <div
-              key={c.caseId}
-              className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-blue-100 bg-blue-50/40 p-3 text-xs"
-            >
-              <div>
-                <div className="flex items-center gap-2">
-                  <span className="font-mono text-[11px] font-bold text-blue-700">{c.caseId}</span>
-                  <span className="font-bold text-slate-900">{c.model}</span>
-                  <span className="text-slate-500">({c.route})</span>
-                </div>
-                <p className="mt-1 text-slate-600">{c.note}</p>
-              </div>
-              <div className="text-right">
-                <span className="inline-block rounded bg-white px-2 py-0.5 text-[11px] font-semibold text-slate-700 shadow-2xs">
-                  {c.days}
-                </span>
-                <p className="mt-1 font-extrabold text-slate-900">실제 총 정산 {c.finalCost}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
+      <p className="mt-4 rounded-xl bg-slate-50 px-3 py-2.5 text-xs leading-relaxed text-slate-600">
+        수입 비용과 걸리는 기간은 선박, 시기, 통관 방식에 따라 크게 달라지므로 평균이나 사례를 제시하지 않습니다.
+        실제 견적은 관세사·운송업체 등 전문가에게 직접 문의하세요.
+      </p>
     </section>
   );
 }

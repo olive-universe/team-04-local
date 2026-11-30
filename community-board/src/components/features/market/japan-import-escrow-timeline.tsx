@@ -6,72 +6,68 @@ interface JapanImportEscrowTimelineProps {
   priceManwon?: number;
 }
 
+/**
+ * 거래 단계 안내. 기간·평균·비용은 제시하지 않고(출처 없음), 단계마다 당사자가 직접 확인할 것만 적음.
+ * 마린딜러는 실사·통관·검사·결제를 대신 하지 않음.
+ */
 const IMPORT_STEPS = [
   {
     step: "01",
-    duration: "D+1 ~ 3일",
-    title: "일본 현지 마리나 실사 · 영상 리포트",
-    desc: "엔진 냉간 시동, 압축 압력, 선체 하부(선저) 크랙 및 계기판 작동 여부를 현지 검수팀이 촬영해 전달합니다.",
-    milestoneDoc: "실사 리포트 · 원본 영상",
-    escrowSplit: "실사 조건 확인",
+    title: "현지 상태 확인",
+    desc: "엔진 냉간 시동, 압축 상태, 선체 하부 균열, 계기판 작동 여부를 판매자에게 촬영 자료로 요청해 확인합니다.",
+    milestoneDoc: "점검 사진 · 영상",
+    escrowSplit: "상태 자료 확인",
   },
   {
     step: "02",
-    duration: "D+4 ~ 10일",
-    title: "일본 수출말소 등록 · RORO/컨테이너 선적",
-    desc: "JCI(일본소형선박검사기구) 수출말소 증명서 발급 및 한·일 FTA 원산지증명서 확보 후 국내항으로 출항합니다.",
-    milestoneDoc: "수출말소증 · 선하증권(B/L)",
-    escrowSplit: "선적 서류 확인",
+    title: "일본 수출말소와 수출 서류",
+    desc: "수출말소 증명서와 원산지 관련 서류를 판매자에게 요청해 준비 상황을 확인합니다.",
+    milestoneDoc: "수출말소 서류 · 선적 서류",
+    escrowSplit: "수출 서류 확인",
   },
   {
     step: "03",
-    duration: "D+12 ~ 15일",
-    title: "부산·마산항 입항 · 보세구역 관세 통관",
-    desc: "협정관세(0% 또는 8%) 및 부가세 정산, 수입신고필증 발급을 전담 관세사가 대행합니다.",
-    milestoneDoc: "수입신고필증 · FTA 협정서류",
+    title: "국내 입항과 수입 통관",
+    desc: "통관 절차와 관세·부가세 등 비용은 관세사 같은 전문가에게 직접 확인합니다. 세율은 공식 안내를 확인하세요.",
+    milestoneDoc: "수입신고 서류",
     escrowSplit: "통관 서류 확인",
   },
   {
     step: "04",
-    duration: "D+16 ~ 21일",
-    title: "KOMSA 신규·임시항해 안전검사",
-    desc: "한국해양교통안전공단(KOMSA) 기준에 맞춘 구명설비·항해등·소화기 세팅 및 도면·선체 검사를 수검합니다.",
-    milestoneDoc: "선박검사증서 합격본",
-    escrowSplit: "검사 합격 확인",
+    title: "국내 안전검사",
+    desc: "국내 검사 기준에 맞는 안전 설비와 서류를 갖춰 검사를 받습니다. 검사 기관과 절차는 선종과 크기에 따라 다르므로 공식 안내를 확인하세요.",
+    milestoneDoc: "검사 결과 서류",
+    escrowSplit: "검사 결과 확인",
   },
   {
     step: "05",
-    duration: "D+22 ~ 25일",
-    title: "관할 해수청 선박 등록 · 번호판 부착 인도",
-    desc: "선박국적증서(등록필증) 발급 및 선체 번호판 부착 후 지정 마리나 또는 육상 운송으로 최종 인도합니다.",
-    milestoneDoc: "선박등록필증 · 최종 인수증",
-    escrowSplit: "인도·등록 확인",
+    title: "등록과 인도",
+    desc: "관할 기관에 등록하고 번호판 부착과 인도 조건을 확인합니다. 등록 기관도 선종과 크기에 따라 다릅니다.",
+    milestoneDoc: "등록 서류 · 인수 확인서",
+    escrowSplit: "등록·인도 확인",
   },
 ];
 
 const DOMESTIC_STEPS = [
   {
     step: "01",
-    duration: "1단계",
-    title: "실물 계류장 방문 검수 · 해상 시운전",
-    desc: "선주 및 인증 딜러 입회하에 엔진 시간, 하부 상태, 주요 전장장비 정상 작동을 확인합니다.",
-    milestoneDoc: "현장 검수 체크리스트",
+    title: "실물 계류장 방문 확인 · 해상 시운전",
+    desc: "판매자 입회하에 엔진 시간, 하부 상태, 주요 장비의 정상 작동을 직접 확인합니다. 가능하면 정비·검수 경험이 있는 분과 함께 가세요.",
+    milestoneDoc: "현장 확인 체크리스트",
     escrowSplit: "현장 상태 확인",
   },
   {
     step: "02",
-    duration: "2단계",
-    title: "선박원부 압류·저당 말소 및 서류 검증",
-    desc: "등록원부상 근저당·체납 내역을 정산하고 양도증명서 및 인감서류를 플랫폼이 교차 검증합니다.",
-    milestoneDoc: "선박등록원부 · 양도서류",
+    title: "등록원부 권리 확인과 서류 점검",
+    desc: "등록원부의 소유자와 압류·저당 여부를 직접 확인하고, 양도 서류를 당사자가 서로 점검합니다. 마린딜러가 대신 검증하지 않습니다.",
+    milestoneDoc: "등록원부 · 양도 서류",
     escrowSplit: "권리·서류 확인",
   },
   {
     step: "03",
-    duration: "3단계",
-    title: "관할 청 명의이전 완료 · 인도 확인",
-    desc: "구매자 명의로 선박등록필증이 정상 발급된 내역과 선박 인도 조건을 당사자 간 확인합니다.",
-    milestoneDoc: "신규 선박등록필증",
+    title: "명의이전과 인도 확인",
+    desc: "구매자 명의로 등록이 정상 처리되었는지, 인도 조건을 충족했는지 당사자 간에 확인합니다.",
+    milestoneDoc: "새 등록 서류",
     escrowSplit: "명의이전 확인",
   },
 ];
@@ -92,27 +88,22 @@ export function JapanImportEscrowTimeline({
   return (
     <section className="my-8 space-y-4">
       <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="rounded-md bg-blue-600 px-2 py-0.5 text-[11px] font-extrabold text-white">
-                {isJapan ? "5-STEP IMPORT ROADMAP" : "SAFE TRANSFER GUIDE"}
-              </span>
-              <h3 className="text-base font-extrabold text-slate-900">
-                {isJapan
-                  ? "일본 현지 실사부터 국내 번호판 등록까지 5단계 프로세스"
-                  : "국내 매물 안전 검수 및 명의이전 3단계 절차"}
-              </h3>
-            </div>
-            <p className="mt-1 text-xs text-slate-500">
+        <div className="border-b border-slate-100 pb-4">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="rounded-md bg-blue-600 px-2 py-0.5 text-[11px] font-extrabold text-white">
+              {isJapan ? "5-STEP IMPORT GUIDE" : "SAFE TRANSFER GUIDE"}
+            </span>
+            <h3 className="text-base font-extrabold text-slate-900">
               {isJapan
-                ? "계약부터 국내 마리나 인도까지 평균 3~4주 소요되며, 단계별 필수 증빙 확인 절차를 참고할 수 있습니다."
-                : "원부 권리관계 확인부터 명의이전 등록까지 주요 확인 서류와 절차를 안내합니다."}
-            </p>
+                ? "일본 현지 계류 매물, 인수까지 확인할 5단계"
+                : "국내 매물 확인과 명의이전 3단계"}
+            </h3>
           </div>
-          <span className="rounded-full bg-slate-100 px-3 py-1 text-[11px] font-bold text-slate-700">
-            {isJapan ? "평균 소요: 약 25일" : "평균 소요: 2~4영업일"}
-          </span>
+          <p className="mt-1 text-xs text-slate-500">
+            {isJapan
+              ? "단계별로 당사자가 직접 확인할 서류와 자료를 안내합니다. 걸리는 기간과 비용은 상황에 따라 크게 달라 제시하지 않습니다."
+              : "원부 권리관계 확인부터 명의이전 등록까지 확인할 서류와 절차를 안내합니다."}
+          </p>
         </div>
 
         <div className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-5">
@@ -122,25 +113,16 @@ export function JapanImportEscrowTimeline({
               className="flex flex-col justify-between rounded-xl border border-slate-200/80 bg-slate-50/70 p-3.5 transition hover:border-blue-300 hover:bg-white"
             >
               <div>
-                <div className="flex items-center justify-between gap-1">
-                  <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-slate-900 text-[11px] font-extrabold text-white">
-                    {item.step}
-                  </span>
-                  <span className="rounded-md bg-blue-50 px-2 py-0.5 text-[10px] font-bold text-blue-700">
-                    {item.duration}
-                  </span>
-                </div>
-                <h4 className="mt-2.5 text-xs font-extrabold leading-snug text-slate-900">
-                  {item.title}
-                </h4>
-                <p className="mt-1.5 text-[11px] leading-relaxed text-slate-600">
-                  {item.desc}
-                </p>
+                <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-slate-900 text-[11px] font-extrabold text-white">
+                  {item.step}
+                </span>
+                <h4 className="mt-2.5 text-xs font-extrabold leading-snug text-slate-900">{item.title}</h4>
+                <p className="mt-1.5 text-[11px] leading-relaxed text-slate-600">{item.desc}</p>
               </div>
 
               <div className="mt-3 space-y-1 border-t border-slate-200/70 pt-2.5 text-[10px]">
                 <div className="flex items-center justify-between gap-1">
-                  <span className="text-slate-400">증빙</span>
+                  <span className="text-slate-400">자료</span>
                   <span className="font-bold text-slate-700">{item.milestoneDoc}</span>
                 </div>
                 <div className="flex items-center justify-between gap-1">

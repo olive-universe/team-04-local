@@ -46,14 +46,14 @@ export function MarketDetailTabs({
       key: "calculator",
       label: "직수입 원가 계산기",
       subLabel: priceManwon > 0 ? `기준가 ${priceManwon.toLocaleString()}만원` : "엔화·관세·물류",
-      badge: "실시간 환산",
+      badge: "가정값 계산",
       japanOnly: true,
     },
     {
       key: "inspection",
-      label: "현지 실사·실통관 데이터",
-      subLabel: marinaLocation || "현지 마리나 검증",
-      badge: "KOMSA 기준",
+      label: "계약 전 확인 체크리스트",
+      subLabel: marinaLocation || "판매자에게 요청할 자료",
+      badge: "직접 확인",
       japanOnly: true,
     },
     {

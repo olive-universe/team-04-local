@@ -98,7 +98,7 @@ export function MarineActivityDrawer() {
               totalLabel: totalVal ? `총 ${Number(totalVal).toLocaleString()}만원` : "견적 저장됨",
               detailLabel: [
                 entry.exchangeRate ? `환율 ${entry.exchangeRate}원` : null,
-                entry.tariffLabel ?? (entry.ftaApplied ? "FTA 0%" : null),
+                entry.tariffLabel ?? (entry.ftaApplied ? "가정 관세 0%" : null),
               ]
                 .filter(Boolean)
                 .join(" · ") || "관세·물류·KOMSA 포함",
@@ -425,7 +425,7 @@ export function MarineActivityDrawer() {
 
             {/* 하단 안전 안내 */}
             <div className="border-t border-slate-100 bg-slate-50 px-5 py-3 text-[11px] text-slate-500">
-              모든 견적과 문의 이력은 브라우저에 안전하게 동기화되며, 정식 계약 시 에스크로 보호가 적용됩니다.
+              이 목록은 이 기기의 브라우저에만 저장되며 다른 기기와 동기화되지 않습니다. 마린딜러는 결제 대행이나 대금 예치를 제공하지 않습니다.
             </div>
           </aside>
         </div>

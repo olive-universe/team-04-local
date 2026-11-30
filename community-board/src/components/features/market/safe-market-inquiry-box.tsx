@@ -20,16 +20,16 @@ interface InquiryMessage {
 
 const QUICK_PROMPTS = [
   "현지 시운전 및 엔진 냉간 시동 영상 요청드립니다.",
-  "한·일 FTA 원산지증명서(관세 0% 적용) 발급 가능한 선박인가요?",
-  "선체 하부(선저) 상가 점검 사진과 해수 펌프 교체 이력 확인 부탁드립니다.",
-  "국내 입항 후 KOMSA 임시항해·안전검사 대행 포함 견적이 궁금합니다.",
+  "수출말소 서류와 선체식별번호(HIN)를 사진으로 확인할 수 있을까요?",
+  "선체 하부(선저) 점검 사진과 해수 펌프 교체 이력 확인 부탁드립니다.",
+  "정비 기록과 엔진 가동시간의 근거 자료를 볼 수 있을까요?",
 ];
 
 const INQUIRY_TYPES = [
   "시운전 · 실물 확인 문의",
-  "일본 직수입 · 통관/관세 견적",
+  "일본 직수입 · 서류 확인",
   "선박 검사 · 서류 확인",
-  "에스크로 · 결제 절차 문의",
+  "가격 · 계약 조건 문의",
 ];
 
 export function SafeMarketInquiryBox({
@@ -133,7 +133,7 @@ export function SafeMarketInquiryBox({
               SAFE MESSAGE
             </span>
             <h3 className="text-base font-extrabold text-slate-900">
-              플랫폼 내 1:1 전담 수입·매물 문의
+              플랫폼 내 1:1 매물 문의
             </h3>
           </div>
           <p className="mt-1 text-xs text-slate-500">

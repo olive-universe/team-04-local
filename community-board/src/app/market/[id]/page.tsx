@@ -272,7 +272,7 @@ async function ListingDetailContent({ params }: { params: Promise<{ id: string }
             </p>
             {isJapan && jpyMan > 0 && (
               <p className="mt-1 text-[11px] font-bold text-amber-200/90">
-                추정 현지 출품가 약 ¥{jpyMan.toLocaleString()}만 엔 (100엔=910원 기준)
+                추정 현지 출품가 약 ¥{jpyMan.toLocaleString()}만 엔 (예시 환율 가정: 100엔=910원)
               </p>
             )}
           </div>
@@ -330,8 +330,11 @@ async function ListingDetailContent({ params }: { params: Promise<{ id: string }
           <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
             <h2 className="flex items-center gap-2 text-lg font-extrabold text-navy sm:text-xl">
               <ShieldCheck className="size-5 text-brass" aria-hidden />
-              법적 서류 보유 현황
+              서류 보유 여부 (판매자 기재)
             </h2>
+            <p className="text-sm text-slate-600">
+              판매자가 등록할 때 체크한 내용입니다. 마린딜러는 서류를 확인하지 않으니 계약 전에 직접 확인하세요.
+            </p>
 
             <ul className="space-y-3 text-sm sm:text-base">
               <li className="flex items-center justify-between rounded-xl border border-slate-200 bg-ivory p-3.5">
@@ -339,27 +342,27 @@ async function ListingDetailContent({ params }: { params: Promise<{ id: string }
                 {item.hasRegistryDoc ? (
                   <span className="inline-flex items-center gap-1 font-extrabold text-emerald-800">
                     <CheckCircle2 className="size-5 text-emerald-700" />
-                    보유 확인
+                    보유한다고 기재
                   </span>
                 ) : (
                   <span className="inline-flex items-center gap-1 font-bold text-slate-500">
                     <XCircle className="size-5" />
-                    미확인
+                    미기재
                   </span>
                 )}
               </li>
 
               <li className="flex items-center justify-between rounded-xl border border-slate-200 bg-ivory p-3.5">
-                <span className="font-bold text-slate-800">선박검사증서 유효 여부</span>
+                <span className="font-bold text-slate-800">선박검사증서</span>
                 {item.hasInspectionDoc ? (
                   <span className="inline-flex items-center gap-1 font-extrabold text-emerald-800">
                     <CheckCircle2 className="size-5 text-emerald-700" />
-                    증서 보유
+                    보유한다고 기재
                   </span>
                 ) : (
                   <span className="inline-flex items-center gap-1 font-bold text-slate-500">
                     <XCircle className="size-5" />
-                    미확인
+                    미기재
                   </span>
                 )}
               </li>
@@ -505,7 +508,7 @@ export default function MarketListingDetailPage({
             <strong>선체식별번호(HIN) 및 엔진 실물 대조:</strong> 선체 외판에 각인된 <strong>선체식별번호(HIN)</strong> 및 엔진 제조번호가 등록서류와 일치하는지 실물 확인 후 거래하시기 바랍니다.
           </li>
           <li>
-            <strong>일본 현지 계류(직수입) 매물 유의사항:</strong> 해외 계류 매물의 표시 금액은 현지 기준가이며, <strong>해상운송비·관세·부가가치세(10%)·통관수수료 및 국내 신규 안전검사(KOMSA) 비용</strong>이 별도 발생할 수 있습니다. 수입신고 명의자(납세의무자)와 국내 안전검사 불합격 시 처리 기준을 계약서 특약으로 반드시 명시하세요.
+            <strong>일본 현지 계류(직수입) 매물 유의사항:</strong> 해외 계류 매물의 표시 금액은 현지 기준가이며, <strong>해상운송비·관세·부가가치세·통관수수료 및 국내 안전검사 비용</strong>이 별도 발생할 수 있습니다. 수입신고 명의자(납세의무자)와 국내 안전검사 불합격 시 처리 기준을 계약서 특약으로 반드시 명시하세요.
           </li>
           <li>
             <strong>계류 선석(마리나·어항) 승계 별도:</strong> 선박 소유권 이전과 마리나·어항 계류 선석 이용권은 별개이므로, 인수 전 해당 마리나 관리주체의 선석 승계 가능 여부를 별도로 확인하시기 바랍니다.
