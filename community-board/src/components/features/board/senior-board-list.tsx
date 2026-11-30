@@ -35,6 +35,9 @@ function formatPostDate(iso: string) {
 
 type Props = { initialPosts: BoardPostRow[] };
 
+/** 인기글 탭과 인기글 배지는 숨김(2026-11-30 기능 줄이기). true로 바꾸면 다시 보임 */
+const SHOW_POPULAR = false;
+
 export function SeniorBoardList({ initialPosts }: Props) {
   const router = useRouter();
   const { isLarge } = useFontScale();
@@ -108,22 +111,24 @@ export function SeniorBoardList({ initialPosts }: Props) {
           >
             전체글 보기
           </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={tab === "popular"}
-            onClick={() => setTab("popular")}
-            className={`inline-flex min-h-[48px] items-center gap-1.5 rounded-lg border px-4 font-bold transition-colors ${
-              isLarge ? "text-lg" : "text-base"
-            } ${
-              tab === "popular"
-                ? "border-navy bg-navy text-white"
-                : "border-slate-300 bg-white text-slate-800 hover:bg-slate-100"
-            }`}
-          >
-            <Flame className="size-4" aria-hidden />
-            <span>추천 인기글</span>
-          </button>
+          {SHOW_POPULAR && (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={tab === "popular"}
+              onClick={() => setTab("popular")}
+              className={`inline-flex min-h-[48px] items-center gap-1.5 rounded-lg border px-4 font-bold transition-colors ${
+                isLarge ? "text-lg" : "text-base"
+              } ${
+                tab === "popular"
+                  ? "border-navy bg-navy text-white"
+                  : "border-slate-300 bg-white text-slate-800 hover:bg-slate-100"
+              }`}
+            >
+              <Flame className="size-4" aria-hidden />
+              <span>추천 인기글</span>
+            </button>
+          )}
         </div>
 
         <div className="flex items-center gap-1.5" role="group" aria-label="정렬 순서">
@@ -173,7 +178,7 @@ export function SeniorBoardList({ initialPosts }: Props) {
                   {categoryLabel(post.category)}
                 </span>
 
-                {post.isPopular && (
+                {SHOW_POPULAR && post.isPopular && (
                   <span className="inline-flex items-center gap-1 rounded-md bg-navy px-2.5 py-1 text-sm font-bold text-white">
                     <Flame className="size-3.5" aria-hidden />
                     인기글
