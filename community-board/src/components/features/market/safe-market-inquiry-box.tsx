@@ -35,14 +35,14 @@ const INQUIRY_TYPES = [
 export function SafeMarketInquiryBox({
   listingId,
   listingTitle,
-  dealerName = "인증 마린딜러 담당자",
+  dealerName = "판매자",
 }: SafeMarketInquiryBoxProps) {
   const [messages, setMessages] = useState<InquiryMessage[]>([
     {
       id: "welcome-1",
       sender: "dealer",
-      senderLabel: dealerName,
-      text: `안녕하세요. '${listingTitle}' 전담 수입·검수팀입니다. 원가 시뮬레이션 조건, 현지 실사 영상, 통관 일정 등 궁금한 점을 남겨주시면 서버에 기록되는 안전 문의로 접수됩니다.`,
+      senderLabel: "마린딜러 안내",
+      text: `'${listingTitle}' 매물의 문의함입니다. 궁금한 점을 남기시면 서버에 기록되고, 판매자(${dealerName})가 이 매물 화면에서 답변합니다. 연락처와 외부 링크는 입력할 수 없습니다.`,
       timestamp: "안내 메시지",
     },
   ]);

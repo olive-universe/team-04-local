@@ -21,6 +21,7 @@ import { getAdminAuthStatus } from "@/lib/admin";
 import { ReportButton } from "@/components/features/report-button";
 import { SellerInquiryInbox, type SellerInquiryItem } from "@/components/features/market/seller-inquiry-inbox";
 import { MyInquiries, type MyInquiryItem } from "@/components/features/market/my-inquiries";
+import { DealNextSteps } from "@/components/features/market/deal-next-steps";
 import { ListingPhotoGallery } from "@/components/features/market/listing-photo-gallery";
 import { MarketDetailTabs } from "@/components/features/market/market-detail-tabs";
 import { JapanImportEscrowTimeline } from "@/components/features/market/japan-import-escrow-timeline";
@@ -432,6 +433,7 @@ async function ListingDetailContent({ params }: { params: Promise<{ id: string }
       {/* 판매자·운영자: 받은 문의와 답변 / 구매자: 내가 보낸 문의와 받은 답변 */}
       {canManage && <SellerInquiryInbox inquiries={sellerInquiries} />}
       <MyInquiries inquiries={myInquiries} />
+      <DealNextSteps />
 
       {/* 플랫폼 내 1:1 안전 문의함 */}
       <SafeMarketInquiryBox
