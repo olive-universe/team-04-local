@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>마린딜러 · 핵심 화면 시안 2장 (S1 매물 견주기 · S2 판매자에게 묻기) · yujin 판</title>
+<style>
+  :root { --bg:#ffffff; --card:#f7f8fa; --text:#191919; --text-2:#5f6368; --line:#e3e5e8;
+          --accent:#1b64be; --on-accent:#ffffff; --warn-bg:#fff6e0; --warn:#8a5a00; --gray:#eef0f2; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#e9ecf0; color:var(--text);
+         font-family:"Pretendard","Malgun Gothic",system-ui,sans-serif; line-height:1.55; }
+  .wrap { display:flex; flex-wrap:wrap; justify-content:center; gap:40px; padding:28px 16px 40px; }
+  .cap { width:100%; text-align:center; font-size:13px; color:var(--text-2); margin:0; }
+  .phone { width:375px; min-height:780px; background:var(--bg); border-radius:28px; padding:18px 18px 22px;
+           box-shadow:0 6px 24px rgba(0,0,0,.12); display:flex; flex-direction:column; }
+  .label { font-size:12px; color:var(--text-2); text-align:center; margin:-6px 0 10px; }
+  .steps { display:flex; gap:4px; margin-bottom:10px; }
+  .steps span { flex:1; text-align:center; font-size:12px; padding:6px 2px; border-radius:999px;
+                background:var(--card); color:var(--text-2); border:1px solid var(--line); }
+  .steps span.on { background:var(--accent); color:var(--on-accent); border-color:var(--accent); font-weight:700; }
+  .demo { background:var(--warn-bg); color:var(--warn); font-size:12px; border-radius:8px; padding:6px 10px; margin-bottom:16px; }
+  h1 { font-size:21px; line-height:1.35; margin:0 0 14px; }
+  table { width:100%; border-collapse:separate; border-spacing:0; font-size:14px; margin-bottom:14px; }
+  th, td { padding:9px 8px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+  thead th { background:var(--card); font-size:13px; }
+  thead th:first-child { border-top-left-radius:10px; } thead th:last-child { border-top-right-radius:10px; }
+  tbody th { color:var(--text-2); font-weight:600; width:34%; white-space:nowrap; }
+  .who { display:block; font-size:11px; color:var(--text-2); }
+  .none { color:var(--text-2); }
+  .missing { background:var(--gray); border-radius:12px; padding:12px 14px; margin-bottom:18px; }
+  .missing h2 { font-size:14px; margin:0 0 6px; }
+  .missing ul { margin:0; padding-left:18px; font-size:14px; }
+  .btn { display:block; width:100%; font:inherit; font-weight:700; font-size:15px; padding:13px; border-radius:12px;
+         border:0; background:var(--accent); color:var(--on-accent); text-align:center; cursor:pointer; }
+  .btn.sub { background:var(--card); color:var(--text); border:1px solid var(--line); font-weight:600; }
+  .row { display:flex; gap:8px; margin-top:auto; padding-top:14px; } .row .btn { flex:1; }
+  .bottom { margin-top:auto; padding-top:14px; }
+  .tabs { display:flex; gap:8px; margin-bottom:12px; }
+  .tabs button { font:inherit; font-size:14px; padding:7px 16px; border-radius:999px; cursor:pointer;
+                 border:1px solid var(--line); background:var(--card); color:var(--text); }
+  .tabs button.on { background:var(--accent); color:var(--on-accent); border-color:var(--accent); font-weight:700; }
+  .q { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin-bottom:8px; font-size:14px; }
+  .q b { display:block; } .q span { color:var(--text-2); font-size:13px; }
+  .q.key { border-color:var(--accent); }
+  .note { font-size:13px; color:var(--text-2); background:var(--card); border-radius:10px; padding:10px 12px; margin:12px 0 0; }
+  .meta { font-size:11px; color:var(--text-2); text-align:center; margin-top:12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="cap">시안 · yujin 판 · 2026-11-30 · 근거 <code>yujin/spec/design-brief.md</code> · 모든 매물은 가상, 값은 "○○"로 둠</p>
+
+  <!-- 시안 2 · S1 매물 견주기 -->
+  <div class="phone">
+    <div class="label">S1 · 매물 견주기</div>
+    <div class="steps"><span class="on">매물 견주기</span><span>판매자에게 묻기</span><span>산 뒤에 할 일</span></div>
+    <div class="demo">시연용 · 가상 매물 · 저장되지 않음</div>
+    <h1>두 매물을 같은 칸으로 놓아 봤어요</h1>
+    <table>
+      <thead><tr><th></th><th>매물 A</th><th>매물 B</th></tr></thead>
+      <tbody>
+        <tr><th>값</th><td>○○만 원<span class="who">판매자가 적은 값이에요</span></td><td>○○만 원<span class="who">판매자가 적은 값이에요</span></td></tr>
+        <tr><th>엔진 사용시간</th><td class="none">글에 없음</td><td class="none">글에 없음</td></tr>
+        <tr><th>등록 여부</th><td>등록됨<span class="who">판매자가 적은 것</span></td><td class="none">글에 없음</td></tr>
+        <tr><th>선석</th><td>협의<span class="who">판매자가 적은 것</span></td><td>포함<span class="who">판매자가 적은 것</span></td></tr>
+        <tr><th>배 위치</th><td>○○</td><td>○○</td></tr>
+      </tbody>
+    </table>
+    <div class="missing">
+      <h2>두 글 모두에 없는 것</h2>
+      <ul><li>엔진 사용시간</li><li>정비 기록</li></ul>
+    </div>
+    <div class="bottom"><button class="btn" type="button">다음 → 판매자에게 물어볼 것 보기</button></div>
+    <div class="meta">이 페이지를 확인한 날짜: 2026-11-30</div>
+  </div>
+
+  <!-- 시안 1 · S2 판매자에게 묻기 -->
+  <div class="phone">
+    <div class="label">S2 · 판매자에게 묻기</div>
+    <div class="steps"><span>매물 견주기</span><span class="on">판매자에게 묻기</span><span>산 뒤에 할 일</span></div>
+    <div class="demo">시연용 · 가상 매물 · 저장되지 않음</div>
+    <h1>판매자에게 물어볼 것 넷</h1>
+    <div class="tabs"><button type="button" class="on">매물 A</button><button type="button">매물 B</button></div>
+    <div class="q"><b>1. 엔진 사용시간을 숫자로 알려 주실 수 있나요?</b><span>왜: 글에 사용시간이 없어요.</span></div>
+    <div class="q key"><b>2. 정비 기록이나 검수 리포트를 보여 주실 수 있나요?</b><span>왜: 두 글 모두 정비 이야기가 판매자 말뿐이에요.</span></div>
+    <div class="q"><b>3. 등록증을 미리 보여 주실 수 있나요?</b><span>왜: 산 뒤 변경등록에 등록증이 필요해요.</span></div>
+    <div class="q"><b>4. 선석은 값에 들어 있나요, 따로 정해야 하나요?</b><span>왜: 글에 "협의"라고만 적혀 있어요.</span></div>
+    <button class="btn" type="button" style="margin-top:6px">질문 넷 복사하기</button>
+    <p class="note">숨은 고장은 마린딜러가 확인해 드릴 수 없어요. 직접 보시거나 검수를 받아 보세요.</p>
+    <div class="row"><button class="btn sub" type="button">이전</button><button class="btn" type="button">다음</button></div>
+    <div class="meta">이 페이지를 확인한 날짜: 2026-11-30</div>
+  </div>
+</div>
+</body>
+</html>

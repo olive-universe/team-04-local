@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>마린딜러 · 윤 씨의 세 화면 · 화면 지도(IA)와 이동 길(유저 플로우) · yujin 판</title>
+<style>
+  :root { --bg:#ffffff; --card:#f7f8fa; --text:#191919; --text-2:#5f6368; --line:#e3e5e8;
+          --accent:#1b64be; --warn-bg:#fff6e0; --warn:#8a5a00; --ok:#1f6b3a; --ok-bg:#e8f5ec; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font-family:"Pretendard","Malgun Gothic",system-ui,sans-serif; line-height:1.6; }
+  .page { max-width:1000px; margin:0 auto; padding:28px 20px 48px; }
+  h1 { font-size:22px; margin:0 0 4px; }
+  h2 { font-size:17px; margin:32px 0 10px; }
+  .meta { color:var(--text-2); font-size:13px; margin:0 0 18px; }
+  .draft { background:var(--warn-bg); color:var(--warn); border-radius:8px; padding:10px 14px; font-size:13px; margin-bottom:18px; }
+  .map { border:1px solid var(--line); border-radius:12px; padding:12px; background:#fff; overflow-x:auto; }
+  svg { display:block; width:100%; min-width:760px; height:auto; }
+  .legend { display:flex; flex-wrap:wrap; gap:16px; font-size:13px; color:var(--text-2); margin-top:8px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:var(--card); }
+  code { background:var(--card); padding:1px 5px; border-radius:4px; font-size:13px; }
+  ul { padding-left:20px; margin:6px 0; }
+  .ok { color:var(--ok); font-weight:700; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>윤 씨의 세 화면 · 화면 지도와 이동 길</h1>
+  <p class="meta">yujin 판 · 2026-11-30 · Claude 초안, yujin 확인 전 · 근거 <code>yujin/spec/spec.md</code> (Must 3 · Not 10 · 답 1A 2A 3A 4A 5B)</p>
+  <div class="draft">연습용 설계 그림입니다. 16일차 팀 프로토타입은 태환 님 커뮤니티 게시판으로 하기로 했고(이지 님 커밋 메시지), 이 그림은 오후 팀 합치기 때 견줄 재료입니다.</div>
+
+  <h2>1. 이동 길 (유저 플로우)</h2>
+  <div class="map">
+    <svg viewBox="0 0 960 470" role="img" aria-label="S1 매물 견주기에서 다음을 눌러 S2 판매자에게 묻기로 가고, S2에서 매물 A 또는 B 탭을 골라 질문 넷을 복사한 뒤, 다음을 눌러 S3 산 뒤에 할 일로 간다. S3에서는 처음으로 또는 이전으로 돌아갈 수 있다.">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#1b64be"/>
+        </marker>
+        <marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#8a8f96"/>
+        </marker>
+      </defs>
+      <style>
+        .box { fill:#f7f8fa; stroke:#1b64be; stroke-width:2; }
+        .start { fill:#eaf2fc; }
+        .end { fill:#e8f5ec; stroke:#1f6b3a; }
+        .sub { fill:#fff; stroke:#1b64be; stroke-width:1.5; stroke-dasharray:0; }
+        .core { fill:#fff6e0; stroke:#8a5a00; stroke-width:2; }
+        .t { font:700 16px "Pretendard","Malgun Gothic",sans-serif; fill:#191919; }
+        .s { font:13px "Pretendard","Malgun Gothic",sans-serif; fill:#5f6368; }
+        .b { font:600 13px "Pretendard","Malgun Gothic",sans-serif; fill:#1b64be; }
+        .lab { font:600 13px "Pretendard","Malgun Gothic",sans-serif; fill:#1b64be; }
+        .back { font:12px "Pretendard","Malgun Gothic",sans-serif; fill:#6b7078; }
+        .fwd { stroke:#1b64be; stroke-width:2; fill:none; }
+        .bk { stroke:#8a8f96; stroke-width:1.5; fill:none; stroke-dasharray:6 5; }
+      </style>
+
+      <!-- 되돌아가는 길 (점선) -->
+      <path class="bk" d="M 880 80 C 880 6, 80 6, 80 80" marker-end="url(#arrg)"/>
+      <text class="back" x="480" y="22" text-anchor="middle">S3 [처음으로] → S1</text>
+      <path class="bk" d="M 760 80 Q 655 40 550 80" marker-end="url(#arrg)"/>
+      <text class="back" x="655" y="54" text-anchor="middle">[이전]</text>
+      <path class="bk" d="M 410 80 Q 305 40 200 80" marker-end="url(#arrg)"/>
+      <text class="back" x="305" y="54" text-anchor="middle">[이전]</text>
+
+      <!-- S1 시작 -->
+      <rect class="box start" x="20" y="80" width="220" height="110" rx="12"/>
+      <text class="s" x="36" y="104">S1 · 시작</text>
+      <text class="t" x="36" y="128">매물 견주기</text>
+      <text class="s" x="36" y="150">A · B를 같은 칸으로, 빠진 칸</text>
+      <text class="b" x="36" y="176">[다음 → 판매자에게 묻기]</text>
+
+      <!-- S2 갈림길 -->
+      <rect class="box" x="370" y="80" width="220" height="110" rx="12"/>
+      <text class="s" x="386" y="104">S2 · 갈림길</text>
+      <text class="t" x="386" y="128">판매자에게 묻기</text>
+      <text class="s" x="386" y="150">매물 탭 고르고 질문 넷 보기</text>
+      <text class="b" x="386" y="176">[다음 → 산 뒤에 할 일]</text>
+
+      <!-- S3 끝 -->
+      <rect class="box end" x="720" y="80" width="220" height="110" rx="12"/>
+      <text class="s" x="736" y="104">S3 · 끝 (출구 둘)</text>
+      <text class="t" x="736" y="128">산 뒤에 할 일</text>
+      <text class="s" x="736" y="150">기한 · 수수료 + 출처 · 확인한 날</text>
+      <text class="b" x="736" y="176">[처음으로] · [이전]</text>
+
+      <!-- 앞으로 가는 길 -->
+      <line class="fwd" x1="240" y1="135" x2="366" y2="135" marker-end="url(#arr)"/>
+      <text class="lab" x="303" y="126" text-anchor="middle">① 다음</text>
+      <line class="fwd" x1="590" y1="135" x2="716" y2="135" marker-end="url(#arr)"/>
+      <text class="lab" x="653" y="126" text-anchor="middle">다음</text>
+
+      <!-- 갈림길: S2 안에서 매물 탭 고르기 -->
+      <line class="fwd" x1="480" y1="190" x2="480" y2="208" marker-end="url(#arr)"/>
+      <polygon points="480,210 506,236 480,262 454,236" fill="#ffffff" stroke="#1b64be" stroke-width="2"/>
+      <text class="lab" x="516" y="232">② 어느 매물? (탭)</text>
+      <text class="s" x="516" y="250">S2 안에서 갈라짐</text>
+      <line class="fwd" x1="458" y1="248" x2="404" y2="298" marker-end="url(#arr)"/>
+      <line class="fwd" x1="502" y1="248" x2="556" y2="298" marker-end="url(#arr)"/>
+
+      <rect class="core" x="320" y="300" width="160" height="96" rx="10"/>
+      <text class="t" x="336" y="326" style="font-size:15px">매물 A 질문 넷</text>
+      <text class="s" x="336" y="346">정비 기록 질문 포함</text>
+      <text class="b" x="336" y="370">③ [질문 넷 복사하기]</text>
+      <text class="s" x="336" y="388" style="fill:#8a5a00">✓ 핵심 행동</text>
+
+      <rect class="core" x="500" y="300" width="160" height="96" rx="10"/>
+      <text class="t" x="516" y="326" style="font-size:15px">매물 B 질문 넷</text>
+      <text class="s" x="516" y="346">정비 기록 질문 포함</text>
+      <text class="b" x="516" y="370">③ [질문 넷 복사하기]</text>
+      <text class="s" x="516" y="388" style="fill:#8a5a00">✓ 핵심 행동</text>
+
+      <!-- 탭 바꾸기 -->
+      <path class="bk" d="M 480 348 L 497 348" marker-end="url(#arrg)"/>
+      <path class="bk" d="M 500 362 L 483 362" marker-end="url(#arrg)"/>
+
+      <text class="s" x="20" y="440">①②③ = 첫 화면에서 핵심 행동(질문 복사)까지 누르는 횟수 · 3번 · 실선 = 앞으로 · 점선 = 되돌아가기 / 탭 바꾸기</text>
+      <text class="s" x="20" y="460">화면 밖에서 질문을 판매자에게 보내는 일은 윤 씨가 직접 합니다 (마린딜러는 대신 연락하지 않음)</text>
+    </svg>
+  </div>
+  <div class="legend">
+    <span>파란 바탕 = 시작 화면</span><span>노란 상자 = 핵심 행동</span><span>초록 바탕 = 끝 화면 (출구 둘)</span>
+  </div>
+
+  <h2>2. 화면 목록 (IA) · 3장</h2>
+  <table>
+    <thead><tr><th>번호</th><th>화면 이름</th><th>윤 씨가 하는 일 (1가지)</th><th>보이는 것</th><th>다음 이동 화면</th><th>근거</th></tr></thead>
+    <tbody>
+      <tr><td>S1</td><td>매물 견주기</td><td>가상 매물 A · B를 같은 칸으로 나란히 보고, 두 글 모두에 빠진 칸을 확인한다</td><td>칸별 값 옆 "판매자가 적은 값이에요" · 빠진 칸 모음 · "시연용 · 가상 매물" 띠</td><td>S2 ([다음])</td><td>spec M1 · <code>story/listing-card.md:15</code>, <code>:36</code></td></tr>
+      <tr><td>S2</td><td>판매자에게 묻기</td><td>매물 탭을 골라 질문 넷을 복사한다</td><td>A · B 탭 · 질문 넷과 "왜" 한 줄 · 정비 기록 · 검수 리포트 질문 · "숨은 고장은 마린딜러가 확인해 드릴 수 없어요"</td><td>S3 ([다음]) / S1 ([이전])</td><td>spec M2 · <code>story/seller-questions.md:17</code>, <code>:46</code></td></tr>
+      <tr><td>S3</td><td>산 뒤에 할 일</td><td>배값 말고 낼 돈과 기한을 출처와 함께 본다</td><td>변경등록 30일 · 수수료 1,500원 (줄마다 출처 · 확인한 날) · 계류비 "아직 확인하지 못했어요" · 나뉜 '광고' 칸</td><td>S1 ([처음으로]) / S2 ([이전])</td><td>spec M3 · <code>story/guide-after-purchase.md:21</code>, <code>:40</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>3. 점검 (강의 14-3 16장 세 가지)</h2>
+  <table>
+    <thead><tr><th>점검</th><th>결과</th></tr></thead>
+    <tbody>
+      <tr><td>3클릭 안에 핵심 행동</td><td><span class="ok">통과</span> — ① [다음] → ② 매물 탭 → ③ [질문 넷 복사하기]. 매물 A는 처음부터 열려 있으면 2번</td></tr>
+      <tr><td>막다른 화면 0개</td><td><span class="ok">통과</span> — S1은 [다음], S2는 [다음] · [이전], S3는 [처음으로] · [이전]</td></tr>
+      <tr><td>Not 화면이 없는가</td><td><span class="ok">통과</span> — 로그인 · 마이페이지 · 결제창 · 약관 상세 · 관리자 · 매물 올리기 · 게시판 화면 없음 (spec Not 1~10)</td></tr>
+    </tbody>
+  </table>
+
+  <h2>4. 팀이 정할 것</h2>
+  <ul>
+    <li>태환 님 게시판(목록 · 글 상세 · 글쓰기)과 붙인다면, S3의 출구에 "게시판에 물어보기"를 더할지 — 지금은 spec Not 10번이라 넣지 않음</li>
+  </ul>
+</div>
+</body>
+</html>
