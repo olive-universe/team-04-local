@@ -18,6 +18,8 @@ type DetailTabKey = "calculator" | "inspection" | "maintenance";
 
 /** 직수입 원가 계산기 탭은 숨김(2026-11-30 기능 줄이기). true로 바꾸면 다시 보임 */
 const SHOW_CALCULATOR_TAB = false;
+/** 정비·상가 이력 장부 탭은 숨김(이 기기에만 저장되는 기능, 2026-11-30 기능 줄이기). true로 바꾸면 다시 보임 */
+const SHOW_MAINTENANCE_TAB = false;
 
 export function MarketDetailTabs({
   listingId,
@@ -68,12 +70,19 @@ export function MarketDetailTabs({
   ];
 
   const visibleTabs = tabs.filter(
-    (t) => (!t.japanOnly || isJapan) && (t.key !== "calculator" || SHOW_CALCULATOR_TAB),
+    (t) =>
+      (!t.japanOnly || isJapan) &&
+      (t.key !== "calculator" || SHOW_CALCULATOR_TAB) &&
+      (t.key !== "maintenance" || SHOW_MAINTENANCE_TAB),
   );
+
+  // 보여 줄 탭이 없으면(국내 매물) 아무것도 그리지 않음
+  if (visibleTabs.length === 0) return null;
 
   return (
     <section className="my-8 space-y-3">
       {/* 상단 3단 탭 네비게이션 */}
+      {visibleTabs.length > 1 && (
       <div className="grid grid-cols-1 gap-2 rounded-2xl border border-slate-200/90 bg-slate-100/80 p-1.5 sm:grid-cols-3">
         {visibleTabs.map((tab) => {
           const isActive = activeTab === tab.key;
@@ -113,6 +122,7 @@ export function MarketDetailTabs({
           );
         })}
       </div>
+      )}
 
       {/* 탭 패널 본문 */}
       <div className="rounded-2xl border border-slate-200/80 bg-white p-1 shadow-xs [&>section]:my-0 [&>section]:border-0 [&>section]:shadow-none">
@@ -132,7 +142,7 @@ export function MarketDetailTabs({
           />
         )}
 
-        {activeTab === "maintenance" && (
+        {activeTab === "maintenance" && SHOW_MAINTENANCE_TAB && (
           <VesselMaintenanceLog
             listingId={listingId}
             initialHours={engineHours}
