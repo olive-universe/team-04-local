@@ -4,6 +4,8 @@ import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUserId } from "@/lib/auth";
 import { getAdminAuthStatus } from "@/lib/admin";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { validateListingInput } from "@/lib/listing-validation";
 import { checkRateLimit, RATE_LIMIT_MESSAGE } from "@/lib/rate-limit";
 import { inspectAndMaskContact, maskPhoneNumber } from "@/lib/contact-guard";
 
@@ -86,7 +88,7 @@ export async function deleteMarketListing(
 
   const listing = await prisma.marketListing.findUnique({
     where: { id: listingId },
-    select: { authorId: true },
+    select: { authorId: true, imageUrls: true },
   });
 
   if (!listing) {
@@ -101,8 +103,110 @@ export async function deleteMarketListing(
     where: { id: listingId },
   });
 
+  await removeListingImages(listing.imageUrls);
+
   revalidatePath("/market");
   return { ok: true, message: "매물이 삭제되었습니다." };
+}
+
+const PUBLIC_IMAGE_PREFIX = "/storage/v1/object/public/marine-listings/";
+
+/**
+ * 삭제한 매물의 사진을 저장소에서도 지움 (실패해도 삭제 자체는 그대로 성공 처리).
+ * 우리 저장소 주소만 대상으로 하며, 본인 폴더가 아닌 파일은 저장소 정책이 막음.
+ */
+async function removeListingImages(imageUrls: string[]): Promise<void> {
+  const base = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  if (!base || imageUrls.length === 0) return;
+  try {
+    const origin = new URL(base).origin;
+    const paths = imageUrls.flatMap((raw) => {
+      try {
+        const url = new URL(raw);
+        if (url.origin !== origin || !url.pathname.startsWith(PUBLIC_IMAGE_PREFIX)) return [];
+        return [decodeURIComponent(url.pathname.slice(PUBLIC_IMAGE_PREFIX.length))];
+      } catch {
+        return [];
+      }
+    });
+    if (paths.length === 0) return;
+    const supabase = await createSupabaseServerClient();
+    const { error } = await supabase.storage.from("marine-listings").remove(paths);
+    if (error) console.error("[removeListingImages]", error.message);
+  } catch (err) {
+    console.error("[removeListingImages]", err);
+  }
+}
+
+export type UpdateListingInput = {
+  title: string;
+  description: string;
+  priceManwon: number;
+  engineHours: number;
+  marinaLocation: string;
+};
+
+/** 매물 수정. 등록자 본인 또는 관리자만, 판매완료 매물은 관리자만 고칠 수 있음 */
+export async function updateMarketListing(
+  listingId: string,
+  input: UpdateListingInput,
+): Promise<{ ok: boolean; message: string }> {
+  const userId = await getCurrentUserId();
+  if (!userId) return { ok: false, message: "로그인이 필요한 작업입니다." };
+
+  if (typeof listingId !== "string" || !listingId || listingId.length > 64 || !input) {
+    return { ok: false, message: "올바르지 않은 요청입니다." };
+  }
+  if (!checkRateLimit("updateMarketListing", userId, 10, 10 * 60_000)) {
+    return { ok: false, message: RATE_LIMIT_MESSAGE };
+  }
+
+  const title = String(input.title ?? "").trim();
+  const description = String(input.description ?? "").trim();
+  const marinaLocation = String(input.marinaLocation ?? "").trim();
+  const priceManwon = Number(input.priceManwon);
+  const engineHours = Number(input.engineHours);
+
+  if (!title || !description || !marinaLocation) {
+    return { ok: false, message: "제목, 계류 지역, 상세 설명을 모두 입력해 주세요." };
+  }
+
+  const inputError = validateListingInput({ title, description, engineHours, priceManwon, marinaLocation });
+  if (inputError) return { ok: false, message: inputError };
+
+  const listing = await prisma.marketListing.findUnique({
+    where: { id: listingId },
+    select: { authorId: true, status: true },
+  });
+  if (!listing) return { ok: false, message: "매물을 찾을 수 없습니다." };
+
+  const { isAdmin } = await getAdminAuthStatus();
+  if (!isAdmin && listing.authorId !== userId) {
+    return { ok: false, message: "매물 등록자 본인 또는 관리자만 수정할 수 있습니다." };
+  }
+  if (!isAdmin && listing.status === "SOLD") {
+    return { ok: false, message: "판매 완료된 매물은 수정할 수 없습니다. 관리자에게 문의해 주세요." };
+  }
+
+  try {
+    await prisma.marketListing.update({
+      where: { id: listingId },
+      data: {
+        title,
+        description,
+        marinaLocation,
+        priceManwon: Math.round(priceManwon),
+        engineHours: Math.round(engineHours),
+      },
+    });
+  } catch (err) {
+    console.error("[updateMarketListing]", err);
+    return { ok: false, message: "매물 수정 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요." };
+  }
+
+  revalidatePath("/market");
+  revalidatePath(`/market/${listingId}`);
+  return { ok: true, message: "매물 정보를 수정했습니다." };
 }
 
 const REPLY_MIN = 2;

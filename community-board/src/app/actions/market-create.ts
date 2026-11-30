@@ -6,7 +6,7 @@ import { prisma } from "@/lib/prisma";
 import { getCurrentUserId } from "@/lib/auth";
 import { checkRateLimit, RATE_LIMIT_MESSAGE } from "@/lib/rate-limit";
 import { isOwnStorageImageUrl } from "@/lib/safe-input";
-import { inspectAndMaskContact } from "@/lib/contact-guard";
+import { validateListingInput } from "@/lib/listing-validation";
 import { isVesselType, LISTING_MAX_IMAGES, type CreateListingState } from "@/types/market";
 
 export async function createMarketListing(
@@ -41,38 +41,18 @@ export async function createMarketListing(
     return { ok: false, message: "선박명, 제조사, 엔진 제원, 계류 지역, 상세 설명을 모두 입력해 주세요." };
   }
 
-  if (title.length > 120 || description.length > 5000) {
-    return { ok: false, message: "제목 또는 상세 설명 길이가 허용 범위를 초과했습니다." };
-  }
-
-  if (
-    !Number.isFinite(modelYear) ||
-    modelYear < 1950 ||
-    modelYear > 2027 ||
-    !Number.isFinite(lengthFt) ||
-    lengthFt < 8 ||
-    lengthFt > 150 ||
-    !Number.isFinite(engineHours) ||
-    engineHours < 0 ||
-    engineHours > 100000 ||
-    !Number.isFinite(priceManwon) ||
-    priceManwon <= 0 ||
-    priceManwon > 500000
-  ) {
-    return { ok: false, message: "연식, 길이, 가동시간 또는 희망가 입력값을 다시 확인해 주세요." };
-  }
-
-  const titleCheck = inspectAndMaskContact(title);
-  const descCheck = inspectAndMaskContact(description);
-  if (titleCheck.blocked || descCheck.blocked) {
-    return {
-      ok: false,
-      message:
-        titleCheck.reason ??
-        descCheck.reason ??
-        "매물 제목 및 설명에는 직거래 연락처나 외부 링크를 포함할 수 없습니다.",
-    };
-  }
+  const inputError = validateListingInput({
+    title,
+    description,
+    modelYear,
+    lengthFt,
+    engineHours,
+    priceManwon,
+    manufacturer,
+    engineSpec,
+    marinaLocation,
+  });
+  if (inputError) return { ok: false, message: inputError };
 
   let imageUrls: string[] = [];
   const rawImages = String(formData.get("imageUrls") ?? "[]");
