@@ -42,6 +42,9 @@ const dateFmt = new Intl.DateTimeFormat("ko-KR", {
   day: "2-digit",
 });
 
+/** 거래 단계 타임라인은 숨김. true로 바꾸면 다시 보임 */
+const SHOW_STEP_TIMELINE = false;
+
 const dateTimeFmt = new Intl.DateTimeFormat("ko-KR", {
   timeZone: "Asia/Seoul",
   year: "numeric",
@@ -428,12 +431,14 @@ async function ListingDetailContent({ params }: { params: Promise<{ id: string }
         engineHours={item.engineHours}
       />
 
-      {/* 5단계 직수입 타임라인 & 에스크로 안전결제 안내 */}
-      <JapanImportEscrowTimeline
-        title={item.title}
-        marinaLocation={item.marinaLocation}
-        priceManwon={item.priceManwon}
-      />
+      {/* 거래 단계 타임라인: 거래 안내 카드·체크리스트·/guide와 내용이 겹쳐 숨김(2026-11-30 기능 줄이기) */}
+      {SHOW_STEP_TIMELINE && (
+        <JapanImportEscrowTimeline
+          title={item.title}
+          marinaLocation={item.marinaLocation}
+          priceManwon={item.priceManwon}
+        />
+      )}
 
       {/* 판매자·운영자: 받은 문의와 답변 / 구매자: 내가 보낸 문의와 받은 답변 */}
       {canManage && (
