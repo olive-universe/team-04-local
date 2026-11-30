@@ -5,7 +5,7 @@ import { AlertTriangle, CheckCircle2, Circle, Lock, RotateCcw } from "lucide-rea
 
 /**
  * 마일스톤 에스크로 4단계 설계안을 눌러 보는 시연 화면.
- * 근거는 marine-dealer/operations-standard.md 2절. 비율·기간·금액은 모두 [설계 가정]이며
+ * 근거는 old/operations-standard-escrow-2026-11-30.md 2절 (옛 에스크로 중심 기준서). 비율·기간·금액은 모두 [설계 가정]이며
  * 실제 결제·예치는 없음. 금액은 가상의 매매대금으로 계산한 예시.
  */
 
