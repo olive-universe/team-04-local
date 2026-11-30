@@ -34,6 +34,8 @@ export type MarketListingCardItem = {
   hasInspectionDoc: boolean;
   hasTrailer: boolean;
   imageUrls: string[];
+  /** 예시 사진을 쓰는 샘플 매물일 때만: "작가 / Unsplash". 있으면 화면에 '예시 사진' 표시를 함 */
+  imageCredit?: string;
   description: string;
   status: string;
   createdAt: string;
@@ -96,10 +98,8 @@ export const CURATED_SAMPLE_LISTINGS: MarketListingCardItem[] = [
     hasRegistryDoc: true,
     hasInspectionDoc: true,
     hasTrailer: false,
-    imageUrls: [
-      makeMarineBlueprintSvg("BENETEAU ANTARES 8", "2021년식 · 27ft · 부산 수영만 계류", "#FBBF24"),
-      makeMarineBlueprintSvg("YAMAHA F250 DETX · 310 HR", "정기 소모품 교환 및 컴퓨터 진단 완료", "#38BDF8"),
-    ],
+    imageUrls: ["/samples/boats/power-axopar-1.jpg"],
+    imageCredit: "Daniel Mainye / Unsplash",
     description:
       "정식 수입 신조 출고 후 수영만 육상·해상 정기 관리 차량입니다. 바우스러스터, 로랑스 12인치 어탐기, 선실 에어컨 및 온수 보일러가 모두 정상 작동합니다. 등록원부상 압류·저당 내역 전혀 없습니다.",
     status: "AVAILABLE",
@@ -127,9 +127,8 @@ export const CURATED_SAMPLE_LISTINGS: MarketListingCardItem[] = [
     hasRegistryDoc: true,
     hasInspectionDoc: true,
     hasTrailer: true,
-    imageUrls: [
-      makeMarineBlueprintSvg("YAMAHA SR-X24 FISHING", "2019년식 · 24ft · 트레일러 포함", "#34D399"),
-    ],
+    imageUrls: ["/samples/boats/center-console-whaler.jpg"],
+    imageCredit: "Austin Hervias / Unsplash",
     description:
       "개인 선주 직거래 매물입니다. 이번 시즌 임펠러·기어오일·아노드 교환을 마쳤으며 전용 트레일러를 포함해 인도합니다. 통영 마리나에서 언제든 시운전 가능합니다.",
     status: "AVAILABLE",
@@ -187,7 +186,8 @@ export const CURATED_SAMPLE_LISTINGS: MarketListingCardItem[] = [
     marinaLocation: "일본 요코하마 마리나 (부산항 인도)",
     priceManwon: 3750,
     sellerType: "DEALER",
-    imageUrls: ["data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500"><defs><linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0c4a6e"/><stop offset="100%" stop-color="#0284c7"/></linearGradient></defs><rect width="800" height="500" fill="url(#sky1)"/><path d="M0 340 Q200 315 400 340 T800 340 L800 500 L0 500 Z" fill="#0f172a"/><path d="M180 325 L590 325 L635 280 L390 280 L355 225 L250 225 L225 280 L165 280 Z" fill="#f8fafc"/><rect x="275" y="240" width="65" height="32" rx="4" fill="#0ea5e9"/><text x="48" y="64" fill="#bae6fd" font-family="sans-serif" font-size="18" font-weight="bold">JAPAN DIRECT IMPORT · YOKOHAMA</text><text x="48" y="102" fill="#ffffff" font-family="sans-serif" font-size="30" font-weight="bold">YAMAHA UF-27 (27ft · 225HP)</text><text x="48" y="138" fill="#e0f2fe" font-family="sans-serif" font-size="20">일본 현지 출품가 280만 엔 · 부산항 해상운송 인도</text></svg>')],
+    imageUrls: ["/samples/boats/power-axopar-2.jpg"],
+    imageCredit: "Daniel Mainye / Unsplash",
     description: "[현지 출품가 280만 엔] 일본 가나가와현 요코하마 마리나 육상 계류 중인 실매물입니다. 일본 수출말소증명서 및 선체식별번호(HIN) 서류 구비.",
     status: "AVAILABLE",
     createdAt: "2026-11-26T00:00:00.000Z",

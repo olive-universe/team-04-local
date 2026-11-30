@@ -7,9 +7,11 @@ type Props = {
   title: string;
   imageUrls: string[];
   fallbackText: string;
+  /** 예시 사진일 때 "작가 / Unsplash". 있으면 실제 매물 사진이 아니라는 안내를 보여 줌 */
+  credit?: string;
 };
 
-export function ListingPhotoGallery({ title, imageUrls, fallbackText }: Props) {
+export function ListingPhotoGallery({ title, imageUrls, fallbackText, credit }: Props) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [zoomOpen, setZoomOpen] = useState(false);
 
@@ -87,6 +89,13 @@ export function ListingPhotoGallery({ title, imageUrls, fallbackText }: Props) {
           </div>
         )}
       </div>
+
+      {credit && (
+        <p className="rounded-lg bg-amber-50 px-3 py-2 text-sm font-semibold text-amber-900">
+          예시 사진입니다. 이 매물의 실제 사진이 아니며, 비슷한 종류의 배를 보여 드리기 위한 사진입니다. · 사진:{" "}
+          {credit}
+        </p>
+      )}
 
       {/* 하단 썸네일 스트립 */}
       {imageUrls.length > 1 && (

@@ -305,6 +305,7 @@ async function ListingDetailContent({ params }: { params: Promise<{ id: string }
           <ListingPhotoGallery
             title={item.title}
             imageUrls={item.imageUrls}
+            credit={item.imageCredit}
             fallbackText={`${item.manufacturer} · ${item.modelYear}년식 · ${item.lengthFt}ft`}
           />
         </div>

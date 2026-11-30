@@ -403,6 +403,13 @@ export function MarineMarketBrowser({
                     </div>
                   )}
 
+                  {/* 예시 사진 표시: 실제 매물 사진이 아님 */}
+                  {thumb && item.imageCredit && (
+                    <span className="absolute bottom-3 left-3 rounded-lg bg-amber-100/95 px-2.5 py-1 text-[11px] font-extrabold text-amber-900 shadow-xs">
+                      예시 사진
+                    </span>
+                  )}
+
                   {/* 좌상단 소싱 구분 배지 */}
                   <div className="absolute top-3 left-3 flex flex-wrap items-center gap-1.5">
                     {jp ? (
