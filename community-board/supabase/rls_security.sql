@@ -1,4 +1,7 @@
-﻿-- 1. 주요 테이블 RLS 활성화
+﻿-- 0. 내부 함수 실행 권한 회수 (2026-11-30 Supabase에 적용함)
+REVOKE EXECUTE ON FUNCTION public.rls_auto_enable() FROM PUBLIC, anon, authenticated;
+
+-- 1. 주요 테이블 RLS 활성화
 ALTER TABLE public.users ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.board_posts ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.post_votes ENABLE ROW LEVEL SECURITY;
