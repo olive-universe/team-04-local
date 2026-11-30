@@ -66,14 +66,6 @@ export function DealNextSteps() {
           </div>
         </li>
       </ol>
-
-      <p className="mt-4 text-sm text-slate-600">
-        거래가 어떤 단계로 이루어지면 안전한지 한눈에 보고 싶다면{" "}
-        <Link href="/demo/escrow" className="font-bold text-blue-700 underline underline-offset-2">
-          에스크로 4단계 설계안 시연 (가상, 실제 결제 없음)
-        </Link>
-        을 참고하세요.
-      </p>
     </section>
   );
 }
