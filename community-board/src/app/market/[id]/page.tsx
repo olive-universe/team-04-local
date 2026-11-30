@@ -17,8 +17,10 @@ import {
   XCircle,
 } from "lucide-react";
 import { prisma } from "@/lib/prisma";
-import { getCurrentUserId } from "@/lib/auth";
+import { getAdminAuthStatus } from "@/lib/admin";
 import { ReportButton } from "@/components/features/report-button";
+import { SellerInquiryInbox, type SellerInquiryItem } from "@/components/features/market/seller-inquiry-inbox";
+import { MyInquiries, type MyInquiryItem } from "@/components/features/market/my-inquiries";
 import { ListingPhotoGallery } from "@/components/features/market/listing-photo-gallery";
 import { MarketDetailTabs } from "@/components/features/market/market-detail-tabs";
 import { JapanImportEscrowTimeline } from "@/components/features/market/japan-import-escrow-timeline";
@@ -36,6 +38,16 @@ const dateFmt = new Intl.DateTimeFormat("ko-KR", {
   year: "numeric",
   month: "2-digit",
   day: "2-digit",
+});
+
+const dateTimeFmt = new Intl.DateTimeFormat("ko-KR", {
+  timeZone: "Asia/Seoul",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+  hour: "2-digit",
+  minute: "2-digit",
+  hour12: false,
 });
 
 function isJapanListing(item: MarketListingCardItem): boolean {
@@ -59,7 +71,7 @@ async function ListingDetailContent({ params }: { params: Promise<{ id: string }
   await connection();
   const { id } = await params;
 
-  const userId = await getCurrentUserId();
+  const { isAdmin, userId } = await getAdminAuthStatus();
   let dbAuthorId: string | null = null;
 
   let item: MarketListingCardItem | null =
@@ -110,6 +122,43 @@ async function ListingDetailContent({ params }: { params: Promise<{ id: string }
   }
 
   if (!item) notFound();
+
+  // 문의함: 매물 등록자·관리자는 받은 문의 전체, 로그인한 구매자는 내가 보낸 문의만 서버에서 읽음
+  let sellerInquiries: SellerInquiryItem[] = [];
+  let myInquiries: MyInquiryItem[] = [];
+  const canManage = dbAuthorId !== null && Boolean(userId) && (isAdmin || userId === dbAuthorId);
+  if (dbAuthorId !== null && userId) {
+    if (canManage) {
+      const rows = await prisma.marketInquiry.findMany({
+        where: { listingId: item.id },
+        orderBy: { createdAt: "desc" },
+        take: 100,
+      });
+      sellerInquiries = rows.map((q) => ({
+        id: q.id,
+        senderName: q.senderName,
+        senderPhoneMasked: q.senderPhone,
+        inquiryType: q.inquiryType,
+        message: q.message,
+        createdAtLabel: dateTimeFmt.format(q.createdAt),
+        reply: q.reply,
+        repliedAtLabel: q.repliedAt ? dateTimeFmt.format(q.repliedAt) : null,
+      }));
+    }
+    const mine = await prisma.marketInquiry.findMany({
+      where: { listingId: item.id, senderId: userId },
+      orderBy: { createdAt: "desc" },
+      take: 50,
+    });
+    myInquiries = mine.map((q) => ({
+      id: q.id,
+      inquiryType: q.inquiryType,
+      message: q.message,
+      createdAtLabel: dateTimeFmt.format(q.createdAt),
+      reply: q.reply,
+      repliedAtLabel: q.repliedAt ? dateTimeFmt.format(q.repliedAt) : null,
+    }));
+  }
 
   const isJapan = isJapanListing(item);
   const jpyMan = isJapan ? estimateJpyMan(item.priceManwon) : 0;
@@ -379,6 +428,10 @@ async function ListingDetailContent({ params }: { params: Promise<{ id: string }
         marinaLocation={item.marinaLocation}
         priceManwon={item.priceManwon}
       />
+
+      {/* 판매자·운영자: 받은 문의와 답변 / 구매자: 내가 보낸 문의와 받은 답변 */}
+      {canManage && <SellerInquiryInbox inquiries={sellerInquiries} />}
+      <MyInquiries inquiries={myInquiries} />
 
       {/* 플랫폼 내 1:1 안전 문의함 */}
       <SafeMarketInquiryBox

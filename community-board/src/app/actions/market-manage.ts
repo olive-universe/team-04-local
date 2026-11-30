@@ -105,6 +105,66 @@ export async function deleteMarketListing(
   return { ok: true, message: "매물이 삭제되었습니다." };
 }
 
+const REPLY_MIN = 2;
+const REPLY_MAX = 2000;
+
+/**
+ * 판매자(매물 등록자) 또는 관리자의 문의 답변. 연락처는 주고받지 않고 플랫폼 안에서만 답함.
+ * 답변은 문의 1건당 한 번만 달 수 있음.
+ */
+export async function replyToInquiry(
+  inquiryId: string,
+  text: string,
+): Promise<{ ok: boolean; message: string }> {
+  const userId = await getCurrentUserId();
+  if (!userId) return { ok: false, message: "로그인이 필요한 작업입니다." };
+
+  if (typeof inquiryId !== "string" || !inquiryId || inquiryId.length > 64) {
+    return { ok: false, message: "올바르지 않은 문의입니다." };
+  }
+  const reply = String(text ?? "").trim();
+  if (reply.length < REPLY_MIN || reply.length > REPLY_MAX) {
+    return { ok: false, message: `답변은 ${REPLY_MIN}~${REPLY_MAX}자 사이로 입력해 주세요.` };
+  }
+  if (!checkRateLimit("replyToInquiry", userId, 20, 10 * 60_000)) {
+    return { ok: false, message: RATE_LIMIT_MESSAGE };
+  }
+
+  const check = inspectAndMaskContact(reply);
+  if (check.blocked) {
+    return { ok: false, message: check.reason ?? "외부 연락처 또는 외부 링크는 입력할 수 없습니다." };
+  }
+
+  const inquiry = await prisma.marketInquiry.findUnique({
+    where: { id: inquiryId },
+    select: { id: true, listingId: true, reply: true, listing: { select: { authorId: true } } },
+  });
+  if (!inquiry) return { ok: false, message: "문의를 찾을 수 없습니다." };
+
+  const { isAdmin } = await getAdminAuthStatus();
+  if (!isAdmin && inquiry.listing.authorId !== userId) {
+    return { ok: false, message: "매물 등록자 본인 또는 관리자만 답변할 수 있습니다." };
+  }
+  if (inquiry.reply) {
+    return { ok: false, message: "이미 답변한 문의입니다." };
+  }
+
+  try {
+    // 동시에 두 번 눌러도 한 번만 들어가도록 reply가 비어 있을 때만 갱신
+    const updated = await prisma.marketInquiry.updateMany({
+      where: { id: inquiryId, reply: null },
+      data: { reply, repliedAt: new Date(), isResolved: true },
+    });
+    if (updated.count === 0) return { ok: false, message: "이미 답변한 문의입니다." };
+  } catch (err) {
+    console.error("[replyToInquiry]", err);
+    return { ok: false, message: "답변 저장 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요." };
+  }
+
+  revalidatePath(`/market/${inquiry.listingId}`);
+  return { ok: true, message: "답변을 보냈습니다." };
+}
+
 export async function submitMarketInquiry(
   _prev: InquiryFeedback,
   formData: FormData,

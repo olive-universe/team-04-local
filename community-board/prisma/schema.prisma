@@ -162,6 +162,8 @@ model MarketInquiry {
   senderPhone  String
   inquiryType  String        @default("시운전 · 실물 확인 문의")
   message      String
+  reply        String?
+  repliedAt    DateTime?
   isResolved   Boolean       @default(false)
   createdAt    DateTime      @default(now())
 
