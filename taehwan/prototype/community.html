@@ -1,0 +1,1420 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>마린딜러 커뮤니티 · 시연용 거래 가이드와 게시판</title>
+<meta name="description" content="중고 요트를 처음 알아보는 이용자를 위한 국내·일본 선박 거래 4단계 가이드와 연락처 차단 기능을 체험하는 시연용 커뮤니티 게시판입니다.">
+<meta name="theme-color" content="#f5f5f7">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="마린딜러 커뮤니티 · 시연용 거래 가이드와 게시판">
+<meta property="og:description" content="국내·일본 선박 거래 4단계 확인 가이드와 연락처·외부 링크 차단 동작을 직접 체험해 보는 시연용 프로토타입입니다.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d4f5c'/%3E%3Cpath d='M16 6L24 21H16V6ZM14 10L8 21H14V10ZM6 23H26L23 26H9L6 23Z' fill='%23ffffff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" media="print" onload="this.media='all'">
+<style>
+  @font-face {
+    font-family:"Pretendard Local";
+    src:local("Pretendard Variable"), local("Pretendard"), url("fonts/PretendardSubset.woff2") format("woff2");
+    font-weight:400 800;
+    font-style:normal;
+    font-display:swap;
+  }
+  :root {
+    --ink:#1d1d1f;
+    --ink-soft:#424245;
+    --muted:#6e6e73;
+    --line:#d2d2d7;
+    --line-light:#e8e8ed;
+    --bg:#f5f5f7;
+    --paper:#ffffff;
+    --accent:#0d4f5c;
+    --accent-hover:#093b45;
+    --accent-soft:#e6f0f2;
+    --link:#0066cc;
+    --bad:#8f2430;
+    --badbg:#fdf0ef;
+    --ok:#1b5e3a;
+    --okbg:#eaf6ef;
+    --ease:cubic-bezier(.16,1,.3,1);
+    --card-shadow:0 4px 20px rgba(0,0,0,.04), 0 1px 3px rgba(0,0,0,.03);
+    --card-shadow-hover:0 12px 32px rgba(0,0,0,.08), 0 2px 6px rgba(0,0,0,.04);
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; background:var(--bg); }
+  body {
+    word-break:keep-all;
+    overflow-wrap:break-word;
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,"Pretendard Local",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    line-height:1.58;
+    -webkit-font-smoothing:antialiased;
+    caret-color:var(--accent);
+  }
+  ::selection { background:#b9dce3; color:var(--ink); }
+  button, input, select, textarea { font:inherit; color:inherit; }
+  button { cursor:pointer; }
+  :focus-visible { outline:3px solid var(--accent); outline-offset:3px; border-radius:10px; }
+  #view:focus { outline:none; }
+  h1, h2, h3, p { margin-top:0; }
+  .num { font-variant-numeric:tabular-nums; }
+
+  /* 스킵 링크 & noscript */
+  .skip-link { position:absolute; left:-9999px; top:8px; z-index:200; background:var(--ink); color:#fff; padding:10px 18px; border-radius:999px; font-weight:700; text-decoration:none; }
+  .skip-link:focus { left:16px; }
+  .noscript-banner { background:var(--badbg); border-bottom:1px solid #e6bcb8; color:var(--bad); padding:14px 20px; text-align:center; font-size:.92rem; font-weight:700; }
+
+  /* 애플 스토어 스타일 글로벌 내비게이션 + 메가 드롭다운 */
+  .gnav-wrap { position:sticky; top:0; z-index:50; }
+  .topbar {
+    background:rgba(245,245,247,.84);
+    backdrop-filter:saturate(180%) blur(20px);
+    -webkit-backdrop-filter:saturate(180%) blur(20px);
+    border-bottom:1px solid rgba(0,0,0,.06);
+    transition:background .25s ease;
+  }
+  .gnav-wrap.open .topbar { background:rgba(255,255,255,.97); }
+  .topbar-in {
+    max-width:1040px;
+    margin:0 auto;
+    padding:0 22px;
+    min-height:48px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+  }
+  .brand-btn {
+    border:0;
+    background:transparent;
+    min-height:44px;
+    padding:6px 4px;
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    font-size:.94rem;
+    font-weight:700;
+    letter-spacing:-.02em;
+    color:var(--ink);
+  }
+  .brand-mark {
+    width:24px;
+    height:24px;
+    border-radius:7px;
+    background:var(--accent);
+    color:#fff;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+  }
+  .nav { display:flex; align-items:center; gap:4px; }
+  .nav .btn {
+    border:0;
+    background:transparent;
+    min-height:44px;
+    padding:8px 16px;
+    border-radius:999px;
+    font-size:.86rem;
+    font-weight:500;
+    color:var(--ink-soft);
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    transition:color .18s, background .18s;
+  }
+  .nav .btn:hover { color:var(--ink); background:rgba(0,0,0,.045); }
+  .nav .btn[aria-current="page"] {
+    color:var(--ink);
+    font-weight:700;
+    background:rgba(0,0,0,.06);
+  }
+  .nav-meta { font-size:.78rem; color:var(--muted); font-weight:600; }
+
+  /* 애플 스타일 상단 메가 커튼 (호버/포커스 시 빠른 탐색) */
+  .mega-curtain {
+    position:absolute;
+    left:0;
+    right:0;
+    top:100%;
+    background:rgba(255,255,255,.97);
+    backdrop-filter:saturate(180%) blur(24px);
+    -webkit-backdrop-filter:saturate(180%) blur(24px);
+    border-bottom:1px solid var(--line-light);
+    box-shadow:0 18px 40px rgba(0,0,0,.08);
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(-6px);
+    transition:opacity .24s var(--ease), transform .24s var(--ease), visibility .24s;
+  }
+  .gnav-wrap.open .mega-curtain {
+    opacity:1;
+    visibility:visible;
+    transform:translateY(0);
+  }
+  .mega-in {
+    max-width:1040px;
+    margin:0 auto;
+    padding:28px 22px 34px;
+    display:grid;
+    grid-template-columns:1.2fr 1fr 1fr;
+    gap:28px;
+  }
+  .mega-col h3 {
+    margin:0 0 10px;
+    font-size:.76rem;
+    font-weight:600;
+    color:var(--muted);
+    letter-spacing:-.01em;
+  }
+  .mega-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:2px; }
+  .mega-link {
+    border:0;
+    background:transparent;
+    text-align:left;
+    padding:6px 0;
+    min-height:36px;
+    font-size:1.15rem;
+    font-weight:700;
+    letter-spacing:-.025em;
+    color:var(--ink);
+    transition:color .15s;
+  }
+  .mega-link:hover { color:var(--accent); }
+  .mega-sublink {
+    border:0;
+    background:transparent;
+    text-align:left;
+    padding:5px 0;
+    min-height:34px;
+    font-size:.88rem;
+    font-weight:600;
+    color:var(--ink-soft);
+  }
+  .mega-sublink:hover { color:var(--accent); }
+  .backdrop-blur {
+    position:fixed;
+    inset:0;
+    z-index:40;
+    background:rgba(245,245,247,.55);
+    backdrop-filter:blur(6px);
+    -webkit-backdrop-filter:blur(6px);
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .25s ease;
+  }
+  .backdrop-blur.active { opacity:1; pointer-events:auto; }
+
+  /* 애플 스토어 리본 배너 (Ribbon Strip) */
+  .strip {
+    background:var(--paper);
+    border-bottom:1px solid var(--line-light);
+    text-align:center;
+    padding:12px 20px;
+    font-size:.84rem;
+    color:var(--ink);
+    line-height:1.45;
+  }
+  .strip strong { font-weight:700; color:var(--accent); }
+  .strip-link {
+    border:0;
+    background:none;
+    padding:2px 4px;
+    margin-left:6px;
+    color:var(--link);
+    font-weight:600;
+    font-size:.84rem;
+    display:inline-flex;
+    align-items:center;
+    gap:2px;
+  }
+  .strip-link:hover { text-decoration:underline; text-underline-offset:3px; }
+
+  /* 메인 컨테이너 (애플 스토어 여백 리듬) */
+  .wrap { max-width:1040px; margin:0 auto; padding:52px 22px 84px; }
+
+  /* 상태 토스트 */
+  .toast { background:var(--okbg); border:1px solid #b8dec8; color:var(--ok); border-radius:16px; padding:12px 18px; margin-bottom:24px; font-size:.9rem; font-weight:700; }
+  .toast:empty { display:none; }
+
+  /* 애플 스토어 히어로 ("큰 제목. 회색 보조 문구." + 우측 헬퍼) */
+  .hero {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    gap:20px 40px;
+    align-items:end;
+    margin-bottom:38px;
+  }
+  .hero-title {
+    margin:0;
+    font-size:clamp(2.15rem,4.5vw,3rem);
+    line-height:1.14;
+    letter-spacing:-.035em;
+    font-weight:800;
+    color:var(--ink);
+    text-wrap:balance;
+  }
+  .hero-title .sub-phrase {
+    color:var(--muted);
+    font-weight:700;
+  }
+  .hero-helper {
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    align-items:flex-end;
+  }
+  .helper-item {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    text-align:left;
+  }
+  .helper-icon {
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    background:var(--paper);
+    border:1px solid var(--line-light);
+    color:var(--accent);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+    box-shadow:0 1px 3px rgba(0,0,0,.04);
+  }
+  .helper-copy { font-size:.82rem; line-height:1.35; }
+  .helper-copy strong { display:block; color:var(--ink); font-weight:700; }
+  .link {
+    background:none;
+    border:0;
+    min-height:36px;
+    padding:2px 0;
+    color:var(--link);
+    font-weight:600;
+    font-size:.84rem;
+    display:inline-flex;
+    align-items:center;
+    gap:3px;
+  }
+  .link:hover { text-decoration:underline; text-underline-offset:3px; }
+  .link svg { width:11px; height:11px; }
+
+  /* 애플 스토어 상단 카테고리 아이콘 선반 (Product/Topic Shelf) */
+  .cat-shelf {
+    display:flex;
+    gap:10px;
+    overflow-x:auto;
+    padding:4px 2px 26px;
+    margin-bottom:26px;
+    scrollbar-width:none;
+  }
+  .cat-shelf::-webkit-scrollbar { display:none; }
+  .cat-tile {
+    flex:0 0 124px;
+    min-height:106px;
+    border:1px solid transparent;
+    background:transparent;
+    border-radius:20px;
+    padding:12px 10px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    text-align:center;
+    transition:background .2s var(--ease), transform .2s var(--ease), border-color .2s;
+  }
+  .cat-tile:hover {
+    background:var(--paper);
+    border-color:var(--line-light);
+    transform:translateY(-2px);
+    box-shadow:0 4px 14px rgba(0,0,0,.04);
+  }
+  .cat-tile-icon {
+    width:46px;
+    height:46px;
+    border-radius:14px;
+    background:var(--paper);
+    border:1px solid var(--line-light);
+    color:var(--accent);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 1px 3px rgba(0,0,0,.03);
+  }
+  .cat-tile span {
+    font-size:.84rem;
+    font-weight:700;
+    color:var(--ink);
+    letter-spacing:-.015em;
+    line-height:1.25;
+  }
+
+  /* 섹션 헤드라인 (애플 스토어 2단 컬러 헤드라인) */
+  .sec-head {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:12px 20px;
+    margin:0 0 18px;
+  }
+  .sec-title {
+    margin:0;
+    font-size:clamp(1.4rem,2.6vw,1.72rem);
+    line-height:1.25;
+    letter-spacing:-.03em;
+    font-weight:800;
+    color:var(--ink);
+  }
+  .sec-title span { color:var(--muted); font-weight:700; }
+
+  /* 세그먼트 탭 (알약 스위처) */
+  .seg {
+    display:inline-grid;
+    grid-template-columns:1fr 1fr;
+    gap:4px;
+    padding:4px;
+    background:#e8e8ed;
+    border-radius:999px;
+    margin:0 0 24px;
+  }
+  .gtab {
+    border:0;
+    background:transparent;
+    border-radius:999px;
+    min-height:44px;
+    padding:10px 22px;
+    font-weight:700;
+    font-size:.9rem;
+    color:var(--ink-soft);
+    transition:background .2s, color .2s, box-shadow .2s;
+  }
+  .gtab[aria-selected="true"] {
+    background:var(--paper);
+    color:var(--ink);
+    box-shadow:0 2px 6px rgba(0,0,0,.1);
+  }
+
+  /* 애플 스토어 가로 카드 선반 + 플로팅 유리 화살표 */
+  .shelf-stage { position:relative; margin:0 -22px 44px; padding:0 22px; }
+  .row {
+    display:flex;
+    gap:20px;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    padding:8px 4px 22px;
+    scrollbar-width:none;
+  }
+  .row::-webkit-scrollbar { display:none; }
+  .gcard {
+    flex:0 0 min(312px, 82vw);
+    min-height:430px;
+    scroll-snap-align:start;
+    background:var(--paper);
+    border-radius:28px;
+    padding:28px 26px 24px;
+    display:flex;
+    flex-direction:column;
+    box-shadow:var(--card-shadow);
+    border:1px solid rgba(0,0,0,.04);
+    transition:transform .32s var(--ease), box-shadow .32s var(--ease);
+    animation:rise .65s var(--ease) both;
+    animation-delay:calc(var(--i) * 60ms);
+  }
+  .gcard:hover {
+    transform:scale(1.012);
+    box-shadow:var(--card-shadow-hover);
+  }
+  .card-eyebrow {
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-size:.76rem;
+    font-weight:800;
+    letter-spacing:.01em;
+    color:var(--accent);
+    margin-bottom:10px;
+  }
+  .gcard h3 {
+    margin:0 0 18px;
+    font-size:1.24rem;
+    line-height:1.34;
+    letter-spacing:-.025em;
+    font-weight:800;
+    color:var(--ink);
+    text-wrap:balance;
+  }
+  .gcard .k {
+    margin:12px 0 3px;
+    font-size:.75rem;
+    font-weight:800;
+    color:var(--muted);
+  }
+  .gcard p { margin:0; font-size:.92rem; color:var(--ink); line-height:1.55; }
+  .gcard .unk { color:var(--bad); font-weight:600; }
+  .gcard .spacer { flex:1; min-height:20px; }
+  .gcard-foot {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    padding-top:14px;
+    border-top:1px solid var(--line-light);
+  }
+  .gcard .go {
+    border:0;
+    background:transparent;
+    min-height:44px;
+    padding:4px 0;
+    font-weight:700;
+    font-size:.86rem;
+    color:var(--link);
+    text-align:left;
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+  }
+  .gcard .go:hover { text-decoration:underline; text-underline-offset:3px; }
+  .plus-btn {
+    width:44px;
+    height:44px;
+    border-radius:50%;
+    border:0;
+    background:var(--ink);
+    color:#fff;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+    transition:transform .2s var(--ease), background .2s;
+  }
+  .plus-btn:hover { background:var(--accent); transform:scale(1.06); }
+  @keyframes rise { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+
+  /* 애플 스토어 플로팅 유리 화살표 버튼 */
+  .shelf-nav {
+    position:absolute;
+    top:50%;
+    transform:translateY(-55%);
+    z-index:5;
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    border:1px solid rgba(0,0,0,.08);
+    background:rgba(255,255,255,.88);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    box-shadow:0 4px 16px rgba(0,0,0,.12);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:opacity .2s, transform .2s, background .2s;
+  }
+  .shelf-nav:hover:not(:disabled) { background:#fff; transform:translateY(-55%) scale(1.05); }
+  .shelf-nav:disabled { opacity:0; pointer-events:none; }
+  .shelf-nav.prev { left:10px; }
+  .shelf-nav.next { right:10px; }
+
+  /* 애플 스토어 스타일 모달 시트 (+ 버튼 클릭 시) */
+  .modal-wrap {
+    position:fixed;
+    inset:0;
+    z-index:100;
+    background:rgba(0,0,0,.42);
+    backdrop-filter:blur(6px);
+    -webkit-backdrop-filter:blur(6px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+  }
+  .modal-wrap[hidden] { display:none; }
+  .modal-card {
+    background:var(--paper);
+    border-radius:28px;
+    max-width:560px;
+    width:100%;
+    padding:34px 32px 30px;
+    position:relative;
+    box-shadow:0 24px 60px rgba(0,0,0,.22);
+    animation:rise .3s var(--ease) both;
+  }
+  .modal-close {
+    position:absolute;
+    top:18px;
+    right:18px;
+    width:44px;
+    height:44px;
+    border-radius:50%;
+    border:0;
+    background:#e8e8ed;
+    color:var(--ink-soft);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .modal-close:hover { background:#dcdce2; color:var(--ink); }
+  .modal-card h3 { margin:6px 0 14px; font-size:1.45rem; letter-spacing:-.03em; line-height:1.3; padding-right:40px; }
+  .modal-box { background:var(--bg); border-radius:18px; padding:16px 18px; margin:12px 0; }
+  .modal-box strong { display:block; font-size:.8rem; color:var(--muted); margin-bottom:4px; }
+  .modal-box.warn strong { color:var(--bad); }
+  .modal-box.warn p { color:var(--bad); font-weight:600; margin:0; }
+  .modal-box p { margin:0; font-size:.94rem; }
+
+  /* 빠른 링크 (애플 스토어 하단 알약 버튼) */
+  .pills { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:40px; }
+  .pill {
+    background:transparent;
+    border:1px solid var(--ink);
+    color:var(--ink);
+    border-radius:999px;
+    min-height:44px;
+    padding:9px 20px;
+    font-weight:600;
+    font-size:.88rem;
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    transition:background .18s, color .18s;
+  }
+  .pill:hover { background:var(--ink); color:#fff; }
+
+  /* 일반 버튼 */
+  .btn {
+    border:1px solid var(--line);
+    background:var(--paper);
+    border-radius:999px;
+    min-height:44px;
+    padding:10px 20px;
+    font-weight:600;
+    font-size:.9rem;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    transition:background .18s, border-color .18s;
+  }
+  .btn:hover:not(:disabled) { border-color:#86868b; background:#fafafa; }
+  .btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .btn.primary:hover:not(:disabled) { background:var(--accent-hover); }
+  .btn:disabled { opacity:.45; cursor:not-allowed; }
+
+  /* 게시판 */
+  .tabs { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 16px; padding:0; list-style:none; }
+  .tab {
+    border:1px solid var(--line);
+    background:var(--paper);
+    border-radius:999px;
+    min-height:44px;
+    padding:9px 18px;
+    font-size:.88rem;
+    font-weight:600;
+    color:var(--ink-soft);
+    transition:all .18s;
+  }
+  .tab:hover { border-color:var(--ink); color:var(--ink); }
+  .tab[aria-selected="true"] { background:var(--ink); border-color:var(--ink); color:#fff; }
+  .hint { margin:0 0 18px; color:var(--muted); font-size:.92rem; }
+  .hint strong { color:var(--ink); font-weight:800; }
+  .card { background:var(--paper); border-radius:24px; box-shadow:var(--card-shadow); border:1px solid rgba(0,0,0,.04); overflow:hidden; }
+  .post-row {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    width:100%;
+    text-align:left;
+    border:0;
+    border-bottom:1px solid var(--line-light);
+    background:transparent;
+    min-height:44px;
+    padding:20px 26px;
+    transition:background .15s;
+  }
+  .post-row:last-child { border-bottom:0; }
+  .post-row:hover { background:#fafafc; }
+  .post-main { min-width:0; }
+  .post-title { font-weight:700; display:block; font-size:1.04rem; letter-spacing:-.015em; color:var(--ink); }
+  .meta { color:var(--muted); font-size:.84rem; display:flex; flex-wrap:wrap; gap:4px 14px; margin-top:6px; font-variant-numeric:tabular-nums; }
+  .badge { display:inline-block; font-size:.75rem; font-weight:800; color:var(--accent); background:var(--accent-soft); border-radius:999px; padding:3px 10px; margin-right:8px; vertical-align:1px; }
+  .row-chev { color:var(--muted); flex-shrink:0; }
+  .empty { padding:36px 26px; color:var(--muted); text-align:center; }
+
+  /* 글 상세 & 댓글 */
+  .toolbar { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:18px; }
+  .detail { padding:34px 36px; }
+  .detail h2 { margin:12px 0 8px; font-size:1.75rem; letter-spacing:-.03em; line-height:1.28; }
+  .detail .body { white-space:pre-wrap; margin:22px 0 26px; font-size:1.02rem; max-width:68ch; line-height:1.68; }
+  .vote { display:flex; align-items:center; gap:12px; margin-bottom:6px; font-variant-numeric:tabular-nums; }
+  .btn[aria-pressed="true"] { background:var(--accent-soft); border-color:var(--accent); color:var(--accent); }
+  .comments { margin-top:30px; border-top:1px solid var(--line-light); padding-top:24px; }
+  .comments h3 { margin:0 0 10px; font-size:1.12rem; letter-spacing:-.02em; }
+  .comment { border-bottom:1px solid var(--line-light); padding:14px 0; }
+  .comment:last-of-type { border-bottom:0; }
+  .comment p { margin:4px 0 0; white-space:pre-wrap; }
+  .sub { color:var(--muted); font-size:.94rem; }
+
+  /* 글쓰기 폼 */
+  label { display:block; font-weight:700; margin:18px 0 6px; font-size:.9rem; }
+  input[type=text], select, textarea {
+    width:100%;
+    min-height:46px;
+    border:1px solid #c7c7cc;
+    border-radius:14px;
+    padding:11px 15px;
+    background:var(--paper);
+    transition:border-color .15s, box-shadow .15s;
+  }
+  input[type=text]:focus, select:focus, textarea:focus {
+    outline:none;
+    border-color:var(--accent);
+    box-shadow:0 0 0 3px rgba(13,79,92,.16);
+  }
+  input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color:var(--bad); background:#fffafa; }
+  textarea { min-height:112px; resize:vertical; }
+  .form { padding:34px 36px; max-width:740px; }
+  .form h2 { margin:0 0 4px; font-size:1.65rem; letter-spacing:-.03em; color:var(--ink); }
+  .guard-note { color:var(--muted); font-size:.84rem; margin:10px 0 0; }
+  .error { background:var(--badbg); border:1px solid #e6bcb8; color:var(--bad); border-radius:14px; padding:12px 15px; margin:14px 0 0; font-size:.9rem; font-weight:700; }
+  .error:empty { display:none; }
+  .actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:22px; }
+
+  /* 애플 스토어 스타일 각주 및 푸터 (Footnotes + Directory) */
+  .apple-footer {
+    border-top:1px solid var(--line);
+    background:var(--bg);
+    color:var(--muted);
+    font-size:.78rem;
+    line-height:1.55;
+  }
+  .footer-in { max-width:1040px; margin:0 auto; padding:24px 22px 44px; }
+  .footnotes { margin:0 0 18px; padding:0 0 18px 1.2rem; border-bottom:1px solid var(--line); }
+  .footnotes li { margin:4px 0; }
+  .footer-bottom {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px 20px;
+  }
+  .footer-links { display:flex; flex-wrap:wrap; gap:6px 14px; }
+  .footer-links button {
+    border:0;
+    background:none;
+    padding:4px 0;
+    min-height:36px;
+    color:var(--ink-soft);
+    font-size:.78rem;
+    font-weight:600;
+  }
+  .footer-links button:hover { text-decoration:underline; }
+
+  @media (max-width:760px) {
+    .topbar-in { padding:0 14px; }
+    .nav-meta { display:none; }
+    .mega-in { grid-template-columns:1fr; gap:18px; padding:20px 16px 26px; }
+    .wrap { padding:34px 16px 64px; }
+    .hero { grid-template-columns:1fr; gap:16px; }
+    .hero-helper { align-items:flex-start; }
+    .shelf-stage { margin:0 -16px 36px; padding:0 16px; }
+    .shelf-nav { display:none; }
+    .detail, .form { padding:24px 20px; }
+    .seg { display:grid; grid-template-columns:1fr; width:100%; border-radius:16px; }
+    .gtab { border-radius:12px; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    .gcard, .modal-card { animation:none; }
+    .gcard:hover { transform:none; }
+    html { scroll-behavior:auto; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#view">본문 바로가기</a>
+<noscript>
+  <div class="noscript-banner" role="alert">이 시연 화면을 보려면 브라우저에서 JavaScript를 켜 주세요. (가이드 전환과 게시판 탭·글쓰기 기능에 필요합니다)</div>
+</noscript>
+
+<div class="backdrop-blur" id="backdrop" aria-hidden="true"></div>
+<div class="gnav-wrap" id="gnavWrap">
+  <header class="topbar">
+    <div class="topbar-in">
+      <button class="brand-btn" type="button" data-go="guide" aria-label="마린딜러 커뮤니티 거래 가이드 홈">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L20 17H12V2ZM10 6L4 17H10V6ZM2 19H22L19.5 22H4.5L2 19Z"/></svg>
+        </span>
+        <span>마린딜러 커뮤니티</span>
+      </button>
+      <nav class="nav" aria-label="화면 이동">
+        <button class="btn" type="button" data-go="guide" data-mega="guide">거래 가이드</button>
+        <button class="btn" type="button" data-go="list" data-mega="list">게시판</button>
+        <button class="btn" type="button" data-go="write">글쓰기</button>
+      </nav>
+      <span class="nav-meta">시연용 프로토타입</span>
+    </div>
+  </header>
+
+  <!-- 애플 스토어 스타일 상단 메가 커튼 -->
+  <div class="mega-curtain" id="megaCurtain" aria-hidden="true">
+    <div class="mega-in">
+      <div class="mega-col">
+        <h3>거래 가이드 살펴보기</h3>
+        <ul class="mega-list">
+          <li><button class="mega-link" type="button" data-jump-guide="korea">한국 국내 선박 거래 가이드</button></li>
+          <li><button class="mega-link" type="button" data-jump-guide="japan">일본 선박 직수입 거래 가이드</button></li>
+        </ul>
+      </div>
+      <div class="mega-col">
+        <h3>단계별 관련 게시판</h3>
+        <ul class="mega-list">
+          <li><button class="mega-sublink" type="button" data-jump-cat="prepurchase">1단계 · 매수 전 확인</button></li>
+          <li><button class="mega-sublink" type="button" data-jump-cat="inspection">2단계 · 검수</button></li>
+          <li><button class="mega-sublink" type="button" data-jump-cat="contract">3단계 · 계약·명의이전</button></li>
+          <li><button class="mega-sublink" type="button" data-jump-cat="delivery">4단계 · 인도</button></li>
+        </ul>
+      </div>
+      <div class="mega-col">
+        <h3>빠른 작업</h3>
+        <ul class="mega-list">
+          <li><button class="mega-sublink" type="button" data-jump-cat="all">게시판 전체 글 보기</button></li>
+          <li><button class="mega-sublink" type="button" data-jump-cat="dispute">분쟁·신고 글 보기</button></li>
+          <li><button class="mega-sublink" type="button" data-go="write">새 질문 글쓰기</button></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 애플 스토어 리본 안내 배너 -->
+<div class="strip" role="note">
+  <strong>시연용 · 가상 글 · 저장되지 않음</strong> (새로고침하면 처음 상태로 돌아갑니다) · 실제 거래·보증·인증 딜러 없음
+  <button class="strip-link" type="button" data-go="write">연락처 차단 체험하기 ›</button>
+</div>
+
+<main class="wrap">
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div id="view" tabindex="-1"></div>
+</main>
+
+<!-- 애플 스토어 스타일 상세 시트 (+ 버튼 클릭 시 열림) -->
+<div class="modal-wrap" id="stepModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+  <div class="modal-card">
+    <button class="modal-close" type="button" id="modalClose" aria-label="창 닫기">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 2l10 10M12 2L2 12"/></svg>
+    </button>
+    <div class="card-eyebrow" id="modalEyebrow"></div>
+    <h3 id="modalTitle"></h3>
+    <div class="modal-box">
+      <strong>확인할 것</strong>
+      <p id="modalCheck"></p>
+    </div>
+    <div class="modal-box warn">
+      <strong>이 시연이 모르는 것</strong>
+      <p id="modalUnknown"></p>
+    </div>
+    <div class="actions">
+      <button class="btn primary" type="button" id="modalGoCat">관련 게시판 글 보기</button>
+      <button class="btn" type="button" id="modalCancel">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 애플 스토어 스타일 각주 및 푸터 -->
+<footer class="apple-footer">
+  <div class="footer-in">
+    <ol class="footnotes">
+      <li>이 가이드는 법률 자문이 아니며, 실제 거래를 보호하거나 보증하지 않습니다. 시연용 화면입니다.</li>
+      <li>매물 정보와 거래 조건에 대한 책임은 판매자에게 있고, 이 시연은 거래 당사자가 아닙니다.</li>
+      <li>서류·실제 선체·엔진 상태는 직접 확인해야 합니다. 작성자는 "시연 이용자"로 고정되며 글·닉네임·조회수·추천수는 모두 가상입니다.</li>
+    </ol>
+    <div class="footer-bottom">
+      <span>마린딜러 커뮤니티 · 시연용 프로토타입</span>
+      <div class="footer-links">
+        <button type="button" data-go="guide">거래 가이드</button>
+        <button type="button" data-go="list">게시판</button>
+        <button type="button" data-go="write">글쓰기</button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var CATEGORIES = [
+    { id: "prepurchase", label: "매수 전 확인", hint: "새 배를 고르기 전에 알아볼 것",
+      icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg>' },
+    { id: "japan_import", label: "일본 직수입 분석", hint: "새 배를 고르기 전에 알아볼 것",
+      icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>' },
+    { id: "inspection", label: "검수", hint: "선체·엔진·서류 상태 확인",
+      icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>' },
+    { id: "contract", label: "계약·명의이전", hint: "계약서, 대금, 등록 절차",
+      icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>' },
+    { id: "dispute", label: "분쟁·신고", hint: "문제가 생겼을 때 (단정 대신 의심으로)",
+      icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>' },
+    { id: "delivery", label: "인도", hint: "배를 넘겨받는 과정",
+      icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="3"/><line x1="12" y1="22" x2="12" y2="8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/></svg>' },
+    { id: "general", label: "자유", hint: "그 밖의 이야기",
+      icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>' }
+  ];
+
+  var posts = [
+    { id: 1, cat: "prepurchase", title: "처음 중고 요트를 알아보는데 무엇부터 확인하나요?", body: "가격보다 먼저 확인할 게 뭔지 궁금합니다. 서류부터 보는 게 맞나요?", author: "시연 이용자 A", views: 24, ups: 3, voted: false, when: "",
+      comments: [ { author: "시연 이용자 B", text: "서류에 적힌 이름과 판매자가 같은지부터 보세요." }, { author: "시연 이용자 C", text: "궁금한 건 판매자에게 서면으로 물어보면 기록이 남아요." } ] },
+    { id: 2, cat: "japan_import", title: "일본 매물을 들여올 때 어떤 점을 먼저 따져 보나요?", body: "들여오는 절차에서 빠뜨리기 쉬운 걸 알고 싶어요. 아시는 분 있나요?", author: "시연 이용자 D", views: 15, ups: 1, voted: false, when: "", comments: [] },
+    { id: 3, cat: "inspection", title: "시운전 때 엔진 상태는 어디를 보면 되나요?", body: "처음이라 뭘 봐야 할지 모르겠어요. 확인 순서를 알려 주세요.", author: "시연 이용자 E", views: 18, ups: 2, voted: false, when: "", comments: [] },
+    { id: 4, cat: "contract", title: "판매자와 등록 명의가 다르면 어떻게 하나요?", body: "대신 판다고 하는데 위임 서류가 필요한지, 무엇을 요구해야 할지 궁금합니다.", author: "시연 이용자 F", views: 21, ups: 4, voted: false, when: "", comments: [] },
+    { id: 5, cat: "dispute", title: "사진이 다른 매물과 같아 보여 의심스럽습니다", body: "확정은 아니고 의심입니다. 판매자에게 직접 찍은 사진을 요청했는데 어떻게 확인하면 좋을까요?", author: "시연 이용자 G", views: 30, ups: 5, voted: false, when: "",
+      comments: [ { author: "시연 이용자 A", text: "의심 단계에서는 단정하지 말고, 추가 사진과 서류를 요청해 보세요." } ] },
+    { id: 6, cat: "delivery", title: "배를 넘겨받는 날 챙길 것이 있나요?", body: "인도 체크리스트를 미리 만들어 두고 싶어요. 경험 있으신 분 조언 부탁드립니다.", author: "시연 이용자 B", views: 12, ups: 1, voted: false, when: "", comments: [] },
+    { id: 7, cat: "general", title: "요트 처음 타 보신 분들 후기가 궁금해요", body: "타 보니 어떠셨나요? 가볍게 이야기해 봐요.", author: "시연 이용자 C", views: 9, ups: 0, voted: false, when: "", comments: [] }
+  ];
+
+  var state = { screen: "guide", gtab: "korea", tab: "all", openId: null, nextId: 8, isDirty: false };
+
+  var GUIDE = {
+    korea: { label: "한국 국내 선박 거래 가이드", short: "국내 거래 가이드", steps: [
+      { title: "선박검사증서·등록원부로 소유자와 압류·저당 확인", check: "판매자에게 선박검사증서(또는 선박국적증서) 사본과 선박 등록원부를 요청해, 실제 소유자 본인인지와 근저당·압류가 있는지 먼저 확인합니다.", unknown: "이 시연은 소유자·압류를 조회하지 않습니다. 조회 방법은 [확인 필요].", cat: "prepurchase" },
+      { title: "선체식별번호(HIN)와 엔진 번호 대조", check: "선체에 각인된 HIN과 엔진 명판의 모델·일련번호가 서류에 적힌 번호와 같은지 사진으로 직접 대조합니다.", unknown: "이 시연은 사진이나 번호를 대조하지 않습니다.", cat: "inspection" },
+      { title: "검사 유효기간과 계류지 승계 확인", check: "한국해양교통안전공단(KOMSA) 검사 유효기간이 얼마나 남았는지, 정박 자리(계류 선석)가 함께 넘어오는지를 계약서에 적습니다.", unknown: "계약서 양식과 담당자는 [확인 필요].", cat: "contract" },
+      { title: "시운전과 선저 상태 확인 뒤 잔금 지급", check: "냉간 시동, 냉각수 배출, 기어 변속 충격, 조타 유압 누유, 선체 하부 파손을 확인한 뒤 소유권 이전 서류와 맞바꾸어 잔금을 지급합니다.", unknown: "이 시연은 돈을 보관하거나 보내지 않습니다.", cat: "delivery" }
+    ] },
+    japan: { label: "일본 선박 직수입 거래 가이드", short: "일본 직수입 가이드", steps: [
+      { title: "일본 매물 제원 확인과 현지 실물·엔진 검수", check: "게시글의 한국어 요약 제원(선외기/선내기, 육상 보관 여부, 엔진 가동시간)을 확인하고, 수입대행 딜러를 통해 시동 영상과 선체 하부 사진을 추가로 받아 검증합니다.", unknown: "현지 검수를 이 시연이 대신하지 않습니다.", cat: "japan_import" },
+      { title: "수출말소증명서 발급과 해상 선적", check: "매입 확정 뒤 일본에서 수출말소등록증명서를 발급받고, 선적 방식(RORO·컨테이너·자항)을 정해 국내 항구로 보냅니다.", unknown: "발급 기관과 절차는 [확인 필요].", cat: "japan_import" },
+      { title: "국내 입항 통관과 관세·부가가치세 납부", check: "도착 뒤 관세사를 통해 수입신고를 하고 관세와 부가가치세를 낸 뒤 수입신고필증을 받습니다.", unknown: "세율과 계산 방법은 [확인 필요: 출처].", cat: "japan_import" },
+      { title: "KOMSA 신규검사와 국내 등록", check: "수입신고필증, 수출말소증명서, 선체·엔진 도면과 제원표를 갖춰 신규검사를 통과한 뒤 시·군·구청에 등록합니다.", unknown: "등록 기관과 절차는 [확인 필요].", cat: "contract" }
+    ] }
+  };
+
+  var view = document.getElementById("view");
+  var toast = document.getElementById("toast");
+  var toastTimer = null;
+
+  function showToast(msg) {
+    if (!toast) return;
+    toast.textContent = msg;
+    if (toastTimer) clearTimeout(toastTimer);
+    if (msg) {
+      toastTimer = setTimeout(function () { toast.textContent = ""; }, 4500);
+    }
+  }
+
+  // ---- 연락처·외부 링크 검사 (Safari 16.3 이하 호환 + 한·영 숫자 정규화 + 오탐 방지) ----
+  var RULES = [
+    { reason: "외부 링크", re: /(?:https?:\/\/|www\.)\S+|(?:^|[^a-z0-9-])(?:[a-z0-9-]+\.)+(?:com|net|org|kr|co\.kr|jp|co\.jp|io|me|link|site|shop|xyz|ly|gl)(?:\/[^\s]*)?(?=$|[^a-z0-9-])/i },
+    { reason: "이메일", re: /[a-z0-9._%+-]+\s*(?:@|\(at\)|\[at\]|골뱅이)\s*[a-z0-9-]+(?:\s*(?:\.|점|\(dot\)|\[dot\])\s*[a-z0-9-]+)+/i },
+    { reason: "메신저 ID", re: /(?:카톡|카카오톡|오픈채팅|텔레그램|인스타(?:그램)?|위챗|왓츠앱|kakao(?:talk)?|telegram|instagram|wechat|whatsapp)(?:[\s:=\-_/)])*(?:아이디|id|계정|친추|검색|문의)?(?:[\s:=\-_/)은는이가])*[a-z0-9_.-]{3,}/i },
+    { reason: "전화번호", re: /(?:^|[^\d])(?:\+?82[\s.\-_~)*]*0?|0)(?:1[016789]|2|[3-6][0-9]|70|80)[\s.\-_~)*]*\d{3,4}[\s.\-_~)*]*\d{4}(?!\d)/ },
+    { reason: "띄어 쓴 숫자 나열", re: /(?:^|[^\d])(?:\d[\s.\-_~)+]+){7,}\d(?!\d)/ },
+    { reason: "긴 숫자 나열", re: /(?:^|[^\d])\d{10,}(?!\d)(?!\s*(?:원|만원|억원|엔|달러|hp|rpm|cc|kg|km|ft|m\b))/i }
+  ];
+
+  function normalizeForGuard(text) {
+    var s = String(text || "");
+    if (typeof s.normalize === "function") {
+      s = s.normalize("NFKC");
+    }
+    s = s.replace(/[\u200B-\u200D\uFEFF\u00AD]/g, "");
+    var kMap = { "공": "0", "영": "0", "일": "1", "이": "2", "삼": "3", "사": "4", "오": "5", "육": "6", "칠": "7", "팔": "8", "구": "9" };
+    s = s.replace(/[공영일이삼사오육칠팔구]{3,}/g, function (m) {
+      return m.replace(/[공영일이삼사오육칠팔구]/g, function (ch) { return kMap[ch]; });
+    });
+    return s;
+  }
+
+  function checkContact(text) {
+    var t = normalizeForGuard(text);
+    for (var i = 0; i < RULES.length; i++) {
+      if (RULES[i].re.test(t)) return RULES[i].reason;
+    }
+    return null;
+  }
+
+  var BLOCK_MSG = "연락처·외부 링크는 올릴 수 없어요. 확인은 이 게시판 안에서 해 주세요.";
+  var GUARD_NOTE = "흔한 우회를 줄이는 1차 방어선이며 완벽하지 않습니다.";
+
+  // ---- 도우미 & 아이콘 ----
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  var ARROW = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5"/></svg>';
+  var CHEV_L = '<svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>';
+  var CHEV_R = '<svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>';
+  var PLUS_ICON = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>';
+
+  function catOf(id) { for (var i = 0; i < CATEGORIES.length; i++) if (CATEGORIES[i].id === id) return CATEGORIES[i]; return CATEGORIES[6]; }
+  function postById(id) { for (var i = 0; i < posts.length; i++) if (posts[i].id === id) return posts[i]; return null; }
+
+  // ---- 상단 메가 커튼 제어 ----
+  var gnavWrap = document.getElementById("gnavWrap");
+  var backdrop = document.getElementById("backdrop");
+  var megaCurtain = document.getElementById("megaCurtain");
+  var megaCloseTimer = null;
+
+  function openMega() {
+    if (megaCloseTimer) clearTimeout(megaCloseTimer);
+    gnavWrap.classList.add("open");
+    backdrop.classList.add("active");
+    megaCurtain.setAttribute("aria-hidden", "false");
+  }
+  function closeMega(immediate) {
+    if (megaCloseTimer) clearTimeout(megaCloseTimer);
+    if (immediate) {
+      gnavWrap.classList.remove("open");
+      backdrop.classList.remove("active");
+      megaCurtain.setAttribute("aria-hidden", "true");
+    } else {
+      megaCloseTimer = setTimeout(function () {
+        gnavWrap.classList.remove("open");
+        backdrop.classList.remove("active");
+        megaCurtain.setAttribute("aria-hidden", "true");
+      }, 140);
+    }
+  }
+  gnavWrap.querySelectorAll("[data-mega]").forEach(function (el) {
+    el.addEventListener("mouseenter", openMega);
+    el.addEventListener("focus", openMega);
+  });
+  gnavWrap.addEventListener("mouseleave", function () { closeMega(false); });
+  megaCurtain.addEventListener("mouseenter", openMega);
+  backdrop.addEventListener("click", function () { closeMega(true); });
+
+  gnavWrap.querySelectorAll("[data-jump-guide]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      closeMega(true);
+      state.gtab = b.getAttribute("data-jump-guide");
+      navigateTo("guide", true);
+    });
+  });
+  gnavWrap.querySelectorAll("[data-jump-cat]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      closeMega(true);
+      state.tab = b.getAttribute("data-jump-cat");
+      navigateTo("list", true);
+    });
+  });
+
+  // ---- 상세 시트 모달 (+ 버튼) ----
+  var stepModal = document.getElementById("stepModal");
+  var modalCatId = "prepurchase";
+  var lastModalTrigger = null;
+
+  function openStepModal(step, idx, triggerEl) {
+    lastModalTrigger = triggerEl || document.activeElement;
+    modalCatId = step.cat;
+    document.getElementById("modalEyebrow").textContent = (idx + 1) + "단계 · " + catOf(step.cat).label;
+    document.getElementById("modalTitle").textContent = step.title;
+    document.getElementById("modalCheck").textContent = step.check;
+    document.getElementById("modalUnknown").textContent = step.unknown;
+    stepModal.hidden = false;
+    document.getElementById("modalClose").focus();
+  }
+  function closeStepModal() {
+    if (stepModal.hidden) return;
+    stepModal.hidden = true;
+    if (lastModalTrigger && typeof lastModalTrigger.focus === "function") {
+      lastModalTrigger.focus();
+    }
+  }
+  document.getElementById("modalClose").addEventListener("click", closeStepModal);
+  document.getElementById("modalCancel").addEventListener("click", closeStepModal);
+  document.getElementById("modalGoCat").addEventListener("click", function () {
+    closeStepModal();
+    state.tab = modalCatId;
+    navigateTo("list", true);
+  });
+  stepModal.addEventListener("click", function (e) {
+    if (e.target === stepModal) closeStepModal();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      closeMega(true);
+      closeStepModal();
+    }
+  });
+
+  // ---- 화면 전환 & 이탈 보호 ----
+  function canLeaveScreen() {
+    if (state.screen === "write" && state.isDirty) {
+      return window.confirm("작성 중인 글 내용이 사라집니다. 다른 화면으로 이동할까요?");
+    }
+    state.isDirty = false;
+    return true;
+  }
+
+  function navigateTo(nextScreen, shouldMoveFocus) {
+    closeMega(true);
+    if (!canLeaveScreen()) return;
+    state.isDirty = false;
+    state.screen = nextScreen;
+    render(shouldMoveFocus);
+  }
+
+  function moveFocusToView() {
+    if (view && typeof view.focus === "function") {
+      view.focus({ preventScroll: true });
+    }
+  }
+
+  function bindTablistKeyboard(containerSelector, tabSelector, onActivate) {
+    var list = view.querySelector(containerSelector);
+    if (!list) return;
+    list.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight" && e.key !== "Home" && e.key !== "End") return;
+      var tabs = Array.prototype.slice.call(list.querySelectorAll(tabSelector));
+      var idx = tabs.indexOf(document.activeElement);
+      if (idx === -1) return;
+      e.preventDefault();
+      var next = idx;
+      if (e.key === "ArrowRight") next = (idx + 1) % tabs.length;
+      else if (e.key === "ArrowLeft") next = (idx - 1 + tabs.length) % tabs.length;
+      else if (e.key === "Home") next = 0;
+      else if (e.key === "End") next = tabs.length - 1;
+      onActivate(tabs[next], true);
+    });
+  }
+
+  function bindGo(root) {
+    (root || view).querySelectorAll("[data-go]").forEach(function (b) {
+      b.addEventListener("click", function () { navigateTo(b.getAttribute("data-go"), true); });
+    });
+  }
+
+  // ---- 화면 1 · 거래 가이드 (애플 스토어 스타일) ----
+  function renderGuide(restoreTabFocus) {
+    var g = GUIDE[state.gtab];
+    var other = state.gtab === "korea" ? "japan" : "korea";
+
+    var catShelf = '<div class="cat-shelf" aria-label="주제별 게시판 바로가기">' +
+      CATEGORIES.map(function (c) {
+        return '<button class="cat-tile" type="button" data-cat="' + c.id + '">' +
+          '<div class="cat-tile-icon" aria-hidden="true">' + c.icon + '</div>' +
+          '<span>' + esc(c.label) + '</span></button>';
+      }).join("") + '</div>';
+
+    var seg = '<div class="seg" role="tablist" aria-label="가이드 종류">' +
+      ["korea", "japan"].map(function (k) {
+        var isSel = state.gtab === k;
+        return '<button class="gtab" id="gtab-' + k + '" role="tab" type="button" data-gtab="' + k + '" aria-selected="' + isSel + '" aria-controls="guide-panel" tabindex="' + (isSel ? "0" : "-1") + '">' + esc(GUIDE[k].label) + "</button>";
+      }).join("") + "</div>";
+
+    var cards = g.steps.map(function (s, i) {
+      return '<article class="gcard" style="--i:' + i + '">' +
+        '<div class="card-eyebrow">STEP 0' + (i + 1) + ' · ' + esc(catOf(s.cat).label) + '</div>' +
+        '<h3>' + esc(s.title) + '</h3>' +
+        '<div><div class="k">확인할 것</div><p>' + esc(s.check) + '</p></div>' +
+        '<div><div class="k">이 시연이 모르는 것</div><p class="unk">' + esc(s.unknown) + '</p></div>' +
+        '<div class="spacer"></div>' +
+        '<div class="gcard-foot">' +
+          '<button class="go" type="button" data-cat="' + s.cat + '">관련 글 보기 ' + ARROW + '</button>' +
+          '<button class="plus-btn" type="button" data-modal-idx="' + i + '" aria-label="' + (i + 1) + '단계 자세히 보기">' + PLUS_ICON + '</button>' +
+        '</div></article>';
+    }).join("");
+
+    view.innerHTML =
+      '<div class="hero">' +
+        '<h2 class="hero-title">거래 가이드. <span class="sub-phrase">계약 전 확인할 4단계.</span></h2>' +
+        '<div class="hero-helper">' +
+          '<div class="helper-item">' +
+            '<div class="helper-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>' +
+            '<div class="helper-copy"><strong>궁금한 점이 있으신가요?</strong><button class="link" type="button" data-go="list">게시판에서 물어보기 ' + ARROW + '</button></div>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      catShelf +
+      '<div class="sec-head"><h3 class="sec-title">' + esc(g.short) + '. <span>순서대로 확인해 보세요.</span></h3></div>' +
+      seg +
+      '<div id="guide-panel" role="tabpanel" aria-labelledby="gtab-' + state.gtab + '">' +
+        '<div class="shelf-stage">' +
+          '<button class="shelf-nav prev" type="button" id="prev" aria-label="이전 단계">' + CHEV_L + '</button>' +
+          '<div class="row" id="row" tabindex="0" aria-label="단계 카드 목록 (좌우로 스크롤 가능)">' + cards + '</div>' +
+          '<button class="shelf-nav next" type="button" id="next" aria-label="다음 단계">' + CHEV_R + '</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="sec-head"><h3 class="sec-title">빠른 링크 <span>바로 가기.</span></h3></div>' +
+      '<div class="pills">' +
+        '<button class="pill" type="button" data-go="list">게시판 전체 보기 ' + ARROW + '</button>' +
+        '<button class="pill" type="button" data-go="write">글쓰기 ' + ARROW + '</button>' +
+        '<button class="pill" type="button" data-gtab="' + other + '">' + esc(GUIDE[other].label) + ' ' + ARROW + '</button>' +
+      '</div>';
+
+    view.querySelectorAll("[data-gtab]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.gtab = b.getAttribute("data-gtab");
+        renderGuide(b.getAttribute("role") === "tab");
+      });
+    });
+    bindTablistKeyboard(".seg", ".gtab", function (targetBtn) {
+      state.gtab = targetBtn.getAttribute("data-gtab");
+      renderGuide(true);
+    });
+    view.querySelectorAll("[data-cat]").forEach(function (b) {
+      b.addEventListener("click", function () { state.tab = b.getAttribute("data-cat"); navigateTo("list", true); });
+    });
+    view.querySelectorAll("[data-modal-idx]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var idx = Number(b.getAttribute("data-modal-idx"));
+        openStepModal(g.steps[idx], idx, b);
+      });
+    });
+    bindGo();
+
+    var row = document.getElementById("row");
+    var prevBtn = document.getElementById("prev");
+    var nextBtn = document.getElementById("next");
+    function updateScrollButtons() {
+      if (!row || !prevBtn || !nextBtn) return;
+      prevBtn.disabled = row.scrollLeft <= 4;
+      nextBtn.disabled = row.scrollLeft + row.clientWidth >= row.scrollWidth - 4;
+    }
+    prevBtn.addEventListener("click", function () { row.scrollBy({ left: -332, behavior: "smooth" }); });
+    nextBtn.addEventListener("click", function () { row.scrollBy({ left: 332, behavior: "smooth" }); });
+    row.addEventListener("scroll", updateScrollButtons, { passive: true });
+    window.addEventListener("resize", updateScrollButtons, { passive: true });
+    updateScrollButtons();
+
+    if (restoreTabFocus) {
+      var activeTab = document.getElementById("gtab-" + state.gtab);
+      if (activeTab) activeTab.focus();
+    }
+  }
+
+  // ---- 화면 2 · 목록 ----
+  function renderList(restoreTabFocus) {
+    var allTabs = [{ id: "all", label: "전체" }].concat(CATEGORIES);
+    var tabs = '<ul class="tabs" role="tablist" aria-label="카테고리">' +
+      allTabs.map(function (c) {
+        var isSel = state.tab === c.id;
+        return '<li role="presentation"><button class="tab" id="tab-' + c.id + '" role="tab" type="button" data-tab="' + c.id + '" aria-selected="' + isSel + '" aria-controls="board-panel" tabindex="' + (isSel ? "0" : "-1") + '">' + esc(c.label) + "</button></li>";
+      }).join("") + "</ul>";
+    var hint = state.tab === "all"
+      ? '<p class="hint">카테고리를 눌러 글을 골라 보세요.</p>'
+      : '<p class="hint"><strong>' + esc(catOf(state.tab).label) + "</strong> · " + esc(catOf(state.tab).hint) + "</p>";
+    var shown = posts.filter(function (p) { return state.tab === "all" || p.cat === state.tab; });
+    var rows = shown.length
+      ? shown.map(function (p) {
+          return '<button class="post-row" type="button" data-open="' + p.id + '">' +
+            '<span class="post-main">' +
+              '<span class="post-title"><span class="badge">' + esc(catOf(p.cat).label) + '</span>' + esc(p.title) + '</span>' +
+              '<span class="meta"><span>' + esc(p.author) + '</span><span>조회 ' + p.views + '</span><span>추천 ' + p.ups + '</span><span>댓글 ' + p.comments.length + '</span>' + (p.when ? '<span>' + esc(p.when) + '</span>' : '') + '</span>' +
+            '</span>' +
+            '<span class="row-chev" aria-hidden="true">' + CHEV_R + '</span></button>';
+        }).join("")
+      : '<div class="empty">이 카테고리에는 아직 글이 없습니다.</div>';
+
+    view.innerHTML =
+      '<div class="hero">' +
+        '<h2 class="hero-title">게시판. <span class="sub-phrase">중고 요트 질문과 답.</span></h2>' +
+        '<div class="hero-helper">' +
+          '<div class="helper-item">' +
+            '<div class="helper-copy">' +
+              '<button class="link" type="button" data-go="guide">거래 가이드 보기 ' + ARROW + '</button> &nbsp; ' +
+              '<button class="link" type="button" data-go="write">글쓰기 ' + ARROW + '</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      tabs +
+      '<div id="board-panel" role="tabpanel" aria-labelledby="tab-' + state.tab + '">' +
+        hint + '<div class="card">' + rows + '</div>' +
+      '</div>';
+
+    view.querySelectorAll("[data-tab]").forEach(function (b) {
+      b.addEventListener("click", function () { state.tab = b.getAttribute("data-tab"); renderList(true); });
+    });
+    bindTablistKeyboard(".tabs", ".tab", function (targetBtn) {
+      state.tab = targetBtn.getAttribute("data-tab");
+      renderList(true);
+    });
+    view.querySelectorAll("[data-open]").forEach(function (b) {
+      b.addEventListener("click", function () { openPost(Number(b.getAttribute("data-open"))); });
+    });
+    bindGo();
+
+    if (restoreTabFocus) {
+      var activeTab = document.getElementById("tab-" + state.tab);
+      if (activeTab) activeTab.focus();
+    }
+  }
+
+  // ---- 화면 3 · 글 상세와 댓글 ----
+  function openPost(id) {
+    var p = postById(id);
+    if (!p) return;
+    p.views += 1;
+    state.screen = "detail";
+    state.openId = id;
+    renderDetail();
+    window.scrollTo(0, 0);
+    moveFocusToView();
+  }
+  function commentsHtml(p) {
+    if (!p.comments.length) return '<p class="sub" id="no-comments">댓글 없음</p>';
+    return p.comments.map(function (c) {
+      return '<div class="comment"><div class="meta"><strong>' + esc(c.author) + "</strong></div><p>" + esc(c.text) + "</p></div>";
+    }).join("");
+  }
+  function renderDetail() {
+    var p = postById(state.openId);
+    view.innerHTML =
+      '<div class="toolbar"><button class="btn" id="back" type="button">‹ 목록으로</button></div>' +
+      '<article class="card detail">' +
+        '<span class="badge">' + esc(catOf(p.cat).label) + "</span>" +
+        "<h2>" + esc(p.title) + "</h2>" +
+        '<div class="meta"><span>' + esc(p.author) + "</span><span>조회 " + p.views + "</span>" + (p.when ? "<span>" + esc(p.when) + "</span>" : "") + "</div>" +
+        '<div class="body">' + esc(p.body) + "</div>" +
+        '<div class="vote"><button class="btn" id="vote" type="button" aria-pressed="' + p.voted + '">추천</button><span aria-live="polite">추천 <strong id="ups">' + p.ups + "</strong></span></div>" +
+        '<section class="comments" aria-label="댓글"><h3>댓글 <span id="ccount">' + p.comments.length + "</span></h3>" +
+          '<div id="clist">' + commentsHtml(p) + "</div>" +
+          '<form id="cform" novalidate><label for="ctext">댓글 쓰기</label>' +
+          '<textarea id="ctext" placeholder="댓글을 입력하세요" aria-describedby="c-note cerr"></textarea>' +
+          '<p class="guard-note" id="c-note">' + GUARD_NOTE + "</p>" +
+          '<div class="error" id="cerr" role="alert"></div>' +
+          '<p style="margin:14px 0 0"><button class="btn primary" type="submit">등록</button></p></form>' +
+        "</section></article>";
+
+    document.getElementById("back").addEventListener("click", function () { navigateTo("list", true); });
+    document.getElementById("vote").addEventListener("click", function () {
+      p.voted = !p.voted;
+      p.ups += p.voted ? 1 : -1;
+      document.getElementById("ups").textContent = p.ups;
+      this.setAttribute("aria-pressed", p.voted);
+    });
+
+    var cbox = document.getElementById("ctext");
+    var cerr = document.getElementById("cerr");
+    cbox.addEventListener("input", function () {
+      if (cerr.textContent) {
+        cerr.textContent = "";
+        cbox.removeAttribute("aria-invalid");
+      }
+    });
+
+    document.getElementById("cform").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var text = cbox.value.trim();
+      if (!text) {
+        cerr.textContent = "댓글 내용을 입력해 주세요.";
+        cbox.setAttribute("aria-invalid", "true");
+        cbox.focus();
+        return;
+      }
+      var why = checkContact(text);
+      if (why) {
+        cerr.textContent = BLOCK_MSG + " (감지: " + why + ")";
+        cbox.setAttribute("aria-invalid", "true");
+        cbox.focus();
+        return;
+      }
+      cerr.textContent = "";
+      cbox.removeAttribute("aria-invalid");
+      p.comments.push({ author: "시연 이용자", text: text });
+      cbox.value = "";
+      document.getElementById("clist").innerHTML = commentsHtml(p);
+      document.getElementById("ccount").textContent = p.comments.length;
+      showToast("시연용 댓글이 등록되었습니다. (새로고침하면 초기화됩니다)");
+      cbox.focus();
+    });
+  }
+
+  // ---- 화면 4 · 글쓰기 ----
+  function renderWrite() {
+    var opts = CATEGORIES.map(function (c) { return '<option value="' + c.id + '">' + esc(c.label) + "</option>"; }).join("");
+    view.innerHTML =
+      '<div class="toolbar"><button class="btn" id="back-top" type="button">‹ 목록으로</button></div>' +
+      '<form class="card form" id="wform" novalidate>' +
+        '<h2>글쓰기</h2>' +
+        '<p class="sub" style="margin:4px 0 0">연락처와 외부 링크 없이 게시판 안에서 안전하게 질문해 보세요.</p>' +
+        '<label for="wcat">카테고리</label><select id="wcat">' + opts + "</select>" +
+        '<label for="wtitle">제목</label><input type="text" id="wtitle" maxlength="80" aria-describedby="w-note werr">' +
+        '<label for="wbody">본문</label><textarea id="wbody" aria-describedby="w-note werr"></textarea>' +
+        '<p class="guard-note" id="w-note">전화번호·이메일·메신저 ID·외부 링크는 올릴 수 없습니다. ' + GUARD_NOTE + "</p>" +
+        '<div class="error" id="werr" role="alert"></div>' +
+        '<div class="actions"><button class="btn primary" type="submit">등록</button><button class="btn" id="back-bottom" type="button">목록으로</button></div>' +
+      '</form>';
+
+    var titleEl = document.getElementById("wtitle");
+    var bodyEl = document.getElementById("wbody");
+    var err = document.getElementById("werr");
+
+    function onFieldInput() {
+      state.isDirty = Boolean(titleEl.value.trim() || bodyEl.value.trim());
+      if (err.textContent) {
+        err.textContent = "";
+        titleEl.removeAttribute("aria-invalid");
+        bodyEl.removeAttribute("aria-invalid");
+      }
+    }
+    titleEl.addEventListener("input", onFieldInput);
+    bodyEl.addEventListener("input", onFieldInput);
+
+    document.getElementById("back-top").addEventListener("click", function () { navigateTo("list", true); });
+    document.getElementById("back-bottom").addEventListener("click", function () { navigateTo("list", true); });
+
+    document.getElementById("wform").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var title = titleEl.value.trim();
+      var body = bodyEl.value.trim();
+      titleEl.removeAttribute("aria-invalid");
+      bodyEl.removeAttribute("aria-invalid");
+
+      if (!title || !body) {
+        err.textContent = "제목과 본문을 모두 입력해 주세요.";
+        var emptyEl = !title ? titleEl : bodyEl;
+        emptyEl.setAttribute("aria-invalid", "true");
+        emptyEl.focus();
+        return;
+      }
+      var titleWhy = checkContact(title);
+      if (titleWhy) {
+        err.textContent = BLOCK_MSG + " (감지: " + titleWhy + ")";
+        titleEl.setAttribute("aria-invalid", "true");
+        titleEl.focus();
+        return;
+      }
+      var bodyWhy = checkContact(body);
+      if (bodyWhy) {
+        err.textContent = BLOCK_MSG + " (감지: " + bodyWhy + ")";
+        bodyEl.setAttribute("aria-invalid", "true");
+        bodyEl.focus();
+        return;
+      }
+      posts.unshift({ id: state.nextId++, cat: document.getElementById("wcat").value, title: title, body: body, author: "시연 이용자", views: 0, ups: 0, voted: false, when: "방금", comments: [] });
+      state.isDirty = false;
+      state.tab = "all";
+      state.screen = "list";
+      render(true);
+      showToast("시연용 글이 목록 맨 위에 등록되었습니다. (새로고침하면 초기화됩니다)");
+    });
+  }
+
+  function render(shouldMoveFocus) {
+    if (state.screen === "detail") renderDetail();
+    else if (state.screen === "write") renderWrite();
+    else if (state.screen === "guide") renderGuide(false);
+    else renderList(false);
+    var here = state.screen === "detail" ? "list" : state.screen;
+    document.querySelectorAll(".nav [data-go]").forEach(function (b) {
+      if (b.getAttribute("data-go") === here) b.setAttribute("aria-current", "page");
+      else b.removeAttribute("aria-current");
+    });
+    window.scrollTo(0, 0);
+    if (shouldMoveFocus) moveFocusToView();
+  }
+
+  bindGo(document);
+  render(false);
+})();
+</script>
+</body>
+</html>
