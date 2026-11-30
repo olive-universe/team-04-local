@@ -7,7 +7,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Camera, Eye, FileText, MessageSquare } from "lucide-react";
 import { prisma } from "@/lib/prisma";
-import { getCurrentUserId } from "@/lib/auth";
+import { getAdminAuthStatus } from "@/lib/admin";
+import { PostOwnerActions } from "@/components/features/board/post-owner-actions";
+import { CommentDeleteButton } from "@/components/features/board/comment-delete-button";
 import { CommentForm } from "@/components/features/board/comment-form";
 import { ViewTracker } from "@/components/features/board/view-tracker";
 import { DealerBadge } from "@/components/features/board/dealer-badge";
@@ -30,7 +32,7 @@ const dateFormat = new Intl.DateTimeFormat("ko-KR", {
 async function PostDetail({ params }: { params: PageProps<"/board/[id]">["params"] }) {
   await connection();
   const { id } = await params;
-  const userId = await getCurrentUserId();
+  const { userId, isAdmin } = await getAdminAuthStatus();
 
   const post = await prisma.boardPost.findUnique({
     where: { id },
@@ -160,6 +162,18 @@ async function PostDetail({ params }: { params: PageProps<"/board/[id]">["params
         {renderTextWithLinks(post.content)}
         </div>
 
+        {userId && (userId === post.authorId || isAdmin) && (
+          <div className="border-t border-slate-100 px-5 py-3 sm:px-6">
+            <PostOwnerActions
+              postId={post.id}
+              initialTitle={post.title}
+              initialContent={post.content}
+              isOwner={userId === post.authorId}
+              isAdmin={isAdmin}
+            />
+          </div>
+        )}
+
         <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 bg-slate-50/60 px-5 py-4 sm:px-6">
           <span className="text-sm font-semibold text-slate-700">
             이 글이 거래나 정비에 도움이 되셨나요?
@@ -218,13 +232,17 @@ async function PostDetail({ params }: { params: PageProps<"/board/[id]">["params
                 <p className="whitespace-pre-wrap break-words text-base leading-relaxed text-slate-900">
                   {c.content}
                 </p>
-                <ReportButton
-                  className="mt-1"
-                  targetType="COMMENT"
-                  targetId={c.id}
-                  loggedIn={Boolean(userId)}
-                  isOwn={userId === commentAuthorIds.get(c.id)}
-                />
+                <div className="mt-1 flex flex-wrap items-start gap-1">
+                  <ReportButton
+                    targetType="COMMENT"
+                    targetId={c.id}
+                    loggedIn={Boolean(userId)}
+                    isOwn={userId === commentAuthorIds.get(c.id)}
+                  />
+                  {userId && (userId === commentAuthorIds.get(c.id) || isAdmin) && (
+                    <CommentDeleteButton commentId={c.id} isOwner={userId === commentAuthorIds.get(c.id)} />
+                  )}
+                </div>
               </li>
             ))}
           </ul>
