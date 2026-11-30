@@ -16,6 +16,9 @@ interface MarketDetailTabsProps {
 
 type DetailTabKey = "calculator" | "inspection" | "maintenance";
 
+/** 직수입 원가 계산기 탭은 숨김(2026-11-30 기능 줄이기). true로 바꾸면 다시 보임 */
+const SHOW_CALCULATOR_TAB = false;
+
 export function MarketDetailTabs({
   listingId,
   title = "",
@@ -32,7 +35,7 @@ export function MarketDetailTabs({
     combined.includes("후쿠오카");
 
   const [activeTab, setActiveTab] = useState<DetailTabKey>(
-    isJapan ? "calculator" : "maintenance"
+    isJapan && SHOW_CALCULATOR_TAB ? "calculator" : isJapan ? "inspection" : "maintenance"
   );
 
   const tabs: {
@@ -64,7 +67,9 @@ export function MarketDetailTabs({
     },
   ];
 
-  const visibleTabs = tabs.filter((t) => !t.japanOnly || isJapan);
+  const visibleTabs = tabs.filter(
+    (t) => (!t.japanOnly || isJapan) && (t.key !== "calculator" || SHOW_CALCULATOR_TAB),
+  );
 
   return (
     <section className="my-8 space-y-3">
@@ -111,7 +116,7 @@ export function MarketDetailTabs({
 
       {/* 탭 패널 본문 */}
       <div className="rounded-2xl border border-slate-200/80 bg-white p-1 shadow-xs [&>section]:my-0 [&>section]:border-0 [&>section]:shadow-none">
-        {activeTab === "calculator" && isJapan && (
+        {activeTab === "calculator" && isJapan && SHOW_CALCULATOR_TAB && (
           <JapanImportCostCalculator
             title={title}
             priceManwon={priceManwon}

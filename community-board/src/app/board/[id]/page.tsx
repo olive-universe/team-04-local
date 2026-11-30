@@ -19,6 +19,9 @@ import { BestCommentsSection } from "@/components/features/board/best-comments-s
 import { CommentVoteButton } from "@/components/features/board/comment-vote-button";
 import { categoryLabel, type DetailCommentItem, type MyVote } from "@/types/board";
 
+/** 일본 원가 계산 카드는 숨김(2026-11-30 기능 줄이기). true로 바꾸면 다시 보임 */
+const SHOW_JAPAN_CARD = false;
+
 const dateFormat = new Intl.DateTimeFormat("ko-KR", {
   timeZone: "Asia/Seoul",
   year: "numeric",
@@ -154,11 +157,13 @@ async function PostDetail({ params }: { params: PageProps<"/board/[id]">["params
 
         <div className="whitespace-pre-wrap break-words px-5 py-6 text-base leading-relaxed text-slate-900 sm:px-6 sm:text-lg">
           <BoardPhotoGallery title={post.title} imageUrls={Array.isArray((post as { imageUrls?: string[] }).imageUrls) ? (post as { imageUrls?: string[] }).imageUrls! : []} />
-        <JapanImportCard
-          sourceUrl={post.japanSourceUrl}
-          priceManYen={post.japanPriceManYen}
-          lengthFt={post.vesselLengthFt}
-        />
+        {SHOW_JAPAN_CARD && (
+          <JapanImportCard
+            sourceUrl={post.japanSourceUrl}
+            priceManYen={post.japanPriceManYen}
+            lengthFt={post.vesselLengthFt}
+          />
+        )}
         {renderTextWithLinks(post.content)}
         </div>
 

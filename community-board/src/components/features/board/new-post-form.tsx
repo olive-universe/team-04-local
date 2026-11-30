@@ -14,6 +14,9 @@ import {
   type CreatePostState,
 } from "@/types/board";
 
+/** 일본 가격 입력칸과 원가 계산 카드는 숨김(2026-11-30 기능 줄이기). true로 바꾸면 다시 보임 */
+const SHOW_JAPAN_FIELDS = false;
+
 export function NewPostForm({ defaultCategory = "general" }: { defaultCategory?: BoardCategoryId }) {
   const [imageUrls, setImageUrls] = useState<string[]>([]);
   const [state, formAction, pending] = useActionState<CreatePostState, FormData>(createPost, null);
@@ -78,6 +81,7 @@ export function NewPostForm({ defaultCategory = "general" }: { defaultCategory?:
         <label htmlFor="content" className="mb-2 block text-base font-bold text-navy">
           4. 내용
         </label>
+        {SHOW_JAPAN_FIELDS && (
         <div className="rounded-xl border border-amber-300 bg-amber-50/60 p-4 space-y-3">
         <p className="text-sm font-extrabold text-navy">
           [선택] 일본 현지 매물 링크 · 직수입 예상가 자동 계산 첨부
@@ -127,6 +131,7 @@ export function NewPostForm({ defaultCategory = "general" }: { defaultCategory?:
           </div>
         </div>
       </div>
+        )}
 
       <textarea
           id="content"
