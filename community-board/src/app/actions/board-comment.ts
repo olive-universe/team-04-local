@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUserId } from "@/lib/auth";
 import { checkRateLimit, RATE_LIMIT_MESSAGE } from "@/lib/rate-limit";
+import { inspectAndMaskContact } from "@/lib/contact-guard";
 import { COMMENT_MAX, type CommentState } from "@/types/board";
 
 /**
@@ -21,6 +22,15 @@ export async function createComment(postId: string, _prev: CommentState, formDat
     return { ok: false, message: `댓글은 ${COMMENT_MAX}자까지 쓸 수 있어요.`, content };
   }
   if (typeof postId !== "string" || !postId) return { ok: false, message: "잘못된 요청이에요.", content };
+
+  const contactCheck = inspectAndMaskContact(content);
+  if (contactCheck.blocked) {
+    return {
+      ok: false,
+      message: contactCheck.reason ?? "댓글에는 연락처나 외부 링크를 적을 수 없어요.",
+      content,
+    };
+  }
 
   try {
     const saved = await prisma.$transaction(async (tx) => {

@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUserId } from "@/lib/auth";
 import { checkRateLimit, RATE_LIMIT_MESSAGE } from "@/lib/rate-limit";
+import { inspectAndMaskContact } from "@/lib/contact-guard";
 import { isOwnStorageImageUrl, isSafeHttpsUrl } from "@/lib/safe-input";
 import { POST_CONTENT_MAX, POST_TITLE_MAX, isBoardCategory, type CreatePostState } from "@/types/board";
 
@@ -42,6 +43,20 @@ export async function createPost(_prev: CreatePostState, formData: FormData): Pr
   if (!content) return { ok: false, message: "내용을 적어 주세요.", title, content };
   if (content.length > POST_CONTENT_MAX) {
     return { ok: false, message: `내용은 ${POST_CONTENT_MAX}자까지 쓸 수 있어요.`, title, content };
+  }
+
+  const titleCheck = inspectAndMaskContact(title);
+  const contentCheck = inspectAndMaskContact(content);
+  if (titleCheck.blocked || contentCheck.blocked) {
+    return {
+      ok: false,
+      message:
+        titleCheck.reason ??
+        contentCheck.reason ??
+        "게시글에는 연락처나 외부 링크를 적을 수 없어요.",
+      title,
+      content,
+    };
   }
 
   try {
