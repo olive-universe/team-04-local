@@ -17,6 +17,8 @@ import {
   XCircle,
 } from "lucide-react";
 import { prisma } from "@/lib/prisma";
+import { getCurrentUserId } from "@/lib/auth";
+import { ReportButton } from "@/components/features/report-button";
 import { ListingPhotoGallery } from "@/components/features/market/listing-photo-gallery";
 import { MarketDetailTabs } from "@/components/features/market/market-detail-tabs";
 import { JapanImportEscrowTimeline } from "@/components/features/market/japan-import-escrow-timeline";
@@ -57,6 +59,9 @@ async function ListingDetailContent({ params }: { params: Promise<{ id: string }
   await connection();
   const { id } = await params;
 
+  const userId = await getCurrentUserId();
+  let dbAuthorId: string | null = null;
+
   let item: MarketListingCardItem | null =
     CURATED_SAMPLE_LISTINGS.find((sample) => sample.id === id) ?? null;
 
@@ -77,6 +82,7 @@ async function ListingDetailContent({ params }: { params: Promise<{ id: string }
     });
 
     if (dbRow) {
+      dbAuthorId = dbRow.authorId;
       item = {
         id: dbRow.id,
         title: dbRow.title,
@@ -182,7 +188,17 @@ async function ListingDetailContent({ params }: { params: Promise<{ id: string }
             )}
           </div>
 
-          <span className="text-xs font-medium text-slate-500">등록일 {item.createdAt}</span>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-medium text-slate-500">등록일 {item.createdAt}</span>
+            {dbAuthorId !== null && (
+              <ReportButton
+                targetType="LISTING"
+                targetId={item.id}
+                loggedIn={Boolean(userId)}
+                isOwn={userId === dbAuthorId}
+              />
+            )}
+          </div>
         </div>
 
         {/* 제목 & 가격 강조 카드 */}

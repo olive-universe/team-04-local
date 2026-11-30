@@ -26,8 +26,27 @@ model User {
   comments           Comment[]
   commentVotes       CommentVote[]
   listings           MarketListing[]
+  reports            Report[]
 
   @@map("users")
+}
+
+/// 이용자가 운영자에게 남기는 신고. 플랫폼은 "의심 신고 접수"까지만 하고 사실 판단·수사는 하지 않음.
+model Report {
+  id         String   @id @default(cuid())
+  reporterId String
+  reporter   User     @relation(fields: [reporterId], references: [id], onDelete: Cascade)
+  targetType String // POST | COMMENT | LISTING
+  targetId   String
+  reason     String // SCAM_SUSPECT | CONTACT_BYPASS | FAKE_LISTING | ABUSE | OTHER
+  detail     String?
+  status     String   @default("OPEN") // OPEN | REVIEWED | DISMISSED
+  createdAt  DateTime @default(now())
+
+  @@unique([reporterId, targetType, targetId])
+  @@index([status, createdAt(sort: Desc)])
+  @@index([targetType, targetId])
+  @@map("reports")
 }
 
 model BoardPost {

@@ -11,6 +11,7 @@ import { getCurrentUserId } from "@/lib/auth";
 import { CommentForm } from "@/components/features/board/comment-form";
 import { ViewTracker } from "@/components/features/board/view-tracker";
 import { DealerBadge } from "@/components/features/board/dealer-badge";
+import { ReportButton } from "@/components/features/report-button";
 import { OptimisticVoteButton } from "@/components/features/board/optimistic-vote-button";
 import { BestCommentsSection } from "@/components/features/board/best-comments-section";
 import { CommentVoteButton } from "@/components/features/board/comment-vote-button";
@@ -35,6 +36,7 @@ async function PostDetail({ params }: { params: PageProps<"/board/[id]">["params
     where: { id },
     select: {
       id: true,
+      authorId: true,
       title: true,
       content: true,
       category: true,
@@ -65,6 +67,7 @@ async function PostDetail({ params }: { params: PageProps<"/board/[id]">["params
         orderBy: { createdAt: "asc" },
         select: {
           id: true,
+          authorId: true,
           content: true,
           upvotes: true,
           createdAt: true,
@@ -86,6 +89,8 @@ async function PostDetail({ params }: { params: PageProps<"/board/[id]">["params
   if (!post) notFound();
 
   const myVote = (userId ? (post.votes[0]?.value ?? 0) : 0) as MyVote;
+
+  const commentAuthorIds = new Map(post.comments.map((c) => [c.id, c.authorId]));
 
   const formattedComments: DetailCommentItem[] = post.comments.map((c) => ({
     id: c.id,
@@ -159,16 +164,24 @@ async function PostDetail({ params }: { params: PageProps<"/board/[id]">["params
           <span className="text-sm font-semibold text-slate-700">
             이 글이 거래나 정비에 도움이 되셨나요?
           </span>
-          <OptimisticVoteButton
-            postId={post.id}
-            counts={{
-              upvotes: post.upvotes,
-              downvotes: post.downvotes,
-              netScore: post.netScore,
-              isPopular: post.isPopular,
-            }}
-            myVote={myVote}
-          />
+          <div className="flex flex-wrap items-center gap-2">
+            <ReportButton
+              targetType="POST"
+              targetId={post.id}
+              loggedIn={Boolean(userId)}
+              isOwn={userId === post.authorId}
+            />
+            <OptimisticVoteButton
+              postId={post.id}
+              counts={{
+                upvotes: post.upvotes,
+                downvotes: post.downvotes,
+                netScore: post.netScore,
+                isPopular: post.isPopular,
+              }}
+              myVote={myVote}
+            />
+          </div>
         </footer>
       </article>
 
@@ -205,6 +218,13 @@ async function PostDetail({ params }: { params: PageProps<"/board/[id]">["params
                 <p className="whitespace-pre-wrap break-words text-base leading-relaxed text-slate-900">
                   {c.content}
                 </p>
+                <ReportButton
+                  className="mt-1"
+                  targetType="COMMENT"
+                  targetId={c.id}
+                  loggedIn={Boolean(userId)}
+                  isOwn={userId === commentAuthorIds.get(c.id)}
+                />
               </li>
             ))}
           </ul>
