@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>팀 공식 유저 플로우 v1</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* 레이아웃: 한 줄 문서 — 위에 플로우 그림(가로 스크롤 상자), 아래에 IA 표 */
+:root{
+  --bg:#f5f7f8; --panel:#ffffff; --fg:#1b2429; --sub:#56636a; --line:#cfd8dd; --edge:#56646c;
+  --start:#1d5f8a; --start-bg:#e3eff7; --done:#1f6b4f; --done-bg:#e2f2ea; --warn:#8a5a10; --warn-bg:#f8eedb; --node:#ffffff;
+  --font:system-ui,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12181b; --panel:#1a2226; --fg:#e3eaee; --sub:#9aa8b0; --line:#34424a; --edge:#9fb0b9;
+  --start:#86c0e6; --start-bg:#16303f; --done:#86d1b0; --done-bg:#173226; --warn:#e8c27a; --warn-bg:#33280f; --node:#1f292e; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12181b; --panel:#1a2226; --fg:#e3eaee; --sub:#9aa8b0; --line:#34424a; --edge:#9fb0b9;
+  --start:#86c0e6; --start-bg:#16303f; --done:#86d1b0; --done-bg:#173226; --warn:#e8c27a; --warn-bg:#33280f; --node:#1f292e; color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 48px}
+.wrap{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+h1{font-size:1.45rem;margin:0;text-wrap:balance}
+h2{font-size:1.1rem;margin:8px 0 0}
+p,ul{margin:0} ul{padding-left:1.2em}
+.meta{color:var(--sub);font-size:.88rem}
+code{font-size:.85em}
+.box{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+svg{display:block;min-width:840px;width:100%;height:auto}
+svg text{font-family:var(--font);fill:var(--fg)}
+svg .t{font-size:15px;font-weight:700}
+svg .s{font-size:12px;fill:var(--sub)}
+svg .lab{font-size:12px;fill:var(--edge)}
+svg .node{fill:var(--node);stroke:var(--line);stroke-width:1.5}
+svg .startn{fill:var(--start-bg);stroke:var(--start);stroke-width:2}
+svg .donen{fill:var(--done-bg);stroke:var(--done);stroke-width:2}
+svg .warnn{fill:var(--warn-bg);stroke:var(--warn);stroke-width:1.5}
+svg .dia{fill:var(--panel);stroke:var(--edge);stroke-width:1.5}
+svg .tabs{fill:none;stroke:var(--line);stroke-width:1.2;stroke-dasharray:3 4}
+svg .e{fill:none;stroke:var(--edge);stroke-width:1.6}
+svg .eback{fill:none;stroke:var(--edge);stroke-width:1.4;stroke-dasharray:5 4}
+svg .pill-s{fill:var(--start)} svg .pill-d{fill:var(--done)}
+svg .pt{font-size:12px;font-weight:700;fill:var(--bg)}
+svg .arrow{fill:var(--edge)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;min-width:640px}
+th,td{border-bottom:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{font-size:.8rem;color:var(--sub);font-weight:500;background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td.no{font-weight:700;white-space:nowrap}
+.note{color:var(--sub);font-size:.88rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>팀 공식 유저 플로우 v1 · 요트·보트 입문자 플랫폼</h1>
+  <p class="meta">팀 올리브 유니버스 · 2026-11-30 · 기준: <code>spec/spec.md</code> v1 (본문 = <code>taehwan/specs/v2_1.md</code>) · 인터넷 없이 더블클릭으로 열림</p>
+</header>
+
+<h2>유저 플로우</h2>
+<div class="box">
+<svg viewBox="0 0 1000 590" role="img" aria-labelledby="ft">
+  <title id="ft">거래 가이드에서 시작해 매물 점검 또는 자유게시판으로 가고, 글쓰기는 검사에서 갈라져 게시판 맨 위 새 글로 끝나는 흐름</title>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" class="arrow"/>
+    </marker>
+  </defs>
+
+  <!-- 공통 상단 탭 -->
+  <rect x="20" y="10" width="960" height="30" rx="6" class="tabs"/>
+  <text x="500" y="30" text-anchor="middle" class="s">모든 화면 위: 시연 배너 + 탭 3개 (거래 가이드 · 매물 점검 · 자유게시판) — 언제든 ① ② ③으로 이동</text>
+
+  <!-- 시작 -->
+  <rect x="40" y="198" width="52" height="24" rx="12" class="pill-s"/>
+  <text x="66" y="215" text-anchor="middle" class="pt">시작</text>
+
+  <!-- ① 거래 가이드 -->
+  <rect x="40" y="228" width="200" height="70" rx="8" class="startn"/>
+  <text x="140" y="256" text-anchor="middle" class="t">① 거래 가이드</text>
+  <text x="140" y="277" text-anchor="middle" class="s">첫 화면 · 단계 카드 6개</text>
+  <text x="140" y="318" text-anchor="middle" class="s">5단계 = 법령 고지 3줄</text>
+
+  <!-- ② 매물 점검 -->
+  <rect x="320" y="70" width="230" height="70" rx="8" class="node"/>
+  <text x="435" y="98" text-anchor="middle" class="t">② 매물 점검</text>
+  <text x="435" y="119" text-anchor="middle" class="s">예시 매물 카드 3장</text>
+
+  <!-- ② 안: 등급 -->
+  <rect x="630" y="70" width="230" height="70" rx="8" class="donen"/>
+  <text x="745" y="98" text-anchor="middle" class="t">등급 A·B·C + 점검표</text>
+  <text x="745" y="119" text-anchor="middle" class="s">빈칸마다 물어볼 말</text>
+  <rect x="808" y="46" width="52" height="24" rx="12" class="pill-d"/>
+  <text x="834" y="63" text-anchor="middle" class="pt">완료</text>
+
+  <!-- ③ 자유게시판 -->
+  <rect x="320" y="400" width="200" height="70" rx="8" class="node"/>
+  <text x="420" y="428" text-anchor="middle" class="t">③ 자유게시판</text>
+  <text x="420" y="449" text-anchor="middle" class="s">예시 글 5개 · 펼쳐 읽기</text>
+
+  <!-- ④ 글쓰기 -->
+  <rect x="570" y="400" width="170" height="70" rx="8" class="node"/>
+  <text x="655" y="428" text-anchor="middle" class="t">④ 글쓰기</text>
+  <text x="655" y="449" text-anchor="middle" class="s">제목 · 본문</text>
+
+  <!-- 분기 -->
+  <polygon points="860,380 940,435 860,490 780,435" class="dia"/>
+  <text x="860" y="424" text-anchor="middle" class="s">비어 있지 않고</text>
+  <text x="860" y="441" text-anchor="middle" class="s">요트·보트 낱말</text>
+  <text x="860" y="458" text-anchor="middle" class="s">이 있나?</text>
+
+  <!-- 완료: 새 글 -->
+  <rect x="780" y="250" width="160" height="64" rx="8" class="donen"/>
+  <text x="860" y="277" text-anchor="middle" class="t" style="font-size:14px">③ 맨 위에 새 글</text>
+  <text x="860" y="297" text-anchor="middle" class="s">"시연 이용자" · 예시 배지 없음</text>
+  <rect x="888" y="226" width="52" height="24" rx="12" class="pill-d"/>
+  <text x="914" y="243" text-anchor="middle" class="pt">완료</text>
+
+  <!-- 막힘 -->
+  <rect x="780" y="520" width="160" height="56" rx="8" class="warnn"/>
+  <text x="860" y="544" text-anchor="middle" class="t" style="font-size:13px">④에 안내 문구</text>
+  <text x="860" y="563" text-anchor="middle" class="s">등록되지 않음</text>
+
+  <!-- 화살표 -->
+  <path d="M140,228 L140,105 L318,105" class="e" marker-end="url(#ah)"/>
+  <text x="150" y="96" class="lab">탭 또는 1단계 버튼 · 1클릭</text>
+  <path d="M550,105 L628,105" class="e" marker-end="url(#ah)"/>
+  <text x="556" y="96" class="lab">카드 · 2클릭</text>
+  <path d="M140,330 L140,435 L318,435" class="e" marker-end="url(#ah)"/>
+  <text x="150" y="426" class="lab">게시판 탭 · 1클릭</text>
+  <path d="M520,435 L568,435" class="e" marker-end="url(#ah)"/>
+  <text x="522" y="426" class="lab">글쓰기</text>
+  <path d="M740,435 L778,435" class="e" marker-end="url(#ah)"/>
+  <text x="742" y="426" class="lab">등록</text>
+  <path d="M860,380 L860,316" class="e" marker-end="url(#ah)"/>
+  <text x="868" y="356" class="lab">있음</text>
+  <path d="M860,490 L860,518" class="e" marker-end="url(#ah)"/>
+  <text x="868" y="508" class="lab">없음</text>
+  <path d="M780,548 L655,548 L655,472" class="eback" marker-end="url(#ah)"/>
+  <text x="665" y="540" class="lab">고쳐 쓰기</text>
+  <path d="M570,460 L545,460 L545,490 L420,490 L420,472" class="eback" marker-end="url(#ah)"/>
+  <text x="430" y="506" class="lab">목록으로</text>
+</svg>
+</div>
+<ul class="note">
+  <li>실선 = 앞으로 가기, 점선 = 돌아가기. 모든 화면에 다음 행동 버튼(탭 · 목록으로 · 고쳐 쓰기)이 있어 막다른 화면이 없다.</li>
+  <li>매물 등급 보기: 탭(1) → 카드(2). 글 올리기: 게시판 탭(1) → 글쓰기(2) → 등록(3). 둘 다 3클릭 안.</li>
+  <li>분기 하나에 검사 두 가지를 묶었다: 공백 검사 → 주제 검사 (<code>spec/spec.md</code>:167-168). 어느 쪽에 걸려도 ④에 머물고 안내 문구가 뜬다.</li>
+  <li>새로고침 전까지 탭을 오가도 점검표 ㄴ 체크와 새 글은 남는다 (<code>spec/spec.md</code>:84).</li>
+</ul>
+
+<h2>화면 목록 (IA)</h2>
+<div class="box">
+<table>
+  <thead><tr><th>화면 번호</th><th>화면 이름</th><th>이 화면에서 고객이 하는 일 1가지</th><th>다음 이동 화면</th></tr></thead>
+  <tbody>
+    <tr><td class="no">①</td><td>거래 가이드 (첫 화면)</td><td>거래 단계 카드를 펼쳐 할 일과 법령을 읽는다</td><td>1단계 버튼 · 탭 → ② / 탭 → ③</td></tr>
+    <tr><td class="no">②</td><td>매물 점검</td><td>예시 매물을 골라 점검표와 정보 채움 등급을 확인한다</td><td>탭 → ① ③</td></tr>
+    <tr><td class="no">③</td><td>자유게시판</td><td>요트·보트 관련 글을 펼쳐 읽는다</td><td>[글쓰기] → ④ / 탭 → ① ②</td></tr>
+    <tr><td class="no">④</td><td>글쓰기 (전환 화면)</td><td>글을 쓰고 등록한다</td><td>통과 → ③ 맨 위 / 차단·미입력 → ④ 그대로(안내 문구) / [목록으로] → ③</td></tr>
+  </tbody>
+</table>
+</div>
+<ul class="note">
+  <li>근거: <code>spec/spec.md</code>:78-81 (화면 4장 표, 글자 그대로).</li>
+  <li>넣지 않은 화면: 로그인 · 마이페이지 · 결제 · 매물 올리기 · 관리자 · 광고 (<code>spec/spec.md</code> Not 1~8).</li>
+</ul>
+</div>
+</body>
+</html>
