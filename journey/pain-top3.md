@@ -75,3 +75,8 @@
 | 4단계 값 정하기 | 글 1건, 그것도 가짜 매물 글이 단어 때문에 들어옴 | 판매자 인터뷰 질문 1, 국내 실거래 자료 (`research/2026-11-24-요트-중고-시세-마린딜러-가격.md`에서도 못 찾음) |
 | 국내 사례 | E · D 근거가 모두 해외 글 | 해양경찰청 정보공개 청구, 판결 검색 (사기 노트 2절) |
 | Top 3 A의 셋째 인용 | 같은 뜻의 글이 1개 문구뿐 | 다른 중고거래 사이트 약관 |
+
+## 2026-11-26 보강
+
+- 위 Top 3 · D의 연번 6 인용을 FBI IC3 원문(https://www.ic3.gov/PSA/2018/PSA180117)과 맞춰 봤다. 원문은 "the criminal **then** immediately sends an email to the buyer with a fraudulent toll-free number that impersonates the third party." 로, 위 인용에는 `then`이 빠져 있다. 원래 문장은 지우지 않았다. 이 보강 이후 인용은 `ax/jtbd.md`의 글자를 쓴다.
+- 같은 날 연번 8(Boat History Report)과 연번 2(디스커버마린)의 인용은 원문과 글자 그대로 맞았다.

@@ -136,8 +136,8 @@ async function BoardContent({ searchParams }: { searchParams: Promise<Record<str
     <>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold text-navy sm:text-2xl">거래 경험 · 질문 게시판</h1>
-          <p className="mt-1 text-base text-slate-700">
+          <h1 className="text-2xl font-black tracking-tight text-navy sm:text-3xl">거래 경험 · 질문 게시판</h1>
+          <p className="mt-1 text-base text-slate-600">
             중고 요트·보트 거래 경험과 정비 질문을 거래 단계별로 편하게 나눠 보세요.
           </p>
         </div>

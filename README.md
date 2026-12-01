@@ -1,27 +1,24 @@
-# llm-academy
+# 마린딜러 · 커뮤니티 작업 폴더
 
-CJ 올리브네트웍스 AX 부트캠프 학습·프로젝트 저장소입니다. (2026-11-25 기준)
+2026-11-30 정리 기준. [여기부터 읽기](여기부터-읽기.md)에서 지금 작업과 지난 자료를 한글로 찾아볼 수 있습니다.
 
-## 현재 메인 프로젝트: 마린딜러 (`marine-dealer/`)
+## 지금 쓰는 프로젝트
 
-부산 요트·선박 역경매 · 안전거래(에스크로) · 사기 탐지 플랫폼 프로토타입입니다.
+| 폴더 | 무엇을 볼까 | 먼저 열 파일 |
+|---|---|---|
+| [마린딜러 커뮤니티](community-board/) | 현재 작업 중인 커뮤니티·매물 웹앱 | [앱 안내](community-board/README.md), [작업 규칙](community-board/AGENTS.md) |
+| [마린딜러 시제품](marine-dealer/) | 기존 단일 HTML 시제품·운영 기준 | [프로젝트 인계서](marine-dealer/HANDOFF.md), [시제품](marine-dealer/index.html) |
+| [고객 불편과 여정](journey/) | 고객 여정·불편 근거 | [불편 Top 3](journey/pain-top3.md) |
+| [사업 캔버스](bm/) | 사업 모델·가치 제안 초안 | [캔버스 v2](bm/canvas.html), [가치 제안](bm/value-proposition.md) |
+| [개인 설계서](taehwan/spec/) | 전후 시나리오 | [시나리오](taehwan/spec/scenario.md) |
+| [AI 기획](ax/) | AI 역할·아이디어·위험 점검 | [고객 과제와 AI 역할](ax/jtbd.md) |
+| [거래 단계 지도](valuechain/) | 거래 흐름·병목·기회 | [전체 지도](valuechain/map.md) |
+| [조사 노트](research/) | 현재 주제 조사와 수업 자료 | [주제별 안내](research/README.md) |
 
-- [marine-dealer/HANDOFF.md](marine-dealer/HANDOFF.md) — 프로젝트 인계서 (구조 · 규칙 · 기술 메모)
-- [marine-dealer/launch-readiness.md](marine-dealer/launch-readiness.md) — 출시 기준 점검표 · 변경 이력
-- [marine-dealer/DESIGN-RULES.md](marine-dealer/DESIGN-RULES.md) — UI/UX 디자인 규칙
-- [marine-dealer/operations-standard.md](marine-dealer/operations-standard.md) — 검수 41항목 · 에스크로 약관 · 사기 대응 기준서
-- [marine-dealer/index.html](marine-dealer/index.html) — 단일 HTML 웹앱 본체
-- [marine-dealer/supabase/](marine-dealer/supabase/) — DB 스키마(`schema.sql`, `002`~`005`) 및 Edge Function
+코드가 참조하는 `src/`, `prisma/`, `community-board/` 내부 경로는 영문 이름을 유지했습니다. 이름을 바꾸면 import·설정·실행 명령이 깨질 수 있습니다.
 
----
+## 정리 상태
 
-## 현재 사용 중인 폴더
+지난 주제의 보관 폴더, 조사 노트, 예시 데이터, 실습 프롬프트와 별도 시제품은 요청에 따라 삭제했습니다. 현재 프로젝트의 `inputs/marine_voc.csv`와 `prompts/13-marine-launch-90.md`는 남겼습니다.
 
-| 폴더 / 파일 | 내용 |
-|---|---|
-| `marine-dealer/` | 마린딜러 앱, DB SQL, 테스트 도구, 에셋 |
-| `research/` | 마린딜러(11/24~25) 및 참고 리서치 노트 |
-| `inputs/` | `marine_voc.csv` 및 수집 데이터 |
-| `prompts/` | `13-marine-launch-90.md` 등 작업 프롬프트 |
-| `CLAUDE.md`, `LOCAL.md`, `README.md` | 작업 규칙 및 저장소 안내 |
-| `old/`, `archive/` | 이전 기획(광안리·웰니스·로스트패스·가치사슬 등) 보관 |
+[폴더 길잡이](여기부터-읽기.md)에 현재 파일의 한글 이름을 적었습니다. 작업 중인 앱 코드·DB·설정·숨김 도구 폴더는 유지했습니다. `bm/`와 `taehwan/spec/`는 개인 초안이며 팀 확정안이 아닙니다.

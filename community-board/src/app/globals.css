@@ -10,9 +10,10 @@
     url("/fonts/PretendardVariable-subset.woff2") format("woff2");
 }
 
+/* 2026-11-30 디자인 전면 개편: 참고 영상(애플 한국 스토어)의 둥글고 부드러운 모양. 기준은 DESIGN-RULES.md 맨 아래 새 절 */
 :root {
-  --background: #f8f9fa;
-  --foreground: #0b192c;
+  --background: #f5f5f7;
+  --foreground: #1d1d1f;
   --border: #e2e8f0;
 }
 
@@ -20,6 +21,16 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-navy: #0b192c;
+  --color-brand: #0d4f5c; /* 큰 제목·강조 글자 */
+  --color-brand-soft: #e3eef0;
+  --color-ink: #1d1d1f;
+  --color-muted: #6e6e73;
+  --color-pastel-sky: #c9e1f1; /* 카드 바탕 4색 */
+  --color-pastel-foam: #cfeadf;
+  --color-pastel-sand: #f5e8c6;
+  --color-pastel-coral: #f4d6cf;
+  --radius-card: 1.5rem; /* 큰 카드 모서리 24px */
+  --shadow-soft: 0 2px 4px rgb(0 0 0 / 0.04), 0 8px 24px rgb(0 0 0 / 0.06);
   --font-sans: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR",
     system-ui, sans-serif;
 }
@@ -29,6 +40,26 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans);
   letter-spacing: -0.02em;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background: #b9dce3;
+  color: #1d1d1f;
+}
+
+:focus-visible {
+  outline: 3px solid #0d4f5c;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 /* 모든 칸의 기본 테두리는 1px #E2E8F0 */
