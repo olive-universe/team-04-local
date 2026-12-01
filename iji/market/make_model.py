@@ -135,6 +135,8 @@ lines = [
      lambda c: f"={ref(8,c)}"),
     (11, "월 순손익", "원/월", "공헌이익 − 고객획득비 − 고정비",
      lambda c: f"={c}6-{c}9-{c}10"),
+    (15, "흑자 / 적자", "판정", "월 순손익이 0 이상이면 흑자, 0보다 작으면 적자. 입력이 비면 '입력 필요'",
+     lambda c: f'=IF(COUNT({IN}!{c}2:{c}8)<7,{NEED},IF({c}11>=0,"흑자","적자"))'),
     (12, "손익분기점(BEP) 월 신규 이용자", "명/월",
      "고정비 ÷ (1명당 공헌이익 − CAC). 입력이 비면 '입력 필요', 1명당 남는 돈이 0 이하면 '손익분기 없음'",
      lambda c: (f"=IF(COUNT({IN}!{c}2:{c}8)<7,{NEED},"
@@ -147,9 +149,9 @@ lines = [
 ]
 for r, name, unit, why, fx in lines:
     row(s2, r, name, [fx(c) for c in SC], unit, calc, why,
-        bold=r in (4, 11, 12))
-note(s2, 16, "모든 숫자 칸은 시트 '입력_가정'을 참조하는 수식이다. 값을 직접 쓰지 말 것.")
-note(s2, 17, "단순화: 매달 이용자를 그달 신규로 본다(재방문 이용자 누적은 넣지 않음). 감가상각·세금은 넣지 않는다.")
+        bold=r in (4, 11, 12, 15))
+note(s2, 17, "모든 숫자 칸은 시트 '입력_가정'을 참조하는 수식이다. 값을 직접 쓰지 말 것.")
+note(s2, 18, "단순화: 매달 이용자를 그달 신규로 본다(재방문 이용자 누적은 넣지 않음). 감가상각·세금은 넣지 않는다.")
 
 # ── 시트 3 · 시장규모_SOM ─────────────────────────────────────────
 s3 = wb.create_sheet("시장규모_SOM")
@@ -202,7 +204,7 @@ for ws in wb2.worksheets:
                     div_no_guard.append(f"{ws.title}!{c.coordinate}")
 # 계산 행에 숫자를 직접 쓴 칸이 있는지 (시트 2 전부, 시트 3의 6~12행)
 literal = []
-for ws, rows in ((wb2["단위경제성_손익"], range(2, 15)), (wb2["시장규모_SOM"], range(6, 13))):
+for ws, rows in ((wb2["단위경제성_손익"], range(2, 16)), (wb2["시장규모_SOM"], range(6, 13))):
     for r in rows:
         for col in SC:
             v = ws[f"{col}{r}"].value
