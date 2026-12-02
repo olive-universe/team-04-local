@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>요트·보트 조종면허 길 찾기 · 부산 (v0)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="demo-bar">시연용 프로토타입 · 저장되지 않아요</div>
+
+  <header class="hero">
+    <p class="eyebrow">부산 · 요트·보트 조종면허</p>
+    <h1>시험을 볼까, 교육으로 면제받을까?</h1>
+    <p class="lead">두 길의 돈과 시간을 먼저 보고, 부산에서 연락해 볼 곳을 골라 보세요.</p>
+  </header>
+
+  <main>
+    <section class="paths" aria-label="두 길 비교">
+      <article class="path-card" id="path-exam">
+        <p class="path-tag">길 1</p>
+        <h2>시험으로 따는 길</h2>
+        <dl class="facts">
+          <div><dt>비용</dt><dd><strong>89,000원</strong> <span class="sub">연습비는 따로예요</span></dd></div>
+          <div><dt>부산 시험장</dt>
+            <dd>
+              <ul class="sites">
+                <li><span class="chip">필기 PC</span> 부산(영도) · 부산(해운대)</li>
+                <li><span class="chip">실기</span> 부산(수영) 1·2급</li>
+                <li><span class="chip">실기</span> 부산요트(영도) 요트</li>
+              </ul>
+            </dd>
+          </div>
+        </dl>
+      </article>
+
+      <article class="path-card" id="path-edu">
+        <p class="path-tag">길 2</p>
+        <h2>면제교육으로 따는 길</h2>
+        <dl class="facts">
+          <div><dt>시간</dt><dd><strong>2급 36시간</strong> · <strong>요트 40시간</strong></dd></div>
+          <div><dt>면허</dt><dd>2급·요트만 · 시험 없이 면허</dd></div>
+          <div><dt>비용</dt><dd>기관마다 달라요 <span class="sub">아래 카드에서 기준 연도와 함께 보세요</span></dd></div>
+        </dl>
+        <button type="button" class="btn" id="go-orgs">부산 교육기관 보기</button>
+      </article>
+    </section>
+
+    <section class="orgs" id="orgs" aria-labelledby="orgs-title" tabindex="-1">
+      <h2 id="orgs-title">부산 면제교육기관 5곳</h2>
+      <p class="note">가격은 적힌 <strong>기준 연도</strong>의 값이에요. 지금 가격은 기관에 꼭 확인해 주세요.</p>
+      <div class="org-list" id="org-list"></div>
+    </section>
+
+    <p class="footer-note">이 화면은 기관을 골라 주거나 보증하지 않아요. 예약과 문의는 각 기관 누리집에서 직접 해 주세요.</p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
