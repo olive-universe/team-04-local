@@ -1,7 +1,8 @@
 # 웹페이지 콘텐츠 가이드 · 카테고리 7개, 무엇을 어떻게 보여 줄까
 
 - 올리브 유니버스 · 부산 조종면허 길 찾기 · 작성 2026-12-02 · 정리: 김이지 (Claude 초안)
-- 바탕 자료 (팀 저장소 team-04-local): `iji/research/2026-12-02-면허기관-이지-유진-혜선-종합.md` · `iji/research/2026-12-02-면허기관-이지-조사.md` · `iji/research/2026-12-02-기관-문의-목록.md` · `iji/mvp/assets/sample.json`
+- 바탕 자료 (팀 저장소 team-04-local): [면허기관 조사 종합](https://github.com/olive-universe/team-04-local/blob/main/iji/research/2026-12-02-면허기관-이지-유진-혜선-종합.md) · [면허기관 이지 조사](https://github.com/olive-universe/team-04-local/blob/main/iji/research/2026-12-02-면허기관-이지-조사.md) · [기관 문의 목록](https://github.com/olive-universe/team-04-local/blob/main/iji/research/2026-12-02-기관-문의-목록.md) · [sample.json](https://github.com/olive-universe/team-04-local/blob/main/iji/mvp/assets/sample.json)
+- 카테고리마다 '데이터:' 줄의 `[S#]` · `[T#]`는 맨 끝 '출처 목록'의 링크다.
 
 손님이 **시험 길과 면제교육 길을 비교하고, 부산에서 연락할 곳 1곳을 고르게** 하는 것이 목표다. 카테고리마다 규칙 · 화면 예시 · 데이터 출처를 정리했다. 모든 숫자는 조사 노트에 원문으로 확인된 값이고, 모르는 값은 "확인 중"으로 둔다.
 
@@ -38,7 +39,7 @@
 | 시간 | 시험 날짜에 따라 | **2급 36시간 · 요트 40시간** (5일) |
 | 면허 | 1급 · 2급 · 요트 | 2급 · 요트만 |
 
-데이터: 종합 1-2절(시험 수수료), 1-4절(법정 교육시간, 시행규칙 별표 3) · MVP `iji/mvp/index.html`
+데이터: 시험 수수료 [S2]~[S5] · 법정 교육시간 [S7] · 면제는 2급·요트만 [S9] · 종합 1-2 · 1-4절 [T8]
 
 ---
 
@@ -74,7 +75,7 @@
 | 실기 | 부산(수영) | 수영구 민락수변로 239번길 18 | O | O | X |
 | 실기 | 부산요트(영도) | 영도구 태종로 727 | X | X | O |
 
-데이터: 종합 1-2 · 1-3절, 이지 조사 B(시험장 주소 · 필기 수수료) · `iji/research/data/2026-12-02-시험장-주소-전국.csv`
+데이터: 수수료 [S2]~[S5] · 4,800원 개정 [S8] · 합격 기준 [S2] [S3] · 시험장 [S1] [S6] · [시험장 주소 CSV](https://github.com/olive-universe/team-04-local/blob/main/iji/research/data/2026-12-02-시험장-주소-전국.csv) · 이지 조사 B [T7]
 
 ---
 
@@ -120,7 +121,7 @@
 | 부산(영도) | 국립한국해양대학교 평생교육원 | 2급 | 2025년엔 무료 · 2026년 비용은 확인 중 | 90 |
 | 부산요트(영도) | 같은 곳 | 요트 | 2021년엔 무료 · 2026년 비용은 확인 중 | (위와 합계) |
 
-데이터: 종합 4절, 이지 조사 A · `iji/mvp/assets/sample.json` (카드 값 그대로) · 2024 수료: 해경 「수상레저 면제 교육자 현황_20241231」
+데이터: 수영 가격 · 일정 [S16] [S23] · 2021 답변 [S18] · 기장 [S29] [S30] · 해양대 [S25]~[S28] · 2024 수료 [S29] · 카드 값 [sample.json](https://github.com/olive-universe/team-04-local/blob/main/iji/mvp/assets/sample.json) · 종합 4절 [T8]
 
 ---
 
@@ -144,7 +145,7 @@
 | 이렇게 | 2026년부터 2급 국비 과정은 연 10회로 줄었어요 (기관 공지 2025-12-02). |
 | 이렇게 | 해양대 과정은 2025년엔 무료였어요. 2026년 교육비는 확인 중이에요. |
 
-데이터: 종합 3절, 이지 조사 A 2 · 6 · 7절 (고용24 '본인부담액보기' 원문 포함)
+데이터: 국비 지원금액 · 대상 [S17] · 본인부담액 [S16] · 국비 축소 [S21] · 해양대 무료 [S27] [S28] · 종합 3절 [T8]
 
 ---
 
@@ -163,7 +164,7 @@
 - 2급 36시간 · 요트 40시간은 법으로 정해진 시간이에요.
 - 부산(수영) 환불: 시작 5일 전 100% · 3일 전 80% · 3일 이내 불가 (기관 공지 2021-12-10)
 
-데이터: 종합 1-4절 (해양경찰청고시 제2023-9호, 시행규칙 별표 3) · 이지 조사 A 3절(환불)
+데이터: 관리지침 [S10] · 법정 교육시간 [S7] · 환불 규정 (부산조종면허시험장 공지 2021-12-10) [S37]
 
 ---
 
@@ -182,7 +183,7 @@
 - **부산(기장)** 교육비와 다음 일정은 어떻게 되나요? 평일반 · 주말반이 있나요?
 - **해양대** 2027년에도 열리나요? 일반인도 신청할 수 있나요?
 
-데이터: `iji/research/2026-12-02-기관-문의-목록.md` · `sample.json`의 ask 칸
+데이터: [기관 문의 목록](https://github.com/olive-universe/team-04-local/blob/main/iji/research/2026-12-02-기관-문의-목록.md) · [sample.json](https://github.com/olive-universe/team-04-local/blob/main/iji/mvp/assets/sample.json)의 ask 칸 · 해경 교육기관 목록 [S1]
 
 ---
 
@@ -214,3 +215,64 @@
 | **바로 쓴다** | 시험 수수료 89,000원 · 합격 기준 · 부산 시험장 4곳 주소 · 법정 교육시간 · 수영 2급 860,000원 / 요트 890,000원 · 국비 지원금액과 대상 · 2024 수료 인원 · 해양대 2025 무료 |
 | **"확인 중"으로 둔다** | 기장 교육비 · 일정 · 해양대 2026 교육비 · 수영 교육장 국비 아닌 수강가 → 기관 문의 목록으로 확인 |
 | **이번 화면에서 뺀다** | 수도권 · 중부 기관 (MVP는 부산만) · 면허 딴 뒤 연습 과정 (부산엔 없음) · 거래 · 매물 정보 |
+
+---
+
+## 출처 목록
+
+번호는 종합본과 같다 (S37 · T8은 이 가이드에서 더함).
+
+### 공식 · 법령 (해양경찰청 · 국가법령정보센터 · 관보)
+- [S1] 해양경찰청 수상레저종합정보 「전국 면허시험장 안내」(필기 · 실기 · 면제교육기관 탭): https://boat.kcg.go.kr/home/custCnter/ntcInfo/infoView4.do
+- [S2] 같은 곳 「필기시험」: https://boat.kcg.go.kr/home/lcnsExpr/lcnsExprGdnc/infoView10.do
+- [S3] 같은 곳 「실기시험」: https://boat.kcg.go.kr/home/lcnsExpr/lcnsExprGdnc/infoView11.do · 요트 https://boat.kcg.go.kr/home/lcnsExpr/lcnsExprGdnc/infoView12.do
+- [S4] 같은 곳 「안전교육」: https://boat.kcg.go.kr/home/lcnsExpr/lcnsExprGdnc/infoView15.do
+- [S5] 같은 곳 「면허증 발급」: https://boat.kcg.go.kr/home/lcnsExpr/lcnsExprGdnc/infoView14.do
+- [S6] 같은 곳 「시험장별 응시가능 시험」: https://boat.kcg.go.kr/home/lcnsExpr/lcnsExprGdnc/infoView16.do (PC) · infoView17.do (종이) · infoView18.do (실기)
+- [S7] 「수상레저안전법 시행규칙」 [별표 3] 면제교육 교육내용·시간: https://www.law.go.kr/법령/수상레저안전법시행규칙
+- [S8] 같은 시행규칙 제정·개정문 (해양수산부령 제393호, 2020-02-28 시행 · 수수료 인상): https://law.go.kr/LSW/lsRvsDocListP.do?chrClsCd=010102&lsId=007562
+- [S9] 「수상레저안전법 시행령」 제11조 (현행 2025-12-21 시행, 대통령령 제35916호): https://www.law.go.kr/법령/수상레저안전법시행령
+- [S10] 「면허시험 면제교육기관 관리지침」 (해양경찰청고시 제2023-9호): https://www.law.go.kr/행정규칙/면허시험면제교육기관관리지침
+- [S11] 대한민국 전자관보 기본검색 "면제교육기관 지정" (2026-12-02): https://gwanbo.go.kr
+- [S29] 해양경찰청_수상레저 면제 교육자 현황_20241231 (공공데이터포털): https://www.data.go.kr/data/15053873/fileData.do
+- [S31] 인터넷 보관본 (해경 면제교육기관 목록): http://web.archive.org/web/20240811144033/https://boat.kcg.go.kr/home/custCnter/ntcInfo/infoView4.do · http://web.archive.org/web/20250118032744/https://boat.kcg.go.kr/home/custCnter/ntcInfo/infoView4.do
+
+### 고용24
+- [S16] 고용24 훈련 통합검색 (훈련기관명 "수상레저안전연합회", 2026-12-02 검색): https://www.work24.go.kr/hr/a/a/1100/trnnCrsInf.do
+
+### 기관 누리집 · 공지
+- [S12] 한국수상레저안전연합회 「면허시험 안내」: https://www.kwlsf.or.kr/page/sub2_4
+- [S13] 같은 곳 「필기시험장 안내」: https://www.kwlsf.or.kr/myboard/sub2_6a
+- [S14] 같은 곳 「조종면허시험 면제교육」: https://www.kwlsf.or.kr/page/sub3_1a
+- [S15] 같은 곳 「전국 면제교육장」: https://www.kwlsf.or.kr/myboard/sub2_6d
+- [S17] 부산조종면허시험장 「국민내일배움카드」: http://www.jojong.net/page/sub09
+- [S18] 같은 곳 질문과답변 "2종 면제시험 가격문의" (2021-01-21): http://www.jojong.net/bbs/qna/3634
+- [S19] 같은 곳 질문과답변 "보트2급 무시험 비용" (2020-09-09): http://www.jojong.net/bbs/qna/3505
+- [S20] 같은 곳 질문과답변 "조종면허 2급 면제 그리고 비용" (2020-09-09) · 게시판: http://www.jojong.net/bbs/qna/3508 · http://www.jojong.net/bbs/qna
+- [S21] 같은 곳 공지 "2026년, 고용노동부 국비지원 대폭 축소" (2025-12-02): http://www.jojong.net/bbs_shop/read.htm?board_code=sub05&idx=12251
+- [S22] 같은 곳 공지 "2026년도 제대군인 지원교육 안내" (2026-01-25): http://www.jojong.net/bbs_shop/read.htm?board_code=notice&idx=12605
+- [S23] 같은 곳 일정 공지 "일반조종 2급 -2026년 12월(평일)" · "세일링요트 2027년 2월(평일)": http://www.jojong.net/bbs_shop/read.htm?board_code=sub05&idx=79735 · http://www.jojong.net/bbs_shop/read.htm?board_code=sub05&idx=79894
+- [S24] 같은 곳 「필기시험 · 실기시험 · 수상안전교육」: http://www.jojong.net/page/sub03 · http://www.jojong.net/page/sub0301 · http://www.jojong.net/page/sub0303
+- [S25] 국립한국해양대학교 평생교육원 공지 "2026년 국립대 육성사업 동력수상레저기구 일반조종면허 면제교육" (2026-11-02): https://www.kmou.ac.kr/edu/na/ntt/selectNttInfo.do?nttSn=10380741&mi=426
+- [S26] 같은 곳 "2026년 국립대 육성사업 동력수상레저기구 요트조종 면허 면제교육 안내" (2026-09-15): https://www.kmou.ac.kr/edu/na/ntt/selectNttInfo.do?nttSn=10379241&mi=426
+- [S27] 같은 곳 "2025년 동력수상레저기구 일반조종면허 면제교육 수강생 모집" (2025-10-17, 첨부 홍보 PDF): https://www.kmou.ac.kr/edu/na/ntt/selectNttInfo.do?nttSn=10366008
+- [S28] 같은 곳 "2021년 국립대학 육성사업 요트조종면허 면제교육 교육생 모집": https://www.kmou.ac.kr/edu/na/ntt/selectNttInfo.do?nttSn=10303428
+- [S37] 부산조종면허시험장 공지 "교육비 환불규정 안내" (2021-12-10): http://www.jojong.net/bbs_shop/read.htm?board_code=notice&idx=4256
+- [S30] 카카오맵 장소 "부산기장일반면제교육장" (부산 기장군 기장읍 동암해안길 55-1, 2026-12-02 검색): https://map.kakao.com/?q=부산기장일반면제교육장
+
+### 유진 조사에서 옮긴 출처
+- [S32] 서래나루 반포면제교육원 교육 안내: https://seoulwatertaxi.com/page/course/info.php
+- [S33] 경기 김포 요트 면제교육 (ara-edu): https://www.ara-edu.net/index.php/pro/yacht
+- [S34] 경기바다 안산 요트 조종면허 취득교육: https://www.ggbada.co.kr/home/kor/enjoy/academy/edit.do?menuPos=19&act=modify&idx=30
+- [S35] 머니투데이 2026-07-14 (시흥시 해양레저아카데미): https://www.mt.co.kr/policy/2026/07/14/2026071414160430268
+- [S36] 한국해양레저산업협회(KMIA) 해양레저 실전 역량강화 심화과정: https://koreamia.or.kr/marine-course/
+
+### 팀 파일 (GitHub team-04-local)
+- [T1] 혜선 · 맨 위 면허기관 README: https://github.com/olive-universe/team-04-local/blob/main/면허기관/README.md
+- [T2] 혜선 · 면제교육기관 전국 CSV: https://github.com/olive-universe/team-04-local/blob/main/면허기관/면제교육기관-전국.csv
+- [T3] 혜선 · 시험장 응시가능 시험 전국 CSV: https://github.com/olive-universe/team-04-local/blob/main/hyeseon/research/면허기관-넘김/시험장-응시가능시험-전국.csv
+- [T4] 혜선 · 조사 계획: https://github.com/olive-universe/team-04-local/blob/main/hyeseon/research/2026-12-01-면허기관-비교-조사계획.md
+- [T5] 유진 · 수도권·중부 면제교육기관 노트: https://github.com/olive-universe/team-04-local/blob/main/yujin/research/2026-12-01-exempt-training-central.md
+- [T6] 유진 · 면허 딴 뒤 연습 과정 노트: https://github.com/olive-universe/team-04-local/blob/main/yujin/research/2026-12-01-post-license-practice.md
+- [T7] 이지 · 면허기관 조사 (근거 원문 전체): https://github.com/olive-universe/team-04-local/blob/main/iji/research/2026-12-02-면허기관-이지-조사.md
+- [T8] 면허기관 조사 종합: https://github.com/olive-universe/team-04-local/blob/main/iji/research/2026-12-02-면허기관-이지-유진-혜선-종합.md
