@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>문의하기 — 하버로그</title>
+<meta name="description" content="구매, 파트너 제휴, 개인정보 요청까지. 하버로그에 문의해 주세요.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--ink:#1D1D1F;--mute:#6E6E73;--gray:#F5F5F7;--blue:#0071E3;--blue-h:#0077ED;--line:rgba(0,0,0,.08);--ease:cubic-bezier(0.16,1,0.3,1);
+  --font:"Pretendard Variable","Pretendard","SF Pro Text","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);color:var(--ink);background:var(--gray);line-height:1.6;letter-spacing:-.011em;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word;min-height:100vh}
+a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:8px}
+.bar{position:sticky;top:0;z-index:10;height:48px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+.bar div{max-width:760px;margin:0 auto;height:100%;padding:0 24px;display:flex;align-items:center;justify-content:space-between}
+.bar a{text-decoration:none;font-size:16px;font-weight:700;letter-spacing:-.035em}
+.bar a.back{font-size:13px;font-weight:500;color:var(--mute);letter-spacing:-.01em}
+.bar a.back:hover{color:var(--ink)}
+main{max-width:640px;margin:0 auto;padding:64px 24px 120px}
+h1{font-size:clamp(32px,5vw,44px);line-height:1.15;font-weight:800;letter-spacing:-.035em}
+.lede{margin-top:12px;font-size:17px;color:var(--mute);line-height:1.6}
+.card{margin-top:40px;background:#fff;border-radius:28px;padding:36px;border:1px solid rgba(0,0,0,.04)}
+fieldset{border:0;margin-bottom:28px}
+legend,label.l{display:block;font-size:14px;font-weight:600;margin-bottom:10px}
+legend small,label.l small{font-weight:400;color:var(--mute);margin-left:6px}
+.cats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.opt{position:relative;cursor:pointer}
+.opt input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.opt span{display:flex;flex-direction:column;justify-content:center;min-height:64px;padding:10px 16px;border-radius:16px;border:1px solid rgba(0,0,0,.12);font-size:15px;font-weight:600;transition:all .4s var(--ease)}
+.opt span small{font-size:12px;font-weight:400;color:var(--mute);margin-top:2px}
+.opt:hover span{border-color:rgba(0,0,0,.3)}
+.opt input:checked + span{background:var(--ink);border-color:var(--ink);color:#fff}
+.opt input:checked + span small{color:#A1A1A6}
+.opt input:focus-visible + span{outline:2px solid var(--blue);outline-offset:3px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--gray);border-radius:12px;padding:3px;margin-bottom:12px}
+.seg .opt span{min-height:36px;padding:0;align-items:center;border:0;border-radius:9px;font-size:14px;color:var(--mute)}
+.seg .opt input:checked + span{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.field{width:100%;border-radius:14px;border:1px solid rgba(0,0,0,.14);background:#fff;padding:0 16px;font-size:16px;transition:border-color .3s,box-shadow .3s}
+input.field{height:52px}
+textarea.field{padding:14px 16px;min-height:160px;resize:vertical;line-height:1.6}
+.field:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(0,113,227,.15)}
+.field::placeholder{color:#A1A1A6}
+.row{margin-bottom:28px}
+.count{margin-top:6px;text-align:right;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.note{margin:-12px 0 28px;padding:14px 16px;border-radius:14px;background:var(--gray);font-size:13.5px;line-height:1.6;color:var(--mute);display:none}
+.note.on{display:block}
+.consent{position:relative;display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.55;color:var(--mute);cursor:pointer;margin-bottom:20px}
+.consent input{position:absolute;opacity:0;width:20px;height:20px;margin:0;cursor:pointer}
+.consent .cb{flex:none;width:20px;height:20px;border-radius:6px;border:1.5px solid #C7C7CC;display:grid;place-items:center;transition:all .3s var(--ease);margin-top:1px}
+.consent .cb::after{content:"";width:9px;height:5px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) scale(0);margin-top:-2px;transition:transform .3s var(--ease)}
+.consent input:checked + .cb{background:var(--ink);border-color:var(--ink)}
+.consent input:checked + .cb::after{transform:rotate(-45deg) scale(1)}
+.consent input:focus-visible + .cb{outline:2px solid var(--blue);outline-offset:3px}
+.consent a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.err{display:none;margin:-8px 0 16px;font-size:13.5px;color:#D70015}
+.err.on{display:block}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;height:52px;border-radius:999px;border:0;background:var(--blue);color:#fff;font-size:17px;font-weight:500;cursor:pointer;transition:background .3s,transform .4s var(--ease)}
+.btn:hover:not(:disabled){background:var(--blue-h);transform:scale(1.01)}
+.btn:disabled{opacity:.6;cursor:default}
+.done{display:none;text-align:center;padding:24px 0}
+.done svg{width:52px;height:52px;margin:0 auto 20px;display:block}
+.done h2{font-size:24px;font-weight:800;letter-spacing:-.035em}
+.done p{margin-top:10px;color:var(--mute);font-size:15.5px}
+.ticket{display:inline-block;margin-top:20px;padding:10px 18px;border-radius:12px;background:var(--gray);font-size:15px;font-weight:700;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.done .again{margin-top:28px;display:inline-block;font-size:14px;color:var(--mute);background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.card.sent form{display:none}
+.card.sent .done{display:block;animation:in .8s var(--ease)}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.foot{max-width:640px;margin:0 auto;padding:0 24px 56px;font-size:12px;color:var(--mute)}
+@media(max-width:560px){main{padding:40px 16px 80px}.card{padding:24px 20px;border-radius:24px}.cats{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+</style>
+<link rel="stylesheet" href="/site.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+<header class="site-header"><div class="nav-inner">
+  <a class="site-brand" href="/" aria-label="하버로그 홈"><span class="brand-icon"><img src="/assets/marine-mark.svg" alt=""></span><span class="brand-name">하버로그</span><span class="brand-en" aria-hidden="true">HARBORLOG</span></a>
+  <nav class="main-nav" id="main-nav" data-main-nav aria-label="주요 메뉴"><a href="/license-2#compare">경로 비교</a><a href="/license-2#prepare">준비물 체크</a><a href="/license-2#official">공식 안내</a><a href="/guide" class="nav-secondary">배 입문</a></nav>
+  <a class="button header-cta" href="/license-2">2급 비교 설명서</a><button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="main-nav">메뉴</button>
+</div></header>
+
+<main id="main">
+  <h1>무엇을 도와드릴까요?</h1>
+  <p class="lede">문의 종류를 고르고 내용을 남겨 주세요. 남겨 주신 연락처로 답변드립니다.</p>
+
+  <div class="card" id="card">
+    <form id="f" novalidate>
+      <fieldset>
+        <legend>문의 종류</legend>
+        <div class="cats">
+          <label class="opt"><input type="radio" name="category" value="purchase" checked><span>구매 · 유지비<small>보트 구매, 점검, 비용</small></span></label>
+          <label class="opt"><input type="radio" name="category" value="partner"><span>파트너 제휴<small>서베이어 · 정비사</small></span></label>
+          <label class="opt"><input type="radio" name="category" value="privacy"><span>개인정보 요청<small>열람 · 정정 · 삭제 · 처리 정지</small></span></label>
+          <label class="opt"><input type="radio" name="category" value="other"><span>기타<small>그 밖의 문의</small></span></label>
+        </div>
+      </fieldset>
+      <p class="note" id="privNote">개인정보 요청은 신청하신 이메일 또는 연락처로 본인 확인을 한 뒤 처리합니다. 요청하실 내용(예: 대기자 등록 이메일 삭제)과 대상 이메일을 아래 내용에 적어 주세요.</p>
+
+      <div class="row">
+        <label class="l" for="name">이름 <small>선택</small></label>
+        <input class="field" id="name" name="name" type="text" maxlength="40" autocomplete="name" placeholder="홍길동">
+      </div>
+
+      <fieldset>
+        <legend>답변 받을 방법</legend>
+        <div class="seg" role="radiogroup" aria-label="답변 방법">
+          <label class="opt"><input type="radio" name="contactType" value="email" checked><span>이메일</span></label>
+          <label class="opt"><input type="radio" name="contactType" value="phone"><span>휴대폰</span></label>
+        </div>
+        <input class="field" id="contact" name="contact" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" aria-label="연락처">
+      </fieldset>
+
+      <div class="row">
+        <label class="l" for="message">문의 내용</label>
+        <textarea class="field" id="message" name="message" maxlength="2000" placeholder="궁금한 점을 자유롭게 적어 주세요."></textarea>
+        <div class="count"><span id="cnt">0</span> / 2000</div>
+      </div>
+
+      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+
+      <label class="consent"><input type="checkbox" name="consent"><span class="cb" aria-hidden="true"></span><span>문의 답변을 위한 개인정보(회신 연락처, 이름, 문의 내용) 수집·이용에 동의합니다 (필수) · <a href="/privacy" target="_blank" rel="noopener">처리방침 보기</a></span></label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn" type="submit">문의 보내기</button>
+    </form>
+
+    <div class="done" role="status" aria-live="polite">
+      <svg viewBox="0 0 52 52" fill="none" stroke="#1D1D1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="26" cy="26" r="22"/><path d="m16 27 7 7 13-15"/></svg>
+      <h2>문의가 접수되었습니다</h2>
+      <p>남겨 주신 연락처로 답변드리겠습니다.</p>
+      <div class="ticket" id="ticket"></div>
+      <p style="font-size:13px">접수번호를 기록해 두시면 문의 확인에 도움이 됩니다.</p>
+      <button class="again" type="button" id="again">새 문의 작성</button>
+    </div>
+  </div>
+</main>
+<div class="foot">Copyright © 2026 하버로그. All rights reserved.</div>
+
+<script>
+(()=>{
+  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+  const f=$('#f'), card=$('#card'), err=$('#err'), contact=$('#contact'), msg=$('#message');
+  const showErr=t=>{err.textContent=t;err.classList.add('on')};
+
+  // 문의 종류에 따라 안내 표시 (개인정보 요청)
+  const syncCat=()=>$('#privNote').classList.toggle('on',f.category.value==='privacy');
+  $$('input[name="category"]').forEach(r=>r.addEventListener('change',syncCat));
+
+  // 답변 방법에 따라 입력 형식 전환
+  const syncType=()=>{
+    const email=f.contactType.value==='email';
+    contact.type=email?'email':'tel';
+    contact.inputMode=email?'email':'tel';
+    contact.autocomplete=email?'email':'tel';
+    contact.placeholder=email?'name@example.com':'010-0000-0000';
+    contact.value='';
+  };
+  $$('input[name="contactType"]').forEach(r=>r.addEventListener('change',syncType));
+
+  msg.addEventListener('input',()=>{$('#cnt').textContent=msg.value.length;err.classList.remove('on')});
+  contact.addEventListener('input',()=>err.classList.remove('on'));
+
+  f.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const type=f.contactType.value, c=contact.value.trim(), m=msg.value.trim();
+    if(type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c)){showErr('올바른 이메일 주소를 입력해 주세요.');contact.focus();return}
+    if(type==='phone'&&!/^0\d{8,10}$/.test(c.replace(/[\s-]/g,''))){showErr('휴대폰 번호를 확인해 주세요. 예: 010-1234-5678');contact.focus();return}
+    if(m.length<5){showErr('문의 내용을 5자 이상 적어 주세요.');msg.focus();return}
+    if(!f.consent.checked){showErr('개인정보 수집·이용에 동의해 주세요.');f.consent.focus();return}
+    err.classList.remove('on');
+    const btn=$('.btn',f);btn.disabled=true;btn.textContent='보내는 중…';
+    try{
+      const r=await fetch('/api/inquiry',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({category:f.category.value,name:f.name.value,contactType:type,contact:c,message:m,consent:true,website:f.website.value})});
+      if(r.status===429){showErr('요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.');return}
+      if(r.status===422){showErr('입력하신 내용을 다시 확인해 주세요.');return}
+      if(!r.ok)throw new Error(r.status);
+      const d=await r.json();
+      $('#ticket').textContent=d.id?('접수번호 '+d.id):'접수 완료';
+      card.classList.add('sent');
+      window.scrollTo({top:0,behavior:'smooth'});
+    }catch(_){showErr('전송에 실패했습니다. 잠시 후 다시 시도해 주세요.')}
+    finally{btn.disabled=false;btn.textContent='문의 보내기'}
+  });
+
+  $('#again').addEventListener('click',()=>{card.classList.remove('sent');f.reset();syncType();syncCat();$('#cnt').textContent='0'});
+
+  // 주소에 ?type=privacy 처럼 오면 해당 종류를 미리 선택
+  const q=new URLSearchParams(location.search).get('type');
+  if(q){const r=$(`input[name="category"][value="${CSS.escape(q)}"]`);if(r){r.checked=true;syncCat()}}
+})();
+</script>
+</body>
+</html>

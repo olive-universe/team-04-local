@@ -1,0 +1,6 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="48.8005" height="20.2782" viewBox="0 0 48.8005 20.2782" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="marine-mark">
+<path id="wave" d="M1.40028 8.01227C10.4003 8.01227 12.4003 -0.987734 20.4003 2.01227C28.4003 5.01227 32.4003 11.0123 47.4003 2.01227" stroke-width="2.8" stroke-linecap="round" stroke="#0071E3"/>
+<path id="hull" d="M1.40028 14.0123C16.4003 22.0123 37.4003 20.0123 47.4003 9.01227" stroke-width="2.8" stroke-linecap="round" stroke="#0071E3"/>
+</g>
+</svg>
