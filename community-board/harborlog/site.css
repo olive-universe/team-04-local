@@ -282,3 +282,21 @@ html{scroll-padding-top:80px}.guide-section,#safety-validity{scroll-margin-top:6
 .home-focus .button{margin-top:32px}
 @media(max-width:780px){.mvp-flow a{padding:16px 18px}.mvp-start{padding-block:24px}}
 @media(prefers-reduced-motion:reduce){.mvp-flow a{transition:none}.mvp-flow a:hover{transform:none}}
+
+/* ── 파란색 강조 통일 · 소개 상자 목록 · 카드 아래 링크 간격 ── */
+:root{--c-exam:#0a5fc0;--c-exempt:#0a5fc0}
+.route-card:nth-child(2)::before{background:linear-gradient(90deg,var(--blue),#5aa9ff)}
+.route-card:nth-child(2) .eyebrow{background:var(--pale);color:var(--c-exam)}
+.route-card:nth-child(2) ul li::before{border-color:var(--blue)}
+.route-card:nth-child(2) .route-metric{color:var(--c-exam)}
+.route-peek .peek-col+.peek-col .peek-label{color:var(--blue)}
+.route-peek .peek-col+.peek-col .peek-metric{color:var(--c-exam)}
+.quick-compare tbody th{color:var(--c-exam)}
+.core-cautions li strong{color:var(--c-exam)}
+.glossary dt{color:var(--c-exam)}
+.guide-section p b,.guide-section li b,.guide-section p strong,.validity-notice b,.validity-notice strong{color:var(--c-exam)}
+.license-intro ul{list-style:none;padding-left:0}
+.license-intro li{position:relative;padding-left:20px}
+.license-intro li::before{content:"";position:absolute;left:3px;top:.82em;width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.official-grid~.text-link{display:flex;width:fit-content;margin-top:6px}
+.official-grid+.text-link{margin-top:32px}

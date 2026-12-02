@@ -70,7 +70,8 @@ test('license guide and design assets are available without exposing project fil
     for (const url of ['/serve.js', '/package.json', '/data/waitlist.jsonl', '/assets/serve.js', '/assets/%2e%2e%2fserve.js']) {
       assert.equal((await fetch(base + url)).status, 404, url);
     }
-    for (const url of ['/guide', '/contact', '/privacy', '/terms']) assert.equal((await fetch(base + url)).status, 200, url);
+    for (const url of ['/guide', '/privacy', '/terms']) assert.equal((await fetch(base + url)).status, 200, url);
+    assert.equal((await fetch(base + '/contact')).status, 404);   // 문의 기능은 잠시 꺼 둠
   });
 });
 
@@ -286,5 +287,13 @@ test('responses carry a content security policy and a duplicate signup looks ide
     const first = await (await post()).json(), second = await (await post()).json();
     assert.deepEqual(second, first);
     assert.equal((await (await fetch(base + '/robots.txt')).text()).includes('/admin'), false);
+  });
+});
+
+test('the inquiry form and API are switched off for now', async () => {
+  await withServer(() => {}, async base => {
+    assert.equal((await fetch(base + '/contact')).status, 404);
+    const res = await fetch(base + '/api/inquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ category: 'other', contactType: 'email', contact: 'a@example.com', message: '문의 내용입니다', consent: true }) });
+    assert.equal(res.status, 404);
   });
 });

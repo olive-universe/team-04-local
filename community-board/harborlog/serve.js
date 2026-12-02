@@ -163,7 +163,7 @@ async function prepare(req, res, limited, max) {
 // 날짜(KST)별로 "페이지 조회 횟수"와 "기능 사용 횟수"만 더한다. IP 주소, 기기 정보, 개별 방문자 식별자는 저장하지 않는다.
 // 방문자 수는 셀 수 없고 조회 횟수(중복 포함)만 센다. 로그인한 관리자와 검색로봇은 세지 않는다.
 const METRICS_FILE = path.join(DATA_DIR, 'metrics.json');
-const METRIC_PAGES = new Set(['/', '/license-2', '/guide', '/contact', '/privacy', '/terms']);
+const METRIC_PAGES = new Set(['/', '/license-2', '/guide', '/privacy', '/terms']);
 const METRIC_EVENTS = new Set(['rent_calc', 'cost_calc', 'diagram']);
 const CHANNEL_RE = /^[a-z0-9_-]{1,20}$/;
 const MAX_CHANNELS = 30, METRIC_DAYS = 400;
@@ -341,7 +341,6 @@ const PAGES = {
   '/': 'index.html', '/index.html': 'index.html',
   '/privacy': 'privacy.html', '/privacy.html': 'privacy.html',
   '/terms': 'terms.html', '/terms.html': 'terms.html',
-  '/contact': 'contact.html', '/contact.html': 'contact.html',
   '/guide': 'guide.html', '/guide.html': 'guide.html',
   '/license-2': 'license-2.html', '/license-2.html': 'license-2.html',
   '/admin': 'admin.html',
@@ -366,6 +365,7 @@ http.createServer((req, res) => {
       res.writeHead(204, SEC); res.end();
     });
   }
+  if (url === '/api/inquiry' && process.env.ENABLE_INQUIRY !== '1') { res.writeHead(404, SEC); return res.end(); }   // 문의 기능은 잠시 꺼 둠 (다시 켜려면 ENABLE_INQUIRY=1 과 /contact 경로 복구)
   if (url === '/api/waitlist' || url === '/api/inquiry') {
     if (req.method !== 'POST') { res.writeHead(405, { ...SEC, Allow: 'POST' }); return res.end(); }
     return (url === '/api/waitlist' ? waitlist : inquiry)(req, res);
