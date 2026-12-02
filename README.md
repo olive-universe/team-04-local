@@ -1,24 +1,28 @@
-# 마린딜러 · 커뮤니티 작업 폴더
+# 하버로그 작업 폴더
 
-2026-11-30 정리 기준. [여기부터 읽기](여기부터-읽기.md)에서 지금 작업과 지난 자료를 한글로 찾아볼 수 있습니다.
+2026-12-02 기준. 주제는 **하버로그(HARBORLOG)**: 전국 조종면허·시험·면제교육 정보 사이트다. [여기부터 읽기](여기부터-읽기.md)에서 파일을 한글로 찾아볼 수 있다.
 
 ## 지금 쓰는 프로젝트
 
-| 폴더 | 무엇을 볼까 | 먼저 열 파일 |
+| 무엇 | 어디 | 먼저 열 파일 |
 |---|---|---|
-| [마린딜러 커뮤니티](community-board/) | 현재 작업 중인 커뮤니티·매물 웹앱 | [앱 안내](community-board/README.md), [작업 규칙](community-board/AGENTS.md) |
-| [마린딜러 시제품](marine-dealer/) | 기존 단일 HTML 시제품·운영 기준 | [프로젝트 인계서](marine-dealer/HANDOFF.md), [시제품](marine-dealer/index.html) |
-| [고객 불편과 여정](journey/) | 고객 여정·불편 근거 | [불편 Top 3](journey/pain-top3.md) |
-| [사업 캔버스](bm/) | 사업 모델·가치 제안 초안 | [캔버스 v2](bm/canvas.html), [가치 제안](bm/value-proposition.md) |
-| [개인 설계서](taehwan/spec/) | 전후 시나리오 | [시나리오](taehwan/spec/scenario.md) |
-| [AI 기획](ax/) | AI 역할·아이디어·위험 점검 | [고객 과제와 AI 역할](ax/jtbd.md) |
-| [거래 단계 지도](valuechain/) | 거래 흐름·병목·기회 | [전체 지도](valuechain/map.md) |
-| [조사 노트](research/) | 현재 주제 조사와 수업 자료 | [주제별 안내](research/README.md) |
+| 하버로그 MVP 범위 정의서 | `Documents\사이트\README.md` | 가설·Must 3개·Cut·클릭 3단계 |
+| 하버로그 정적 사이트(MVP) | `Documents\사이트\mvp\` | `열기.bat`(더블클릭하면 서버가 켜지고 브라우저가 열림) |
+| 슬라이드 구조판 | `Documents\사이트\mvp-slide\` | `index.html`(4쪽을 한 페이지로 합침) |
+| 숫자·출처 검증 노트 | [research/2026-12-02-harborlog-license-2-numbers-verify.md](research/2026-12-02-harborlog-license-2-numbers-verify.md) | 판정표와 남은 `[확인 필요]` |
+| 서버 버전 사본 | `community-board/harborlog/` | 내용은 아직 대조하지 않았다 |
 
-코드가 참조하는 `src/`, `prisma/`, `community-board/` 내부 경로는 영문 이름을 유지했습니다. 이름을 바꾸면 import·설정·실행 명령이 깨질 수 있습니다.
+## 지난 주제 (정리 대기)
+
+마린딜러·마린 커뮤니티 자료는 2026-12-02 사용자 요청으로 더 이상 주제가 아니다. 지금은 파일을 옮기거나 지우지 않았고, 새 작업의 기준으로 쓰지 않는다.
+
+| 폴더 | 무엇이었나 | 처리 |
+|---|---|---|
+| `marine-dealer/` | 마린딜러 시제품·운영 기준서 | 사용자가 정리 범위를 정하면 `old/`로 옮긴다 |
+| `community-board/`(`harborlog/` 제외) | 마린 커뮤니티 웹앱 | 위와 같음 |
+| `taehwan/`, `journey/`, `bm/`, `ax/`, `valuechain/`, `market/` | 마린딜러 기준으로 만든 수업 산출물 | 하버로그 기준으로 다시 쓰거나 `old/`로 옮긴다(미정) |
+| `research/`의 마린 조사 노트 | 요트 거래·법령·시세 조사 | 위와 같음 |
 
 ## 정리 상태
 
-지난 주제의 보관 폴더, 조사 노트, 예시 데이터, 실습 프롬프트와 별도 시제품은 요청에 따라 삭제했습니다. 현재 프로젝트의 `inputs/marine_voc.csv`와 `prompts/13-marine-launch-90.md`는 남겼습니다.
-
-[폴더 길잡이](여기부터-읽기.md)에 현재 파일의 한글 이름을 적었습니다. 작업 중인 앱 코드·DB·설정·숨김 도구 폴더는 유지했습니다. `bm/`와 `taehwan/spec/`는 개인 초안이며 팀 확정안이 아닙니다.
+방향 문서(`CLAUDE.md`, 이 README, `여기부터-읽기.md`)만 하버로그 기준으로 바꿨다. 이전 판은 `old/`(README·길잡이)와 git 기록(`CLAUDE.md`)에 있다. 하버로그가 쓸 수 있는 시장 숫자·인터뷰는 아직 없어서, 새로 만들 자료의 빈칸은 `[확인 필요]`로 둔다.
