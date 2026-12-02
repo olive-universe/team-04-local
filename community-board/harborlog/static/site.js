@@ -101,6 +101,8 @@
   };
   window.addEventListener('hashchange', revealLinkedDetail);
   revealLinkedDetail();
+  document.querySelectorAll('.mvp-flow li, .home-focus .container > *, .secondary-reading .container > *, .official-card, .caution-item, .check-column').forEach((el, i) => el.classList.add('reveal'));
+  document.querySelectorAll('.mvp-flow').forEach(list => [...list.children].forEach((li, i) => { li.style.transitionDelay = (i * 80) + 'ms'; }));
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.remove('reveal-pending'); observer.unobserve(entry.target); } }), { threshold: 0.08 });
     document.querySelectorAll('.reveal').forEach(el => { if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('reveal-pending'); observer.observe(el); } });
@@ -110,4 +112,43 @@
     const observer = new IntersectionObserver(entries => { entries.forEach(entry => { if (entry.isIntersecting) toc.forEach(a => { if (a.hash === '#' + entry.target.id) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); }); }); }, { rootMargin: '-145px 0px -60% 0px', threshold: 0 });
     toc.forEach(a => { const section = document.getElementById(a.hash.slice(1)); if (section) observer.observe(section); });
   }
+})();
+
+/* 모바일 하단 고정 버튼: 홈에서는 첫 화면을 지나면 "비교하기", 설명서에서는 지금 단계의 "다음" 으로 이어 줌 */
+(() => {
+  'use strict';
+  const mq = matchMedia('(max-width:780px)');
+  const hero = document.querySelector('.hero');
+  const sections = ['compare', 'prepare', 'official', 'sources'].map(id => document.getElementById(id)).filter(Boolean);
+  if (!hero && sections.length < 3) return;
+  const lic = (document.querySelector('a[href*="license-2"]')?.getAttribute('href') || '/license-2').split('#')[0].split('?')[0];
+  const bar = document.createElement('nav');
+  bar.className = 'sticky-cta'; bar.setAttribute('aria-label', '다음 단계'); bar.hidden = true;
+  const link = document.createElement('a'); link.className = 'button'; bar.appendChild(link); document.body.appendChild(bar);
+  const steps = { compare: ['다음: 준비물 체크', '#prepare'], prepare: ['다음: 공식 안내 확인', '#official'], official: ['출처와 확인 범위 보기', '#sources'] };
+  const visible = el => { const r = el.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; };
+  let frame = 0;
+  const update = () => {
+    frame = 0;
+    let show = false, label = '', href = '';
+    if (hero) {
+      const duplicate = [...document.querySelectorAll('.route-peek .button, .home-focus .button')].some(visible);
+      show = hero.getBoundingClientRect().bottom < 0 && !duplicate;
+      label = '시험·면제교육 비교하기'; href = lic + '#compare';
+    } else {
+      let current = null;
+      sections.forEach(s => { if (s.getBoundingClientRect().top < innerHeight * 0.5) current = s.id; });
+      const step = steps[current];
+      if (step) { show = true; label = step[0]; href = step[1]; }
+    }
+    show = show && mq.matches;
+    bar.hidden = !show;
+    document.body.classList.toggle('has-sticky-cta', show);
+    if (show) { if (link.textContent !== label) link.textContent = label; if (link.getAttribute('href') !== href) link.setAttribute('href', href); }
+  };
+  const request = () => { if (!frame) frame = requestAnimationFrame(update); };
+  addEventListener('scroll', request, { passive: true });
+  addEventListener('resize', request);
+  mq.addEventListener('change', request);
+  update();
 })();
