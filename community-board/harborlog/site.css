@@ -221,3 +221,33 @@ html{scroll-padding-top:80px}.guide-section,#safety-validity{scroll-margin-top:6
 .glossary dd{margin:6px 0 0;line-height:1.75;color:var(--ink)}
 .glossary dd .small{display:block;margin-top:6px}
 @media(max-width:780px){.license-intro{padding:20px 20px}}
+
+/* ── 비교 미리보기 카드 간격 조정 (글줄이 붙어 보이던 문제) ── */
+.route-peek .peek-card{padding:44px 52px 40px}
+.route-peek .peek-head{margin-bottom:36px;gap:10px}
+.route-peek .peek-head h2{margin:12px 0 0;line-height:1.35}
+.route-peek .peek-col{padding:4px 40px 4px 0}
+.route-peek .peek-col+.peek-col{padding:4px 0 4px 40px}
+.route-peek .peek-label{margin:0 0 14px;line-height:1.4}
+.route-peek .peek-metric{margin:0 0 14px;line-height:1.25}
+.route-peek .peek-col .small{margin:0;line-height:1.7}
+.route-peek .peek-sub{margin:20px 0 0;line-height:1.8}
+.route-peek .peek-foot{margin-top:40px;padding-top:32px}
+@media(max-width:780px){
+  .route-peek .peek-card{padding:30px 24px 26px}
+  .route-peek .peek-head{margin-bottom:26px}
+  .route-peek .peek-col,.route-peek .peek-col+.peek-col{padding:0}
+  .route-peek .peek-col+.peek-col{margin-top:28px;padding-top:28px}
+  .route-peek .peek-label{margin-bottom:10px}
+  .route-peek .peek-metric{margin-bottom:10px}
+  .route-peek .peek-sub{margin-top:14px}
+  .route-peek .peek-foot{margin-top:28px;padding-top:24px}
+}
+
+/* ── 첫 화면: 글씨가 요트를 가리지 않게 사진을 아래로 내림 · 비교 카드와 사진 사이 간격 ── */
+.hero .hero-photo{inset:auto 0 0 0;height:78%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 26%);mask-image:linear-gradient(180deg,transparent 0,#000 26%);object-position:center 35%}
+.route-peek{margin-top:0;padding-top:44px}
+@media(max-width:780px){
+  .hero .hero-photo{height:70%}
+  .route-peek{margin-top:0;padding-top:32px}
+}
