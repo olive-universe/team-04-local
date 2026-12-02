@@ -168,7 +168,7 @@ function render() {
 function summaryLine(list) {
   var known = 0, unknown = 0, next = 0;
   list.forEach(function (e) {
-    if (e.item.cost === "확인 중") unknown++; else known++;
+    if (e.item.cost.indexOf("확인 중") !== -1) unknown++; else known++;
     (e.item.details || []).forEach(function (d) {
       if (d.label === "다음 일정" && d.text.indexOf("확인 중") !== 0) next++;
     });
