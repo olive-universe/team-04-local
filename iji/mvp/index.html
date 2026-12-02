@@ -3,13 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>요트·보트 조종면허 길 찾기 · 부산 (v0)</title>
+  <title>요트·보트 조종면허 길 찾기 · 부산 (v1)</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="demo-bar">시연용 프로토타입 · 저장되지 않아요</div>
 
   <header class="hero">
+    <p class="sample-badge">테스트용 샘플 데이터</p>
     <p class="eyebrow">부산 · 요트·보트 조종면허</p>
     <h1>시험을 볼까, 교육으로 면제받을까?</h1>
     <p class="lead">두 길의 돈과 시간을 먼저 보고, 부산에서 연락해 볼 곳을 골라 보세요.</p>
@@ -42,17 +43,33 @@
           <div><dt>면허</dt><dd>2급·요트만 · 시험 없이 면허</dd></div>
           <div><dt>비용</dt><dd>기관마다 달라요 <span class="sub">아래 카드에서 기준 연도와 함께 보세요</span></dd></div>
         </dl>
-        <button type="button" class="btn" id="go-orgs">부산 교육기관 보기</button>
+        <button type="button" class="btn" id="go-orgs">내 조건으로 부산 교육기관 찾기 ↓</button>
       </article>
     </section>
 
     <section class="orgs" id="orgs" aria-labelledby="orgs-title" tabindex="-1">
-      <h2 id="orgs-title">부산 면제교육기관 5곳</h2>
-      <p class="note">가격은 적힌 <strong>기준 연도</strong>의 값이에요. 지금 가격은 기관에 꼭 확인해 주세요.</p>
+      <h2 id="orgs-title">내 조건으로 찾기</h2>
+      <p class="note">고르는 대로 아래 결과가 바로 바뀌어요. 가격은 적힌 <strong>기준 연도</strong>의 값이에요. 지금 가격은 기관에 꼭 확인해 주세요.</p>
+
+      <form class="finder" id="finder" onsubmit="return false"></form>
+
+      <div class="load-error" id="load-error" role="alert" hidden>
+        <p><b>샘플 데이터(assets/sample.json)를 불러오지 못했어요.</b> 파일을 더블클릭해 열면 브라우저 보안 때문에 막혀요. 로컬 서버로 열어 주세요.</p>
+        <ol>
+          <li>이 폴더(<code>iji/mvp</code>)에서 터미널을 열고 <code>python -m http.server 8000</code>을 실행해요. Windows에서 Microsoft Store가 열리면 <code>py -m http.server 8000</code>을 써요.</li>
+          <li>브라우저 주소창에 <code>http://localhost:8000</code>을 넣어요.</li>
+        </ol>
+      </div>
+
+      <p class="result-notice" id="result-notice" aria-live="polite"></p>
+      <p class="result-summary" id="result-summary"></p>
       <div class="org-list" id="org-list"></div>
     </section>
 
-    <p class="footer-note">이 화면은 기관을 골라 주거나 보증하지 않아요. 예약과 문의는 각 기관 누리집에서 직접 해 주세요.</p>
+    <footer class="footer-note">
+      <p>이 화면은 기관을 골라 주거나 보증하지 않아요. 예약과 문의는 각 기관 누리집에서 직접 해 주세요.</p>
+      <p id="market-note"></p>
+    </footer>
   </main>
 
   <script src="app.js"></script>
