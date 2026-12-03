@@ -1,0 +1,6 @@
+# 개인정보(대기자·문의)가 들어 있으니 저장소에 올리지 않습니다
+data/
+.claude/
+node_modules/
+*.tmp
+.env

@@ -1,0 +1,13 @@
+{
+  "name": "harborlog",
+  "version": "1.0.0",
+  "private": true,
+  "description": "전국 조종면허·시험·면제교육 설명서 하버로그",
+  "scripts": {
+    "start": "node serve.js",
+    "test": "node --test serve.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
